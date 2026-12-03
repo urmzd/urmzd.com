@@ -62,6 +62,10 @@ Repost generation and publishing live in [urmzd/broadcast](https://github.com/ur
 
 This repo's conventions are available as portable agent skills in [`skills/`](skills/).
 
+## Splash footage
+
+The homepage surf video and still come from [Willow Creek Picnic Area and Beach](https://www.dvidshub.net/video/1021372/willow-creek-picnic-area-and-beach), public-domain footage by Andrew Avitt, U.S. Forest Service, via DVIDS. The homepage uses a cropped, slowed, monochrome excerpt.
+
 ## License
 
 This project is dual-licensed:
