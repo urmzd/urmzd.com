@@ -1,72 +1,83 @@
 'use client';
 
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { type PointerEvent, useEffect, useState } from 'react';
 import CinematicMark from '@/components/CinematicMark';
 import SocialDock from '@/components/SocialDock';
 import { CODEX } from '@/components/ui/plexus-shapes';
 import '@/styles/landing.css';
 
 const openingQuote = CODEX[0];
-const surfPoster = '/images/splash/ash-surf.webp';
 const surfFilm = '/images/splash/ash-surf.mp4';
-const SurfScene = lazy(() => import('./SurfScene'));
+const woodblock = '/images/splash/kanagawa-woodblock.webp';
+const woodblockSmall = '/images/splash/kanagawa-woodblock-960.webp';
 
 export default function LandingExperience() {
   const [showFilm, setShowFilm] = useState(false);
   const [filmPlaying, setFilmPlaying] = useState(false);
-  const [showWave, setShowWave] = useState(false);
-  const [waveReady, setWaveReady] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    let waveTimer: number | undefined;
     const update = () => {
-      window.clearTimeout(waveTimer);
       setFilmPlaying(false);
       setShowFilm(motion.matches);
-      setShowWave(false);
-      setWaveReady(false);
-      if (motion.matches) {
-        waveTimer = window.setTimeout(() => {
-          const context = document.createElement('canvas').getContext('webgl2');
-          if (context) {
-            context.getExtension('WEBGL_lose_context')?.loseContext();
-            setShowWave(true);
-          }
-        }, 1550);
-      }
     };
     update();
     motion.addEventListener('change', update);
-    return () => {
-      motion.removeEventListener('change', update);
-      window.clearTimeout(waveTimer);
-    };
+    return () => motion.removeEventListener('change', update);
   }, []);
 
+  function steerPrint(event: PointerEvent<HTMLDivElement>) {
+    if (!showFilm) return;
+    const stage = event.currentTarget;
+    const bounds = stage.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
+    stage.style.setProperty('--wave-x', `${x * 7}%`);
+    stage.style.setProperty('--wave-y', `${y * 5}%`);
+    stage.style.setProperty('--wave-tilt', `${x * 2.2}deg`);
+  }
+
   return (
-    <div className="cinematic-landing">
-      <div className="cinematic-surf" aria-hidden="true">
-        <img src={surfPoster} alt="" fetchPriority="high" />
-        {showFilm && (
-          <video
-            className="cinematic-surf-film"
-            src={surfFilm}
-            autoPlay
-            muted
-            playsInline
-            data-playing={filmPlaying || undefined}
-            onPlaying={() => setFilmPlaying(true)}
-            onError={() => setFilmPlaying(false)}
-          />
-        )}
-        {showWave && (
-          <div className="cinematic-wave" data-ready={waveReady || undefined}>
-            <Suspense fallback={null}>
-              <SurfScene onReady={() => setWaveReady(true)} />
-            </Suspense>
-          </div>
-        )}
+    <div
+      className="cinematic-landing"
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'touch') steerPrint(event);
+      }}
+      onPointerDown={(event) => {
+        if (
+          event.pointerType === 'touch' &&
+          event.target instanceof Element &&
+          !event.target.closest('a, button')
+        ) {
+          steerPrint(event);
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'touch') return;
+        event.currentTarget.style.removeProperty('--wave-x');
+        event.currentTarget.style.removeProperty('--wave-y');
+        event.currentTarget.style.removeProperty('--wave-tilt');
+      }}
+    >
+      <div className="cinematic-sea" aria-hidden="true">
+        <div className="cinematic-print">
+          <picture>
+            <source media="(max-width: 600px)" srcSet={woodblockSmall} />
+            <img src={woodblock} alt="" fetchPriority="high" />
+          </picture>
+          {showFilm && (
+            <video
+              className="cinematic-surf-film"
+              src={surfFilm}
+              autoPlay
+              muted
+              playsInline
+              data-playing={filmPlaying || undefined}
+              onPlaying={() => setFilmPlaying(true)}
+              onError={() => setFilmPlaying(false)}
+            />
+          )}
+        </div>
       </div>
       <div className="cinematic-title">
         <CinematicMark />

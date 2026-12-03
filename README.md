@@ -62,9 +62,11 @@ Repost generation and publishing live in [urmzd/broadcast](https://github.com/ur
 
 This repo's conventions are available as portable agent skills in [`skills/`](skills/).
 
-## Splash footage
+## Splash artwork
 
-The homepage surf video and still come from [Willow Creek Picnic Area and Beach](https://www.dvidshub.net/video/1021372/willow-creek-picnic-area-and-beach), public-domain footage by Andrew Avitt, U.S. Forest Service, via DVIDS. The homepage uses a cropped, slowed, monochrome excerpt.
+The homepage uses the Metropolitan Museum of Art’s public-domain scan of Katsushika Hokusai’s woodblock print. [Under the Wave off Kanagawa](https://www.metmuseum.org/art/collection/search/45434)
+
+A cropped, slowed, monochrome excerpt provides the moving water texture. Andrew Avitt, U.S. Forest Service, filmed the public-domain footage. [Willow Creek Picnic Area and Beach](https://www.dvidshub.net/video/1021372/willow-creek-picnic-area-and-beach)
 
 ## License
 

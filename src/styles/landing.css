@@ -2,11 +2,9 @@
   --ink-light: #565451;
   --ink-middle: #393633;
   --ink-deep: #20201f;
-  --film-matte: #eeefed;
-  --film-wash: rgb(238 239 237 / 42%);
-  --film-scrim: rgb(248 248 246 / 58%);
-  --film-edge: #f8f8f6;
-  --wave-atmosphere: radial-gradient(ellipse at 55% 26%, #e0e2df, #a3afb1);
+  --sea-matte: #f5f1e9;
+  --sea-scrim: rgb(245 241 233 / 52%);
+  --print-grade: saturate(0.58) contrast(1.04);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -14,65 +12,74 @@
   place-items: center;
   overflow: clip;
   padding: 4.5rem 1.25rem 6rem;
-  background: var(--film-matte);
+  background: var(--sea-matte);
 }
 
 .dark .cinematic-landing {
   --ink-light: #f5f2ed;
   --ink-middle: #d7d3cb;
   --ink-deep: #9e9a92;
-  --film-matte: #151616;
-  --film-wash: rgb(21 22 22 / 21%);
-  --film-scrim: rgb(13 14 15 / 60%);
-  --film-edge: #0a0a0a;
-  --wave-atmosphere: radial-gradient(ellipse at 55% 26%, #48535b, #151b21 75%);
+  --sea-matte: #101214;
+  --sea-scrim: rgb(16 18 20 / 62%);
+  --print-grade: saturate(0.52) brightness(0.77) contrast(1.12);
 }
 
-.cinematic-surf {
+.cinematic-sea {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-.cinematic-surf img,
+.cinematic-print {
+  position: absolute;
+  inset: -10% 14% -10% -12%;
+  isolation: isolate;
+}
+
+.cinematic-print img,
 .cinematic-surf-film {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 40% 45%;
+}
+
+.cinematic-print img {
+  filter: var(--print-grade);
 }
 
 .cinematic-surf-film {
   opacity: 0;
-  transition: opacity 420ms ease-out;
+  mix-blend-mode: soft-light;
+  mask-image: linear-gradient(to bottom, transparent 20%, #000 84%);
+  transition: opacity 600ms ease-out;
 }
 
 .cinematic-surf-film[data-playing] {
-  opacity: 1;
+  opacity: 0.36;
 }
 
-.cinematic-wave {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: var(--wave-atmosphere);
-  transition: opacity 1100ms ease-out;
-}
-
-.cinematic-wave[data-ready] {
-  opacity: 0.89;
-}
-
-.cinematic-surf::after {
+.cinematic-sea::after {
   position: absolute;
   inset: 0;
   content: "";
   background:
-    radial-gradient(ellipse 60% 45% at 50% 51%, var(--film-scrim), transparent 85%),
-    linear-gradient(to bottom, var(--film-edge), transparent 19%, transparent 76%, var(--film-edge)),
-    linear-gradient(var(--film-wash), var(--film-wash));
+    linear-gradient(to bottom, var(--sea-matte), transparent 14%, transparent 72%, var(--sea-matte)),
+    linear-gradient(90deg, transparent 30%, var(--sea-scrim) 51%, var(--sea-matte) 81%);
+}
+
+@media (min-width: 50rem) {
+  .cinematic-landing {
+    justify-items: end;
+  }
+
+  .cinematic-landing .cinematic-title {
+    width: min(45%, 45rem);
+    margin-inline-end: 5vw;
+  }
 }
 
 .cinematic-title {
@@ -86,15 +93,15 @@
 
 .cinematic-mark {
   display: block;
-  width: clamp(6.5rem, 20svh, 12rem);
+  width: clamp(5rem, 17svh, 10rem);
   height: auto;
   margin-block-end: clamp(1.2rem, 3.5svh, 2.5rem);
-  filter: drop-shadow(0 0.15rem 1.25rem var(--film-scrim));
+  filter: drop-shadow(0 0.15rem 1.25rem var(--sea-scrim));
 }
 
 .cinematic-title h1 {
   margin: 0;
-  font-size: clamp(2rem, 5.45vw, 4.7rem);
+  font-size: clamp(2rem, 4.45vw, 4.4rem);
   font-weight: 650;
   line-height: 0.99;
   letter-spacing: -0.045em;
@@ -108,9 +115,6 @@
   max-width: 38ch;
   margin: 1.2rem 0 0;
   color: var(--foreground);
-  text-shadow:
-    0 1px 3px var(--film-edge),
-    0 0 12px var(--film-edge);
   text-wrap: pretty;
 }
 
@@ -138,6 +142,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cinematic-print {
+    transform: translate(var(--wave-x, 0), var(--wave-y, 0)) rotate(var(--wave-tilt, 0deg));
+    transform-origin: 52% 95%;
+    transition: transform 750ms cubic-bezier(0.18, 0.8, 0.25, 1);
+  }
+
   .cinematic-brush {
     stroke-dasharray: 1 1;
     animation: paint-mark 1100ms cubic-bezier(0.33, 0.08, 0.27, 1) both;
@@ -168,6 +178,38 @@
 
   .cinematic-quote {
     animation-delay: 100ms;
+  }
+}
+
+@media (max-width: 49.99rem) {
+  .cinematic-landing {
+    align-items: end;
+    padding-block-end: clamp(12.5rem, 24svh, 14.5rem);
+  }
+
+  .cinematic-print {
+    inset: -8% -15% auto -15%;
+    height: 80%;
+  }
+
+  .cinematic-print img {
+    object-position: 29% 47%;
+  }
+
+  .cinematic-sea::after {
+    background: linear-gradient(
+      to bottom,
+      var(--sea-matte),
+      transparent 16%,
+      transparent 31%,
+      var(--sea-scrim) 47%,
+      var(--sea-matte) 65%
+    );
+  }
+
+  .cinematic-mark {
+    width: clamp(4rem, 12svh, 7rem);
+    margin-block-end: clamp(0.8rem, 2.2svh, 1.45rem);
   }
 }
 
@@ -208,13 +250,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cinematic-brushes,
-  .cinematic-wave,
   .cinematic-surf-film {
     display: none;
   }
 }
 
-@media (max-height: 600px) {
+@media (max-height: 600px) and (orientation: landscape) {
   .cinematic-landing {
     padding-block-end: 5.5rem;
   }
