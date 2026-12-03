@@ -6,6 +6,7 @@
   --film-wash: rgb(238 239 237 / 42%);
   --film-scrim: rgb(248 248 246 / 58%);
   --film-edge: #f8f8f6;
+  --wave-atmosphere: radial-gradient(ellipse at 55% 26%, #e0e2df, #a3afb1);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -24,6 +25,7 @@
   --film-wash: rgb(21 22 22 / 21%);
   --film-scrim: rgb(13 14 15 / 60%);
   --film-edge: #0a0a0a;
+  --wave-atmosphere: radial-gradient(ellipse at 55% 26%, #48535b, #151b21 75%);
 }
 
 .cinematic-surf {
@@ -49,6 +51,18 @@
 
 .cinematic-surf-film[data-playing] {
   opacity: 1;
+}
+
+.cinematic-wave {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--wave-atmosphere);
+  transition: opacity 1100ms ease-out;
+}
+
+.cinematic-wave[data-ready] {
+  opacity: 0.89;
 }
 
 .cinematic-surf::after {
@@ -194,6 +208,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cinematic-brushes,
+  .cinematic-wave,
   .cinematic-surf-film {
     display: none;
   }
