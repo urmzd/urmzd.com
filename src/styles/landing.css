@@ -12,7 +12,7 @@
   place-items: center;
   overflow: clip;
   padding: 4.5rem 1.25rem 6rem;
-  background: var(--sea-matte);
+  background: linear-gradient(var(--background), var(--sea-matte) 36% 58%, var(--background));
 }
 
 .dark .cinematic-landing {
@@ -29,6 +29,28 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  /* Keep the feather fixed while the print moves underneath it. */
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgb(0 0 0 / 20%) 7%,
+      rgb(0 0 0 / 80%) 16%,
+      #000 24% 62%,
+      rgb(0 0 0 / 78%) 73%,
+      rgb(0 0 0 / 25%) 88%,
+      transparent
+    ),
+    linear-gradient(
+      to right,
+      #000 27%,
+      rgb(0 0 0 / 87%) 38%,
+      rgb(0 0 0 / 56%) 49%,
+      rgb(0 0 0 / 23%) 61%,
+      rgb(0 0 0 / 5%) 72%,
+      transparent 80%
+    );
+  mask-composite: intersect;
 }
 
 .cinematic-print {
@@ -60,15 +82,6 @@
 
 .cinematic-surf-film[data-playing] {
   opacity: 0.36;
-}
-
-.cinematic-sea::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(to bottom, var(--sea-matte), transparent 14%, transparent 72%, var(--sea-matte)),
-    linear-gradient(90deg, transparent 30%, var(--sea-scrim) 51%, var(--sea-matte) 81%);
 }
 
 @media (min-width: 50rem) {
@@ -188,22 +201,26 @@
   }
 
   .cinematic-print {
-    inset: -8% -15% auto -15%;
-    height: 80%;
+    inset: -10% -15% auto -15%;
+    height: 86%;
   }
 
   .cinematic-print img {
-    object-position: 29% 47%;
+    object-position: 28% 39%;
   }
 
-  .cinematic-sea::after {
-    background: linear-gradient(
+  .cinematic-sea {
+    mask-image: linear-gradient(
       to bottom,
-      var(--sea-matte),
-      transparent 16%,
-      transparent 31%,
-      var(--sea-scrim) 47%,
-      var(--sea-matte) 65%
+      transparent,
+      rgb(0 0 0 / 22%) 7%,
+      rgb(0 0 0 / 82%) 15%,
+      #000 23% 30%,
+      rgb(0 0 0 / 85%) 38%,
+      rgb(0 0 0 / 52%) 47%,
+      rgb(0 0 0 / 23%) 55%,
+      rgb(0 0 0 / 5%) 64%,
+      transparent 71%
     );
   }
 
