@@ -62,6 +62,12 @@ Repost generation and publishing live in [urmzd/broadcast](https://github.com/ur
 
 This repo's conventions are available as portable agent skills in [`skills/`](skills/).
 
+## Splash artwork
+
+The homepage uses AI-generated artwork in the style of Japanese woodblock prints. The dark and light artwork each have landscape and portrait compositions.
+
+A cropped, slowed, monochrome excerpt provides the moving water texture. Andrew Avitt, U.S. Forest Service, filmed the public-domain footage. [Willow Creek Picnic Area and Beach](https://www.dvidshub.net/video/1021372/willow-creek-picnic-area-and-beach)
+
 ## License
 
 This project is dual-licensed:

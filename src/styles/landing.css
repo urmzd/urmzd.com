@@ -1,0 +1,250 @@
+.cinematic-landing {
+  --ink-light: #565451;
+  --ink-middle: #393633;
+  --ink-deep: #20201f;
+  --sea-matte: #f9eedb;
+  --sea-scrim: rgb(249 238 219 / 65%);
+  --sea-edge: rgb(253 249 240 / 87%);
+  --wave-landscape: url("/images/splash/wave-paper.webp");
+  --wave-portrait: url("/images/splash/wave-paper-portrait.webp");
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: clip;
+  padding: 4.5rem 1.25rem clamp(12.5rem, 25svh, 15rem);
+  background: var(--sea-matte);
+}
+
+.dark .cinematic-landing {
+  --ink-light: #f5f2ed;
+  --ink-middle: #d7d3cb;
+  --ink-deep: #9e9a92;
+  --sea-matte: #242423;
+  --sea-scrim: rgb(34 34 33 / 60%);
+  --sea-edge: rgb(10 10 10 / 88%);
+  --wave-landscape: url("/images/splash/wave-charcoal.webp");
+  --wave-portrait: url("/images/splash/wave-charcoal-portrait.webp");
+}
+
+.cinematic-sea {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cinematic-sea::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(to bottom, var(--sea-edge), transparent 16% 79%, var(--background)),
+    radial-gradient(ellipse 52% 34% at 50% 43%, var(--sea-scrim), transparent 100%);
+}
+
+.cinematic-print {
+  position: absolute;
+  inset: -9% -22% -9% -9%;
+  isolation: isolate;
+  background: var(--wave-landscape) center 46% / cover no-repeat;
+}
+
+.cinematic-surf-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  mask-image: linear-gradient(to bottom, transparent 47%, #000 84%);
+  transition: opacity 600ms ease-out;
+}
+
+.cinematic-surf-film[data-playing] {
+  opacity: 0.32;
+}
+
+.cinematic-title {
+  position: relative;
+  display: grid;
+  width: min(100%, 48rem);
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cinematic-mark {
+  display: block;
+  width: clamp(5rem, 17svh, 10rem);
+  height: auto;
+  margin-block-end: clamp(1.2rem, 3.5svh, 2.5rem);
+  filter: drop-shadow(0 0.15rem 1.25rem var(--sea-scrim));
+}
+
+.cinematic-title h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.1vw, 3.85rem);
+  font-weight: 650;
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+
+.cinematic-quote {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 38ch;
+  margin: 1.2rem 0 0;
+  color: var(--foreground);
+  text-wrap: pretty;
+}
+
+.cinematic-quote blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.5vw, 1.16rem);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.cinematic-quote figcaption {
+  font-size: 0.6875rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-middle);
+}
+
+.cinematic-social {
+  position: absolute;
+  inset-block-end: 5.25rem;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.cinematic-social a {
+  border-radius: 50%;
+}
+
+.cinematic-social a:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-print {
+    transform: translate(var(--wave-x, 0), var(--wave-y, 0)) rotate(var(--wave-tilt, 0deg));
+    transform-origin: 52% 95%;
+    transition: transform 750ms cubic-bezier(0.18, 0.8, 0.25, 1);
+  }
+
+  .cinematic-brush {
+    stroke-dasharray: 1 1;
+    animation: paint-mark 1100ms cubic-bezier(0.33, 0.08, 0.27, 1) both;
+  }
+
+  .cinematic-brush-edge {
+    animation-delay: 160ms;
+    animation-duration: 970ms;
+  }
+
+  .cinematic-brush-detail {
+    animation-delay: 45ms;
+    animation-duration: 790ms;
+  }
+
+  .cinematic-mark-finish {
+    animation: settle-ink 180ms ease-out 960ms both;
+  }
+
+  .cinematic-brushes {
+    animation: release-brush 80ms linear 1160ms both;
+  }
+
+  .cinematic-title h1,
+  .cinematic-quote {
+    animation: set-type 650ms cubic-bezier(0.2, 0.68, 0.26, 1) both;
+  }
+
+  .cinematic-quote {
+    animation-delay: 100ms;
+  }
+}
+
+@media (max-width: 50rem) and (orientation: portrait) {
+  .cinematic-print {
+    inset-inline: -13%;
+    background: var(--wave-portrait) 57% 63% / cover no-repeat;
+  }
+
+  .cinematic-mark {
+    width: clamp(4rem, 12svh, 7rem);
+    margin-block-end: clamp(0.8rem, 2.2svh, 1.45rem);
+  }
+}
+
+@keyframes paint-mark {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes settle-ink {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes release-brush {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes set-type {
+  from {
+    opacity: 0.78;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-brushes,
+  .cinematic-surf-film {
+    display: none;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .cinematic-landing {
+    align-content: center;
+    row-gap: 1rem;
+    padding-block: 4rem 1rem;
+  }
+
+  .cinematic-landing .cinematic-social {
+    position: relative;
+    inset: auto;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 34rem) and (orientation: landscape) {
+  .cinematic-social [role="toolbar"] {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}

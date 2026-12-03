@@ -4,6 +4,10 @@ interface ImageCredit {
 }
 
 export const imageCredits: Record<string, ImageCredit> = {
+  '/images/splash/ash-surf.mp4': {
+    photographer: 'Andrew Avitt, U.S. Forest Service',
+    url: 'https://www.dvidshub.net/video/1021372/willow-creek-picnic-area-and-beach',
+  },
   '/images/welcome/020_tajikistan.webp': {
     photographer: 'Olga Kovalski',
     url: 'https://unsplash.com/@kovalskihelga',

@@ -1,121 +1,89 @@
 'use client';
 
-import { MotionConfig, motion } from 'motion/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
-
+import { type PointerEvent, useEffect, useState } from 'react';
+import CinematicMark from '@/components/CinematicMark';
 import SocialDock from '@/components/SocialDock';
-import { PlexusBackground } from '@/components/ui/plexus-background';
 import { CODEX } from '@/components/ui/plexus-shapes';
-import { useTextScramble } from '@/hooks/useTextScramble';
+import '@/styles/landing.css';
 
-const NAME_CHARS = 'URMZD MUKHAMMADNAIM'.split('');
+const openingQuote = CODEX[0];
+const surfFilm = '/images/splash/ash-surf.mp4';
 
 export default function LandingExperience() {
-  const nameRef = useRef<HTMLHeadingElement>(null);
-  const [nameWidth, setNameWidth] = useState<number | undefined>(undefined);
-  const [codexIndex, setCodexIndex] = useState(0);
+  const [showFilm, setShowFilm] = useState(false);
+  const [filmPlaying, setFilmPlaying] = useState(false);
 
-  const entry = CODEX[codexIndex];
-  const quoteText = useTextScramble(entry.quote);
-  const authorText = useTextScramble(entry.author ?? '');
-
-  const handleCodexChange = useCallback((index: number) => {
-    setCodexIndex(index);
-  }, []);
-
-  // Track name element width via ResizeObserver
   useEffect(() => {
-    const el = nameRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => {
-      setNameWidth(entry.contentRect.width);
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const update = () => {
+      setFilmPlaying(false);
+      setShowFilm(motion.matches);
+    };
+    update();
+    motion.addEventListener('change', update);
+    return () => motion.removeEventListener('change', update);
   }, []);
+
+  function steerPrint(event: PointerEvent<HTMLDivElement>) {
+    if (!showFilm) return;
+    const stage = event.currentTarget;
+    const bounds = stage.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
+    stage.style.setProperty('--wave-x', `${x * 5}%`);
+    stage.style.setProperty('--wave-y', `${y * 3.5}%`);
+    stage.style.setProperty('--wave-tilt', `${x * 1.2}deg`);
+  }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="landing-root">
-        <PlexusBackground className="pointer-events-auto" onCodexChange={handleCodexChange} />
-
-        <motion.div
-          className="final-card-container pointer-events-none"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-        >
-          <div className="relative flex w-full min-w-0 flex-col items-center">
-            <div className="w-full max-w-3xl">
-              <div className="landing-hero pointer-events-auto">
-                <h1 ref={nameRef} className="landing-hero-name" aria-label="Urmzd Mukhammadnaim">
-                  {NAME_CHARS.map((char, i) => {
-                    const baseDelay = 0.6 + i * 0.04;
-                    return char === ' ' ? (
-                      <motion.span
-                        key={`space-${i}`}
-                        className="w-full"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.5, delay: baseDelay }}
-                      />
-                    ) : (
-                      <motion.span
-                        key={`char-${i}`}
-                        className="landing-hero-char"
-                        initial={{
-                          opacity: 0,
-                          y: 20,
-                          color: 'var(--brand)',
-                          textShadow:
-                            '0 0 20px oklch(from var(--brand) l c h / 70%), 0 0 40px oklch(from var(--brand) l c h / 35%)',
-                        }}
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          color: 'var(--foreground)',
-                          textShadow: '0 0 0px transparent',
-                        }}
-                        transition={{
-                          opacity: { duration: 0.3, delay: baseDelay },
-                          y: { duration: 0.4, delay: baseDelay, ease: [0.25, 0.46, 0.45, 0.94] },
-                          color: { duration: 1.0, delay: baseDelay + 0.3 },
-                          textShadow: { duration: 1.2, delay: baseDelay + 0.2 },
-                        }}
-                      >
-                        {char}
-                      </motion.span>
-                    );
-                  })}
-                </h1>
-
-                <motion.div
-                  className="landing-hero-sub"
-                  style={nameWidth ? { maxWidth: nameWidth } : undefined}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 1.4 }}
-                >
-                  <span className="landing-hero-quote">{quoteText}</span>
-                  {authorText && <span className="landing-hero-author">{authorText}</span>}
-                </motion.div>
-              </div>
-            </div>
-
-            <motion.div
-              className="pointer-events-auto flex flex-col items-center gap-3 mt-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 1.6 }}
-            >
-              <SocialDock
-                mobileClassName="z-40"
-                desktopClassName="landing-social-desktop fixed bottom-16 left-1/2 -translate-x-1/2 z-40"
-              />
-            </motion.div>
-          </div>
-        </motion.div>
+    <div
+      className="cinematic-landing"
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'touch') steerPrint(event);
+      }}
+      onPointerDown={(event) => {
+        if (
+          event.pointerType === 'touch' &&
+          event.target instanceof Element &&
+          !event.target.closest('a, button')
+        ) {
+          steerPrint(event);
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'touch') return;
+        event.currentTarget.style.removeProperty('--wave-x');
+        event.currentTarget.style.removeProperty('--wave-y');
+        event.currentTarget.style.removeProperty('--wave-tilt');
+      }}
+    >
+      <div className="cinematic-sea" aria-hidden="true">
+        <div className="cinematic-print">
+          {showFilm && (
+            <video
+              className="cinematic-surf-film"
+              src={surfFilm}
+              autoPlay
+              muted
+              playsInline
+              data-playing={filmPlaying || undefined}
+              onPlaying={() => setFilmPlaying(true)}
+              onError={() => setFilmPlaying(false)}
+            />
+          )}
+        </div>
       </div>
-    </MotionConfig>
+      <div className="cinematic-title">
+        <CinematicMark />
+        <h1>Urmzd Mukhammadnaim</h1>
+        <figure className="cinematic-quote">
+          <blockquote>{openingQuote.quote}</blockquote>
+          {openingQuote.author && <figcaption>{openingQuote.author}</figcaption>}
+        </figure>
+      </div>
+      <div className="cinematic-social">
+        <SocialDock mobileClassName="z-40" desktopClassName="landing-social-desktop z-40" />
+      </div>
+    </div>
   );
 }
