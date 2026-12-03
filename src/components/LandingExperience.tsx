@@ -1,121 +1,83 @@
 'use client';
 
-import { MotionConfig, motion } from 'motion/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
-
+import { useEffect, useState } from 'react';
+import CinematicMark from '@/components/CinematicMark';
 import SocialDock from '@/components/SocialDock';
 import { PlexusBackground } from '@/components/ui/plexus-background';
 import { CODEX } from '@/components/ui/plexus-shapes';
-import { useTextScramble } from '@/hooks/useTextScramble';
+import '@/styles/landing.css';
 
-const NAME_CHARS = 'URMZD MUKHAMMADNAIM'.split('');
+const WAVE_PATHS = [
+  'M-220 645 C125 754 381 233 724 321 S1146 697 1650 219',
+  'M-220 675 C134 782 396 248 737 339 S1157 728 1650 244',
+  'M-220 702 C155 803 409 268 754 356 S1177 744 1650 270',
+  'M-220 760 C198 836 415 319 768 415 S1172 777 1650 330',
+  'M-220 803 C222 864 437 365 785 456 S1198 800 1650 388',
+];
 
 export default function LandingExperience() {
-  const nameRef = useRef<HTMLHeadingElement>(null);
-  const [nameWidth, setNameWidth] = useState<number | undefined>(undefined);
   const [codexIndex, setCodexIndex] = useState(0);
-
+  const [showPlexus, setShowPlexus] = useState(false);
   const entry = CODEX[codexIndex];
-  const quoteText = useTextScramble(entry.quote);
-  const authorText = useTextScramble(entry.author ?? '');
 
-  const handleCodexChange = useCallback((index: number) => {
-    setCodexIndex(index);
-  }, []);
-
-  // Track name element width via ResizeObserver
   useEffect(() => {
-    const el = nameRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => {
-      setNameWidth(entry.contentRect.width);
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let timer: number | undefined;
+    const update = () => {
+      window.clearTimeout(timer);
+      if (motion.matches) {
+        timer = window.setTimeout(() => {
+          const context = document.createElement('canvas').getContext('webgl2');
+          if (context) {
+            context.getExtension('WEBGL_lose_context')?.loseContext();
+            setShowPlexus(true);
+          }
+        }, 1200);
+      } else {
+        setShowPlexus(false);
+      }
+    };
+    update();
+    motion.addEventListener('change', update);
+    return () => {
+      motion.removeEventListener('change', update);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="landing-root">
-        <PlexusBackground className="pointer-events-auto" onCodexChange={handleCodexChange} />
-
-        <motion.div
-          className="final-card-container pointer-events-none"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-        >
-          <div className="relative flex w-full min-w-0 flex-col items-center">
-            <div className="w-full max-w-3xl">
-              <div className="landing-hero pointer-events-auto">
-                <h1 ref={nameRef} className="landing-hero-name" aria-label="Urmzd Mukhammadnaim">
-                  {NAME_CHARS.map((char, i) => {
-                    const baseDelay = 0.6 + i * 0.04;
-                    return char === ' ' ? (
-                      <motion.span
-                        key={`space-${i}`}
-                        className="w-full"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.5, delay: baseDelay }}
-                      />
-                    ) : (
-                      <motion.span
-                        key={`char-${i}`}
-                        className="landing-hero-char"
-                        initial={{
-                          opacity: 0,
-                          y: 20,
-                          color: 'var(--brand)',
-                          textShadow:
-                            '0 0 20px oklch(from var(--brand) l c h / 70%), 0 0 40px oklch(from var(--brand) l c h / 35%)',
-                        }}
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          color: 'var(--foreground)',
-                          textShadow: '0 0 0px transparent',
-                        }}
-                        transition={{
-                          opacity: { duration: 0.3, delay: baseDelay },
-                          y: { duration: 0.4, delay: baseDelay, ease: [0.25, 0.46, 0.45, 0.94] },
-                          color: { duration: 1.0, delay: baseDelay + 0.3 },
-                          textShadow: { duration: 1.2, delay: baseDelay + 0.2 },
-                        }}
-                      >
-                        {char}
-                      </motion.span>
-                    );
-                  })}
-                </h1>
-
-                <motion.div
-                  className="landing-hero-sub"
-                  style={nameWidth ? { maxWidth: nameWidth } : undefined}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 1.4 }}
-                >
-                  <span className="landing-hero-quote">{quoteText}</span>
-                  {authorText && <span className="landing-hero-author">{authorText}</span>}
-                </motion.div>
-              </div>
-            </div>
-
-            <motion.div
-              className="pointer-events-auto flex flex-col items-center gap-3 mt-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 1.6 }}
-            >
-              <SocialDock
-                mobileClassName="z-40"
-                desktopClassName="landing-social-desktop fixed bottom-16 left-1/2 -translate-x-1/2 z-40"
-              />
-            </motion.div>
-          </div>
-        </motion.div>
+    <div className="cinematic-landing">
+      {showPlexus && (
+        <PlexusBackground
+          className="cinematic-plexus pointer-events-auto"
+          onCodexChange={setCodexIndex}
+        />
+      )}
+      <svg
+        className="cinematic-waves"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {WAVE_PATHS.map((path) => (
+          <path key={path} d={path} pathLength="1" vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
+      <div className="cinematic-title">
+        <CinematicMark />
+        <h1>Urmzd Mukhammadnaim</h1>
+        <figure className="cinematic-quote">
+          <blockquote>{entry.quote}</blockquote>
+          {entry.author && <figcaption>{entry.author}</figcaption>}
+        </figure>
       </div>
-    </MotionConfig>
+      <div className="cinematic-social">
+        <SocialDock
+          mobileClassName="z-40"
+          desktopClassName="landing-social-desktop fixed bottom-16 left-1/2 -translate-x-1/2 z-40"
+        />
+      </div>
+    </div>
   );
 }
