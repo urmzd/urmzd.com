@@ -27,7 +27,7 @@ The site's visual identity is:
 - **Minimal and dark-themed** — uses Tailwind CSS v4 with a dark mode default, muted foreground text, subtle borders.
 - **Motion-aware** — uses `motion` (Framer Motion) for animations with `useReducedMotion` support. Visuals should not fight the animation layer.
 - **Content-forward** — visuals support the text, not the other way around. Large hero images are used sparingly (timeline, project detail pages). Blog posts are text-heavy with optional embeds.
-- **WebGL accents** — the landing page uses a Three.js plexus background. Visuals added nearby should not clash with this.
+- **Homepage** — the wave frames the centered identity, and the logo paints in on arrival. Review the crest, text contrast, and the reduced-motion state in both themes. The reference includes the artwork, captures, and implementation links. [Homepage splash design](../../design/splash/README.md)
 
 When evaluating feel, check:
 - Does the visual feel consistent with the dark, minimal aesthetic?
