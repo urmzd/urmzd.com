@@ -4,10 +4,6 @@ interface ImageCredit {
 }
 
 export const imageCredits: Record<string, ImageCredit> = {
-  '/images/splash/kanagawa-woodblock.webp': {
-    photographer: 'Katsushika Hokusai, The Metropolitan Museum of Art',
-    url: 'https://www.metmuseum.org/art/collection/search/45434',
-  },
   '/images/splash/ash-surf.mp4': {
     photographer: 'Andrew Avitt, U.S. Forest Service',
     url: 'https://www.dvidshub.net/video/1021372/willow-creek-picnic-area-and-beach',

@@ -8,8 +8,6 @@ import '@/styles/landing.css';
 
 const openingQuote = CODEX[0];
 const surfFilm = '/images/splash/ash-surf.mp4';
-const woodblock = '/images/splash/kanagawa-woodblock.webp';
-const woodblockSmall = '/images/splash/kanagawa-woodblock-960.webp';
 
 export default function LandingExperience() {
   const [showFilm, setShowFilm] = useState(false);
@@ -32,9 +30,9 @@ export default function LandingExperience() {
     const bounds = stage.getBoundingClientRect();
     const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
     const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
-    stage.style.setProperty('--wave-x', `${x * 7}%`);
-    stage.style.setProperty('--wave-y', `${y * 5}%`);
-    stage.style.setProperty('--wave-tilt', `${x * 2.2}deg`);
+    stage.style.setProperty('--wave-x', `${x * 5}%`);
+    stage.style.setProperty('--wave-y', `${y * 3.5}%`);
+    stage.style.setProperty('--wave-tilt', `${x * 1.2}deg`);
   }
 
   return (
@@ -61,10 +59,6 @@ export default function LandingExperience() {
     >
       <div className="cinematic-sea" aria-hidden="true">
         <div className="cinematic-print">
-          <picture>
-            <source media="(max-width: 600px)" srcSet={woodblockSmall} />
-            <img src={woodblock} alt="" fetchPriority="high" />
-          </picture>
           {showFilm && (
             <video
               className="cinematic-surf-film"
@@ -88,10 +82,7 @@ export default function LandingExperience() {
         </figure>
       </div>
       <div className="cinematic-social">
-        <SocialDock
-          mobileClassName="z-40"
-          desktopClassName="landing-social-desktop fixed bottom-16 left-1/2 -translate-x-1/2 z-40"
-        />
+        <SocialDock mobileClassName="z-40" desktopClassName="landing-social-desktop z-40" />
       </div>
     </div>
   );

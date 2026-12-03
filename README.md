@@ -64,7 +64,7 @@ This repo's conventions are available as portable agent skills in [`skills/`](sk
 
 ## Splash artwork
 
-The homepage uses the Metropolitan Museum of Art’s public-domain scan of Katsushika Hokusai’s woodblock print. [Under the Wave off Kanagawa](https://www.metmuseum.org/art/collection/search/45434)
+The homepage uses AI-generated artwork in the style of Japanese woodblock prints. The dark and light artwork each have landscape and portrait compositions.
 
 A cropped, slowed, monochrome excerpt provides the moving water texture. Andrew Avitt, U.S. Forest Service, filmed the public-domain footage. [Willow Creek Picnic Area and Beach](https://www.dvidshub.net/video/1021372/willow-creek-picnic-area-and-beach)
 

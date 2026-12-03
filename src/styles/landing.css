@@ -2,26 +2,30 @@
   --ink-light: #565451;
   --ink-middle: #393633;
   --ink-deep: #20201f;
-  --sea-matte: #f5f1e9;
-  --sea-scrim: rgb(245 241 233 / 52%);
-  --print-grade: saturate(0.58) contrast(1.04);
+  --sea-matte: #f9eedb;
+  --sea-scrim: rgb(249 238 219 / 65%);
+  --sea-edge: rgb(253 249 240 / 87%);
+  --wave-landscape: url("/images/splash/wave-paper.webp");
+  --wave-portrait: url("/images/splash/wave-paper-portrait.webp");
   position: relative;
   isolation: isolate;
   display: grid;
   min-height: 100svh;
   place-items: center;
   overflow: clip;
-  padding: 4.5rem 1.25rem 6rem;
-  background: linear-gradient(var(--background), var(--sea-matte) 36% 58%, var(--background));
+  padding: 4.5rem 1.25rem clamp(12.5rem, 25svh, 15rem);
+  background: var(--sea-matte);
 }
 
 .dark .cinematic-landing {
   --ink-light: #f5f2ed;
   --ink-middle: #d7d3cb;
   --ink-deep: #9e9a92;
-  --sea-matte: #101214;
-  --sea-scrim: rgb(16 18 20 / 62%);
-  --print-grade: saturate(0.52) brightness(0.77) contrast(1.12);
+  --sea-matte: #242423;
+  --sea-scrim: rgb(34 34 33 / 60%);
+  --sea-edge: rgb(10 10 10 / 88%);
+  --wave-landscape: url("/images/splash/wave-charcoal.webp");
+  --wave-portrait: url("/images/splash/wave-charcoal-portrait.webp");
 }
 
 .cinematic-sea {
@@ -29,76 +33,45 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  /* Keep the feather fixed while the print moves underneath it. */
-  mask-image:
-    linear-gradient(
-      to bottom,
-      transparent,
-      rgb(0 0 0 / 20%) 7%,
-      rgb(0 0 0 / 80%) 16%,
-      #000 24% 62%,
-      rgb(0 0 0 / 78%) 73%,
-      rgb(0 0 0 / 25%) 88%,
-      transparent
-    ),
-    linear-gradient(
-      to right,
-      #000 27%,
-      rgb(0 0 0 / 87%) 38%,
-      rgb(0 0 0 / 56%) 49%,
-      rgb(0 0 0 / 23%) 61%,
-      rgb(0 0 0 / 5%) 72%,
-      transparent 80%
-    );
-  mask-composite: intersect;
+}
+
+.cinematic-sea::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(to bottom, var(--sea-edge), transparent 16% 79%, var(--background)),
+    radial-gradient(ellipse 52% 34% at 50% 43%, var(--sea-scrim), transparent 100%);
 }
 
 .cinematic-print {
   position: absolute;
-  inset: -10% 14% -10% -12%;
+  inset: -9% -22% -9% -9%;
   isolation: isolate;
+  background: var(--wave-landscape) center 46% / cover no-repeat;
 }
 
-.cinematic-print img,
 .cinematic-surf-film {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 40% 45%;
-}
-
-.cinematic-print img {
-  filter: var(--print-grade);
-}
-
-.cinematic-surf-film {
+  object-position: center;
   opacity: 0;
   mix-blend-mode: soft-light;
-  mask-image: linear-gradient(to bottom, transparent 20%, #000 84%);
+  mask-image: linear-gradient(to bottom, transparent 47%, #000 84%);
   transition: opacity 600ms ease-out;
 }
 
 .cinematic-surf-film[data-playing] {
-  opacity: 0.36;
-}
-
-@media (min-width: 50rem) {
-  .cinematic-landing {
-    justify-items: end;
-  }
-
-  .cinematic-landing .cinematic-title {
-    width: min(45%, 45rem);
-    margin-inline-end: 5vw;
-  }
+  opacity: 0.32;
 }
 
 .cinematic-title {
   position: relative;
   display: grid;
-  width: min(100%, 68rem);
+  width: min(100%, 48rem);
   justify-items: center;
   text-align: center;
   pointer-events: none;
@@ -114,7 +87,7 @@
 
 .cinematic-title h1 {
   margin: 0;
-  font-size: clamp(2rem, 4.45vw, 4.4rem);
+  font-size: clamp(2rem, 4.1vw, 3.85rem);
   font-weight: 650;
   line-height: 0.99;
   letter-spacing: -0.045em;
@@ -152,6 +125,15 @@
   inset-inline: 0;
   display: flex;
   justify-content: center;
+}
+
+.cinematic-social a {
+  border-radius: 50%;
+}
+
+.cinematic-social a:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -194,34 +176,10 @@
   }
 }
 
-@media (max-width: 49.99rem) {
-  .cinematic-landing {
-    align-items: end;
-    padding-block-end: clamp(12.5rem, 24svh, 14.5rem);
-  }
-
+@media (max-width: 50rem) and (orientation: portrait) {
   .cinematic-print {
-    inset: -10% -15% auto -15%;
-    height: 86%;
-  }
-
-  .cinematic-print img {
-    object-position: 28% 39%;
-  }
-
-  .cinematic-sea {
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(0 0 0 / 22%) 7%,
-      rgb(0 0 0 / 82%) 15%,
-      #000 23% 30%,
-      rgb(0 0 0 / 85%) 38%,
-      rgb(0 0 0 / 52%) 47%,
-      rgb(0 0 0 / 23%) 55%,
-      rgb(0 0 0 / 5%) 64%,
-      transparent 71%
-    );
+    inset-inline: -13%;
+    background: var(--wave-portrait) 57% 63% / cover no-repeat;
   }
 
   .cinematic-mark {
@@ -274,10 +232,19 @@
 
 @media (max-height: 600px) and (orientation: landscape) {
   .cinematic-landing {
-    padding-block-end: 5.5rem;
+    align-content: center;
+    row-gap: 1rem;
+    padding-block: 4rem 1rem;
   }
 
   .cinematic-landing .cinematic-social {
-    inset-block-end: 1.25rem;
+    position: relative;
+    inset: auto;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 34rem) and (orientation: landscape) {
+  .cinematic-social [role="toolbar"] {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
   }
 }
