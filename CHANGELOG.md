@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.0 (2026-12-03)
+
+### Features
+
+- **site**: center the splash and redraw the surf (#52) ([30e60f7](https://github.com/urmzd/urmzd.com/commit/30e60f7d52f3d1c753d6009cf18f02c2458df89b))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.27.0...v0.28.0)
+
+
 ## 0.27.0 (2026-11-22)
 
 ### Features
