@@ -33,16 +33,10 @@ const personSchema = {
 };
 
 // Generate OG image URL from slug if not provided
-// For blog posts (/blog/slug/), we want /og/slug.png
-// For index (/), we want /og/index.png
+// Version generated thumbnails so clients can fetch updates to immutable images.
 function getOgImagePath(pathname: string): string {
-  if (pathname === '/' || pathname === '') {
-    return '/og/index.png';
-  }
-  // Extract the last meaningful segment (e.g., /blog/welcome/ -> welcome)
-  const segments = pathname.split('/').filter(Boolean);
-  const slug = segments[segments.length - 1];
-  return `/og/${slug}.png`;
+  const slug = pathname.split('/').filter(Boolean).at(-1) ?? 'index';
+  return `/og/${slug}.png?v=2`;
 }
 
 const ogImageUrl = image

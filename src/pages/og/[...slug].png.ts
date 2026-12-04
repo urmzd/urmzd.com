@@ -69,15 +69,16 @@ function formatDate(date: Date): string {
 }
 
 const C = {
-  bg: '#1a1a1e',
   cardBg: '#222226',
   cardBorder: '#2e2e33',
   text: '#fafafa',
   muted: '#a1a1aa',
-  mutedSubtle: '#71717a',
+  mutedSubtle: '#8f8f99',
   brand: '#F8C300',
-  glowBg: '#2a2518',
 } as const;
+
+const width = 1200;
+const height = 630;
 
 // biome-ignore lint/suspicious/noExplicitAny: satori vdom nodes
 type Node = any;
@@ -162,84 +163,47 @@ function OGImage(
 
   return div(
     {
-      height: '100%',
-      width: '100%',
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: C.bg,
+      width,
+      height,
+      boxSizing: 'border-box',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      backgroundColor: C.cardBg,
+      backgroundImage: [
+        'radial-gradient(circle 250px at 1050px 150px, rgba(42, 37, 24, 0.6) 99.5%, transparent 100%)',
+        'radial-gradient(circle 175px at 95px 535px, rgba(30, 34, 24, 0.5) 99.5%, transparent 100%)',
+      ].join(', '),
+      borderRadius: '20px',
+      border: `1px solid ${C.cardBorder}`,
+      // Keep the author row above the title overlay used by social previews.
+      padding: '40px 52px 88px',
       fontFamily: 'Inter',
-      position: 'relative',
     },
     [
-      // Background glow — top-right
-      div(
-        {
-          position: 'absolute',
-          top: '-100px',
-          right: '-100px',
-          width: '500px',
-          height: '500px',
-          borderRadius: '50%',
-          backgroundColor: C.glowBg,
-          opacity: 0.6,
-        },
-        [],
-      ),
-      // Background glow — bottom-left
-      div(
-        {
-          position: 'absolute',
-          bottom: '-80px',
-          left: '-80px',
-          width: '350px',
-          height: '350px',
-          borderRadius: '50%',
-          backgroundColor: '#1e2218',
-          opacity: 0.5,
-        },
-        [],
-      ),
-      // Main card
-      div(
-        {
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          width: '1120px',
-          height: '550px',
-          backgroundColor: C.cardBg,
-          borderRadius: '20px',
-          border: `1px solid ${C.cardBorder}`,
-          padding: '48px 52px',
-        },
-        [
-          // Top: logo + title + description
-          div({ flexDirection: 'column', gap: '20px' }, [
-            img(logoDataUri, 40, 40),
-            text(
-              {
-                fontSize: '48px',
-                fontWeight: 700,
-                color: C.text,
-                lineHeight: 1.15,
-                letterSpacing: '-0.02em',
-                maxWidth: '900px',
-              },
-              title,
-            ),
-            text(
-              {
-                fontSize: '22px',
-                color: C.muted,
-                lineHeight: 1.5,
-                maxWidth: '800px',
-              },
-              description,
-            ),
-          ]),
-          // Bottom: accent line + tags + author
-          div({ flexDirection: 'column', gap: '16px' }, bottomChildren),
-        ],
-      ),
+      div({ flexDirection: 'column', gap: '20px' }, [
+        img(logoDataUri, 40, 40),
+        text(
+          {
+            fontSize: '48px',
+            fontWeight: 700,
+            color: C.text,
+            lineHeight: 1.15,
+            letterSpacing: '-0.02em',
+            maxWidth: '900px',
+          },
+          title,
+        ),
+        text(
+          {
+            fontSize: '22px',
+            color: C.muted,
+            lineHeight: 1.5,
+            maxWidth: '800px',
+          },
+          description,
+        ),
+      ]),
+      div({ flexDirection: 'column', gap: '16px' }, bottomChildren),
     ],
   );
 }
@@ -252,8 +216,8 @@ export const GET: APIRoute = async ({ props }) => {
   const svg = await satori(
     OGImage({ title, description, pubDate, readTime, tags, slug }, authorDataUri) as any,
     {
-      width: 1200,
-      height: 630,
+      width,
+      height,
       fonts: [
         {
           name: 'Inter',
