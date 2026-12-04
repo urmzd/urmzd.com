@@ -4,6 +4,18 @@ import Hero from '@/components/Hero';
 ---
 
 <BaseLayout title="Urmzd Mukhammadnaim" showSocialDock={false} fullScreen>
+  <script is:inline slot="head">
+    const waveTheme = document.documentElement.classList.contains('dark') ? 'charcoal' : 'paper';
+    const waveCrop = matchMedia('(max-width: 50rem) and (orientation: portrait)').matches
+      ? '-portrait'
+      : '';
+    const wavePreload = document.createElement('link');
+    wavePreload.rel = 'preload';
+    wavePreload.as = 'image';
+    wavePreload.fetchPriority = 'high';
+    wavePreload.href = `/images/splash/wave-${waveTheme}${waveCrop}.webp`;
+    document.head.append(wavePreload);
+  </script>
   <div>
     <Hero client:load />
   </div>
