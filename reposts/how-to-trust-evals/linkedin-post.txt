@@ -1,0 +1,7 @@
+Man, I wish evals were easy. Run the same one twice and the answer changes. 🤦
+
+And here I thought I was the flaky part of the test. I wrote about how to tell when an eval is worth trusting.
+
+Read the full post: https://urmzd.com/blog/how-to-trust-evals
+
+#Evals
