@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.28.2 (2026-12-04)
+
+### Bug Fixes
+
+- **site**: keep social preview text above the background (#56) ([6c2f8cf](https://github.com/urmzd/urmzd.com/commit/6c2f8cf1af1611a75abe60de9daea5b21097aeea))
+
+### Misc
+
+- **blog**: publish how to trust evals (#55) ([af0e963](https://github.com/urmzd/urmzd.com/commit/af0e963603171c9ac55192e27189dd05d5168069))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.28.1...v0.28.2)
+
+
 ## 0.28.1 (2026-12-04)
 
 ### Bug Fixes
