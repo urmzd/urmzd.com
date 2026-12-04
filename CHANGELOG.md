@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.28.1 (2026-12-04)
+
+### Bug Fixes
+
+- **home**: show wave artwork on first paint (#54) ([ad3fbd4](https://github.com/urmzd/urmzd.com/commit/ad3fbd4a4838348bc57ec29b3d123e2319d00b32))
+
+### Misc
+
+- **site**: preserve the splash artwork and design reference (#53) ([1575f88](https://github.com/urmzd/urmzd.com/commit/1575f88e07c72ec993ebaaee6e6d76e908eadab1))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.28.0...v0.28.1)
+
+
 ## 0.28.0 (2026-12-03)
 
 ### Features
