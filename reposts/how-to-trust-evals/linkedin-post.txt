@@ -1,7 +1,7 @@
-Run the same eval twice and the same trace can get two verdicts. How do you decide which one to trust?
+Man, I wish evals were easy. Run the same one twice and the answer changes. 🤦
 
-Regrade a saved trace to check consistency. Compare the judge with human labels. Then check whether your test cases reflect what users actually do.
+And here I thought I was the flaky part of the test. I wrote about how to tell when an eval is worth trusting.
 
 Read the full post: https://urmzd.com/blog/how-to-trust-evals
 
-#AI #CriticalThinking #Inference #Evals #Architecture
+#Evals
