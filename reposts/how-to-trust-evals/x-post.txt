@@ -1,0 +1,3 @@
+Run the same eval twice and the same trace can get two verdicts. How do you decide which one to trust?
+
+https://urmzd.com/blog/how-to-trust-evals
