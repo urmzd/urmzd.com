@@ -102,7 +102,7 @@ const {
     <link rel="apple-touch-icon" href="/icons/icon-180x180.png" />
     <title>{title}</title>
   </head>
-  <body class:list={["min-h-screen bg-background text-foreground antialiased", fullScreen && "h-dvh overflow-hidden"]}>
+  <body class:list={["bg-background text-foreground antialiased", fullScreen ? "h-dvh min-h-screen overflow-hidden" : "flex min-h-dvh flex-col"]}>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring">Skip to main content</a>
     <script>
       import { resizeEmbeds } from '@/lib/resizeEmbeds';
@@ -116,7 +116,7 @@ const {
     </script>
     <AutoHideHeader client:load />
     <CommandPalette client:load />
-    <main id="main-content">
+    <main id="main-content" class={fullScreen ? undefined : "grow"}>
       <slot />
     </main>
     <Footer class={fullScreen ? "fixed bottom-0 inset-x-0 z-30" : undefined} />
