@@ -14,18 +14,18 @@
     // The former Humagen guide keeps its paths on the new domain.
     // Orchagent paths go to the corresponding SDK guides.
     (function () {
-      var moved = { humagen: "https://docs.withhumagen.com/" };
+      var moved = { humagen: "https://docs.withhumagen.com/", saige: "/humagen-sdk/" };
       var match = location.pathname.match(/^\/([^/]+)(?:\/(.*))?$/);
       if (!match) return;
       var book = match[1];
       var path = (match[2] || "").replace(/(?:\/)?index\.html$/, "").replace(/\/$/, "");
       if (book === "orchagent") {
         var sdkPaths = {
-          "guides/first-run": "/saige/",
-          "guides/sessions": "/saige/architecture/orchestration-sessions/"
+          "guides/first-run": "/humagen-sdk/",
+          "guides/sessions": "/humagen-sdk/architecture/orchestration-sessions/"
         };
-        var target = Object.hasOwn(sdkPaths, path) ? sdkPaths[path] : "/saige/architecture/orchestration/";
-        location.replace(target + location.search);
+        var target = Object.hasOwn(sdkPaths, path) ? sdkPaths[path] : "/humagen-sdk/architecture/orchestration/";
+        location.replace(target + location.search + location.hash);
       } else if (Object.hasOwn(moved, book)) {
         location.replace(moved[book] + (match[2] || "") + location.search + location.hash);
       }

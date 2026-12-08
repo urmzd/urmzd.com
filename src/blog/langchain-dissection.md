@@ -106,7 +106,7 @@ Here's what's actually happening under the hood of every RAG pipeline and every 
 
 The engineers who understand these underlying principles can work directly with the provider APIs — which are, in every case, a handful of parameters around a message array and a tool interface — and compose from there. The engineers who don't will reach for a framework that encapsulates what they don't yet understand. The problem is structural: once you're depending on an abstraction that buries the underlying mechanics, you no longer have the knowledge required to maintain the system correctly. Abstractions are supposed to reduce complexity. These frameworks extend it, and then sell you the tooling to manage the complexity they introduced.
 
-If you want to see what this looks like in practice, [saige](https://github.com/urmzd/saige) is my own Go SDK built on these principles — one method on the Provider interface, orthogonal packages, OTel for observability. The stack trace stays readable without purchasing anything.
+If you want to see what this looks like in practice, [Humagen SDK](https://github.com/urmzd/humagen-sdk) is my own Go SDK built on these principles — one method on the Provider interface, orthogonal packages, OTel for observability. The stack trace stays readable without purchasing anything.
 
 ---
 
