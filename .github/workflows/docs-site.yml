@@ -45,15 +45,12 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           live=$(curl -fsS https://docs.urmzd.com/versions.json || echo '{}')
-          for entry in saige:humagen-sdk orchagent:orchagent; do
-            book=${entry%%:*}
-            repo=${entry#*:}
-            head=$(git ls-remote "https://github.com/urmzd/$repo.git" refs/heads/main | cut -f1)
-            if [ "$(jq -r --arg b "$book" '.[$b] // ""' <<<"$live")" != "$head" ]; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-          done
-          echo "changed=false" >> "$GITHUB_OUTPUT"
+          head=$(git ls-remote https://github.com/urmzd/humagen-sdk.git refs/heads/main | cut -f1)
+          if [ "$(jq -r '.saige // ""' <<<"$live")" != "$head" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check landing page and 404
         if: steps.changes.outputs.changed == 'true'
         run: python3 docs-site/scripts/check_site.py
