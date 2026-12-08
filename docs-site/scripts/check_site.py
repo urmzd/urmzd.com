@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlsplit
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
-BOOKS = {"/saige/", "/orchagent/", "https://docs.withhumagen.com/", "https://docs.o4ve.com/"}
+BOOKS = {"/saige/", "/saige/architecture/orchestration/", "https://docs.withhumagen.com/", "https://docs.o4ve.com/"}
 # Guides that moved to their own domain: the old directory must redirect there.
 MOVED = {"humagen": "https://docs.withhumagen.com/"}
 
@@ -36,6 +36,8 @@ for name, required in [("index.html", BOOKS), ("404.html", {"/"})]:
     missing = required - links.anchors
     if missing:
         raise SystemExit(f"{name} is missing links to {sorted(missing)}")
+    if name == "index.html" and any(link.startswith("/orchagent/") for link in links.anchors):
+        raise SystemExit("Orchestration is part of the SDK guide")
     if not links.stylesheets:
         raise SystemExit(f"{name} is missing its stylesheet")
     for asset in links.assets:
@@ -57,6 +59,10 @@ for book, target in MOVED.items():
             raise SystemExit(f"{stub.relative_to(PUBLIC)} must redirect to {url}")
     if f'{book}: "{target}"' not in (PUBLIC / "404.html").read_text():
         raise SystemExit(f"404.html must send /{book}/ deep links to {target}")
+
+orchagent_stub = (PUBLIC / "orchagent/index.html").read_text()
+if 'content="0; url=/saige/architecture/orchestration/"' not in orchagent_stub:
+    raise SystemExit("The old Orchagent guide must redirect to the SDK's orchestration guide")
 
 # Product repos load this stylesheet directly from the account domain.
 if not (PUBLIC / "brand/zensical.css").is_file():

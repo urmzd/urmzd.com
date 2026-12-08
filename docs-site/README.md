@@ -4,10 +4,9 @@ This directory is the account site at [docs.urmzd.com](https://docs.urmzd.com/),
 
 | To update | Change the source in | Published address |
 | --- | --- | --- |
-| Agent SDK guide | [urmzd/saige](https://github.com/urmzd/saige) | [Saige](https://docs.urmzd.com/saige/) |
-| Agent orchestration guide | [urmzd/orchagent](https://github.com/urmzd/orchagent) | [Orchagent](https://docs.urmzd.com/orchagent/) |
+| Agent SDK guide | [urmzd/humagen-sdk](https://github.com/urmzd/humagen-sdk) | [Humagen SDK](https://docs.urmzd.com/saige/) |
 | Workspace guide | [urmzd/humagen](https://github.com/urmzd/humagen) | [Humagen](https://docs.withhumagen.com/), published from its own repository |
-| Agent systems guide | [urmzd/o4ve](https://github.com/urmzd/o4ve) | [O4VE](https://docs.o4ve.com/), published from its own repository |
+| Agent systems guide | [urmzd/humagen-labs](https://github.com/urmzd/humagen-labs) | [O4VE](https://docs.o4ve.com/), published from its own repository |
 
 ## Change the landing page
 
@@ -39,14 +38,14 @@ Books can load `/brand/zensical.css`, `/brand/logo-mark.svg` and `/brand/favicon
 Build the guide in its product repository. Keep a checkout of [urmzd.com](https://github.com/urmzd/urmzd.com) beside that repository. From the product root, mount its generated `site/` and the account’s brand assets under the same paths that the published site serves.
 
 ```sh
-project=saige  # or orchagent
+project=saige
 preview_dir=$(mktemp -d)
 ln -s "$PWD/site" "$preview_dir/$project"
 ln -s "$PWD/../urmzd.com/docs-site/public/brand" "$preview_dir/brand"
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview_dir"
 ```
 
-For `project=saige`, open [the local Saige guide](http://127.0.0.1:8000/saige/). Use `/orchagent/` for the other guide. Stop with Ctrl+C. The temporary directory contains only links to the guide and shared assets.
+Open [the local Humagen SDK guide](http://127.0.0.1:8000/saige/). Stop with Ctrl+C. The temporary directory contains only links to the guide and shared assets.
 
 ## Publish a project guide
 
@@ -54,6 +53,6 @@ Change the Markdown and `zensical.toml` in the product repository and merge to `
 
 ## How URLs resolve
 
-`docs.urmzd.com` is served from the S3 bucket `docs.urmzd.com` behind CloudFront. [`urmzd/infra`](https://github.com/urmzd/infra) manages the bucket, distribution, DNS and the `DOCS_AWS_ROLE_ARN` and `DOCS_AWS_REGION` secrets this repository deploys with. CloudFront serves `index.html` for a directory and `404.html` for a missing path. Saige and Orchagent are directories of this one site. Each book's `site_url` in `zensical.toml` must match its published address above.
+`docs.urmzd.com` is served from the S3 bucket `docs.urmzd.com` behind CloudFront. [`urmzd/infra`](https://github.com/urmzd/infra) manages the bucket, distribution, DNS and the `DOCS_AWS_ROLE_ARN` and `DOCS_AWS_REGION` secrets this repository deploys with. CloudFront serves `index.html` for a directory and `404.html` for a missing path. The Humagen SDK guide uses `/saige/`. Old `/orchagent/` links lead to the SDK orchestration guide.
 
 Humagen and O4VE publish their own guides the same way, from their own repositories, at `docs.withhumagen.com` and `docs.o4ve.com`. This site links to them. S3 cannot redirect, so `public/humagen/` holds a meta-refresh stub for every page the guide had at `docs.urmzd.com/humagen/`, each pointing at the same path on `docs.withhumagen.com`, and `public/404.html` covers any other `/humagen/...` address. `scripts/check_site.py` checks both.

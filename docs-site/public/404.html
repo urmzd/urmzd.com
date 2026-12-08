@@ -11,13 +11,23 @@
   <link rel="stylesheet" href="/style.css">
   <script src="/brand/theme.js"></script>
   <script>
-    // Guides that moved to their own domain keep their old deep links. Each
-      // old page also has a stub under its old path; this covers the rest.
+    // The former Humagen guide keeps its paths on the new domain.
+    // Orchagent paths go to the corresponding SDK guides.
     (function () {
       var moved = { humagen: "https://docs.withhumagen.com/" };
-      var match = location.pathname.match(/^\/([^/]+)\/(.*)$/);
-      if (match && moved[match[1]]) {
-        location.replace(moved[match[1]] + match[2] + location.search + location.hash);
+      var match = location.pathname.match(/^\/([^/]+)(?:\/(.*))?$/);
+      if (!match) return;
+      var book = match[1];
+      var path = (match[2] || "").replace(/(?:\/)?index\.html$/, "").replace(/\/$/, "");
+      if (book === "orchagent") {
+        var sdkPaths = {
+          "guides/first-run": "/saige/",
+          "guides/sessions": "/saige/architecture/orchestration-sessions/"
+        };
+        var target = Object.hasOwn(sdkPaths, path) ? sdkPaths[path] : "/saige/architecture/orchestration/";
+        location.replace(target + location.search);
+      } else if (Object.hasOwn(moved, book)) {
+        location.replace(moved[book] + (match[2] || "") + location.search + location.hash);
       }
     })();
   </script>
