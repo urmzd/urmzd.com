@@ -4,10 +4,10 @@ This directory is the account site at [docs.urmzd.com](https://docs.urmzd.com/),
 
 | To update | Change the source in | Published address |
 | --- | --- | --- |
-| Agent SDK guide | [urmzd/saige](https://github.com/urmzd/saige) | [Saige](https://docs.urmzd.com/saige/) |
+| Agent SDK guide | [urmzd/humagen-sdk](https://github.com/urmzd/humagen-sdk) | [Humagen SDK](https://docs.urmzd.com/saige/) |
 | Agent orchestration guide | [urmzd/orchagent](https://github.com/urmzd/orchagent) | [Orchagent](https://docs.urmzd.com/orchagent/) |
 | Workspace guide | [urmzd/humagen](https://github.com/urmzd/humagen) | [Humagen](https://docs.withhumagen.com/), published from its own repository |
-| Agent systems guide | [urmzd/o4ve](https://github.com/urmzd/o4ve) | [O4VE](https://docs.o4ve.com/), published from its own repository |
+| Agent systems guide | [urmzd/humagen-labs](https://github.com/urmzd/humagen-labs) | [O4VE](https://docs.o4ve.com/), published from its own repository |
 
 ## Change the landing page
 
