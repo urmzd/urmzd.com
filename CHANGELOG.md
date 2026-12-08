@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.28.3 -->
+## 0.28.3 (2026-12-08)
+
+### Bug Fixes
+
+- **docs**: use the renamed Humagen repositories (#57) ([39fbf3e](https://github.com/urmzd/urmzd.com/commit/39fbf3e0daba7e995a7ba007581e432487061d13))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.28.2...v0.28.3)
+
+
 ## 0.28.2 (2026-12-04)
 
 ### Bug Fixes
