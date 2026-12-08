@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.28.4 -->
+## 0.28.4 (2026-12-08)
+
+### Bug Fixes
+
+- **docs**: publish the Humagen SDK at its canonical URL (#58) ([3b4eb7c](https://github.com/urmzd/urmzd.com/commit/3b4eb7c804b539a6393f90d7c06c6fa9feeea47f))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.28.3...v0.28.4)
+
+
 <!-- sr:release 0.28.3 -->
 ## 0.28.3 (2026-12-08)
 
