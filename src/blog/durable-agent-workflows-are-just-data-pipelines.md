@@ -181,7 +181,7 @@ When we think of agents specifically, remember:
 - **LLMs produce valid output structures because they've been trained to**, across every major model family, and where training isn't enough, constrained decoding and schema validation close the gap. Structure is a property of the contract, not luck.
 - **MCP, skills, and friends are system-level patterns**, not model capabilities. They're all the same move: use the structured/unstructured boundary to pull context into the loop and push actions out of it. More units, same log.
 
-I've been building these ideas out in the open in [saige](https://github.com/urmzd/saige), a Go SDK for streaming agents. It's the production-shaped version of the prototype above: the agent loop streams typed deltas, subagents are registered as tools and forwarded through the parent's stream with attribution, human-in-the-loop markers gate a tool call pending approval and resolve it with the human's data (the pause-and-resume above, made concrete), and the conversation tree, with branching, checkpoints, and rewind, _is_ the persistence layer. Same pattern, more units.
+I've been building these ideas out in the open in [Humagen SDK](https://github.com/urmzd/humagen-sdk), a Go SDK for streaming agents. It's the production-shaped version of the prototype above: the agent loop streams typed deltas, subagents are registered as tools and forwarded through the parent's stream with attribution, human-in-the-loop markers gate a tool call pending approval and resolve it with the human's data (the pause-and-resume above, made concrete), and the conversation tree, with branching, checkpoints, and rewind, _is_ the persistence layer. Same pattern, more units.
 
 ## When a unit of work writes
 

@@ -46,7 +46,7 @@ jobs:
           fi
           live=$(curl -fsS https://docs.urmzd.com/versions.json || echo '{}')
           head=$(git ls-remote https://github.com/urmzd/humagen-sdk.git refs/heads/main | cut -f1)
-          if [ "$(jq -r '.saige // ""' <<<"$live")" != "$head" ]; then
+          if [ "$(jq -r '."humagen-sdk" // ""' <<<"$live")" != "$head" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -63,6 +63,7 @@ jobs:
         run: |
           python -m pip install zensical==0.1.2
           docs-site/scripts/build_site.sh docs-site/_site
+          python3 docs-site/scripts/check_site.py docs-site/_site
       - uses: actions/upload-artifact@v4
         if: steps.changes.outputs.changed == 'true'
         with:

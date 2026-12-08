@@ -3,10 +3,11 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+import sys
+from urllib.parse import quote, urlsplit
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
-BOOKS = {"/saige/", "/saige/architecture/orchestration/", "https://docs.withhumagen.com/", "https://docs.o4ve.com/"}
+BOOKS = {"/humagen-sdk/", "/humagen-sdk/architecture/orchestration/", "https://docs.withhumagen.com/", "https://docs.o4ve.com/"}
 # Guides that moved to their own domain: the old directory must redirect there.
 MOVED = {"humagen": "https://docs.withhumagen.com/"}
 
@@ -61,7 +62,7 @@ for book, target in MOVED.items():
         raise SystemExit(f"404.html must send /{book}/ deep links to {target}")
 
 orchagent_stub = (PUBLIC / "orchagent/index.html").read_text()
-if 'content="0; url=/saige/architecture/orchestration/"' not in orchagent_stub:
+if 'content="0; url=/humagen-sdk/architecture/orchestration/"' not in orchagent_stub:
     raise SystemExit("The old Orchagent guide must redirect to the SDK's orchestration guide")
 
 # Product repos load this stylesheet directly from the account domain.
@@ -76,3 +77,19 @@ for css in PUBLIC.rglob("*.css"):
         if not target.is_file():
             raise SystemExit(f"{css.name} references missing asset {ref}")
 print("Verified project links, moved-guide redirects, 404 recovery and shared assets")
+
+if len(sys.argv) > 1:
+    site = Path(sys.argv[1])
+    sdk = site / "humagen-sdk"
+    if not (sdk / "index.html").is_file():
+        raise SystemExit("Missing Humagen SDK guide")
+    for page in sdk.rglob("index.html"):
+        relative = page.relative_to(sdk)
+        path = relative.parent.as_posix()
+        target = "/humagen-sdk/" + (quote(path) + "/" if path != "." else "")
+        stub = site / "saige" / relative
+        if not stub.is_file() or f'url={target}"' not in stub.read_text():
+            raise SystemExit(f"Missing redirect for {relative} to {target}")
+        if f'https://docs.urmzd.com{target}"' not in page.read_text():
+            raise SystemExit(f"Wrong canonical address for {relative}")
+    print("Verified published SDK paths and legacy redirects")
