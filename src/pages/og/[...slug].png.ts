@@ -69,15 +69,38 @@ export const getStaticPaths: GetStaticPaths = async () => {
     }));
 
   const sections = [
-    { slug: 'blog', title: 'Blog', description: 'Writing on software, AI agents, evaluation and the tools behind them.' },
-    { slug: 'projects', title: 'Projects', description: 'Open-source tools for AI agents, developer workflows, machine learning and learning.' },
-    { slug: 'research', title: 'Research', description: 'Research projects and experiments by Urmzd Mukhammadnaim.' },
-    { slug: 'about', title: 'About', description: 'Urmzd Mukhammadnaim: software engineer building tools for AI agents and developers.' },
+    {
+      slug: 'blog',
+      title: 'Blog',
+      description: 'Writing on software, AI agents, evaluation and the tools behind them.',
+    },
+    {
+      slug: 'projects',
+      title: 'Projects',
+      description:
+        'Open-source tools for AI agents, developer workflows, machine learning and learning.',
+    },
+    {
+      slug: 'research',
+      title: 'Research',
+      description: 'Research projects and experiments by Urmzd Mukhammadnaim.',
+    },
+    {
+      slug: 'about',
+      title: 'About',
+      description:
+        'Urmzd Mukhammadnaim: software engineer building tools for AI agents and developers.',
+    },
   ]
     .filter((page) => !seen.has(page.slug))
     .map((page) => ({
       params: { slug: page.slug },
-      props: { title: page.title, description: page.description, tags: [] as string[], slug: page.slug },
+      props: {
+        title: page.title,
+        description: page.description,
+        tags: [] as string[],
+        slug: page.slug,
+      },
     }));
 
   return [indexPath, ...blogPaths, ...repoPaths, ...sections];
