@@ -1,5 +1,23 @@
 # Changelog
 
+<!-- sr:release 0.28.5 -->
+## 0.28.5 (2026-12-16)
+
+### Bug Fixes
+
+- **og**: build images for project, research and section pages (#61) ([e9ef5f1](https://github.com/urmzd/urmzd.com/commit/e9ef5f1d56a46bcdc324b332b638855a64dafc37))
+
+### Misc
+
+- **projects**: use anycontext and anyshot, the new repo names (#60) ([f95994a](https://github.com/urmzd/urmzd.com/commit/f95994a942214fa00f1dbde32b43c812ac7f9da1))
+- **docs**: pin AWS credentials action to v6.3.1 (#51) ([6f7ea03](https://github.com/urmzd/urmzd.com/commit/6f7ea031f150fb5a027262bd06f3728e32b0cf4f))
+- **deps**: bump actions/setup-python from 6 to 7 (#49) ([8bd1bb1](https://github.com/urmzd/urmzd.com/commit/8bd1bb187ed285b7d61e7e877ecf3bc345beefb3))
+- **deps**: bump actions/download-artifact from 4 to 8 (#47) ([391ee30](https://github.com/urmzd/urmzd.com/commit/391ee30da6ff38970a053d091182d369694331d7))
+- **deps**: bump actions/checkout from 6 to 7 (#50) ([73f338f](https://github.com/urmzd/urmzd.com/commit/73f338f8c7fc04bbc96a45e2cdb9e40df55a0b9a))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.28.4...v0.28.5)
+
+
 <!-- sr:release 0.28.4 -->
 ## 0.28.4 (2026-12-08)
 
