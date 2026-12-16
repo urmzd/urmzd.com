@@ -47,7 +47,63 @@ export const getStaticPaths: GetStaticPaths = async () => {
     },
   };
 
-  return [indexPath, ...blogPaths];
+  // Project and research pages, and the section index pages, point their
+  // og:image at /og/<last path segment>.png too (see SEOMeta.astro). Without
+  // these entries those URLs were never built, so shared links had no image.
+  const repoEntries = await getCollection('projects');
+  const seen = new Set<string>([indexPath.params.slug, ...blogPaths.map((p) => p.params.slug)]);
+  const repoPaths = repoEntries
+    .filter((entry) => {
+      if (seen.has(entry.id)) return false;
+      seen.add(entry.id);
+      return true;
+    })
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: {
+        title: entry.data.title,
+        description: entry.data.description,
+        tags: entry.data.topics.filter((t) => !['showcase', 'research', 'hidden'].includes(t)),
+        slug: `${entry.data.kind === 'research' ? 'research' : 'projects'}/${entry.id}`,
+      },
+    }));
+
+  const sections = [
+    {
+      slug: 'blog',
+      title: 'Blog',
+      description: 'Writing on software, AI agents, evaluation and the tools behind them.',
+    },
+    {
+      slug: 'projects',
+      title: 'Projects',
+      description:
+        'Open-source tools for AI agents, developer workflows, machine learning and learning.',
+    },
+    {
+      slug: 'research',
+      title: 'Research',
+      description: 'Research projects and experiments by Urmzd Mukhammadnaim.',
+    },
+    {
+      slug: 'about',
+      title: 'About',
+      description:
+        'Urmzd Mukhammadnaim: software engineer building tools for AI agents and developers.',
+    },
+  ]
+    .filter((page) => !seen.has(page.slug))
+    .map((page) => ({
+      params: { slug: page.slug },
+      props: {
+        title: page.title,
+        description: page.description,
+        tags: [] as string[],
+        slug: page.slug,
+      },
+    }));
+
+  return [indexPath, ...blogPaths, ...repoPaths, ...sections];
 };
 
 interface OGImageProps {
