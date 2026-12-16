@@ -42,7 +42,7 @@ const EXPLICIT: Record<string, CategoryId> = {
   'lazyspeak.nvim': 'agents',
   'zigbee-skill': 'agents',
   whiteboardy: 'learning',
-  agentspec: 'devtools',
+  anycontext: 'devtools',
   incipit: 'devtools',
   dotfiles: 'devtools',
   broadcast: 'devtools',
