@@ -1,5 +1,19 @@
 # Changelog
 
+<!-- sr:release 0.28.6 -->
+## 0.28.6 (2026-12-17)
+
+### Bug Fixes
+
+- **blog**: sync routing draft from Obsidian ([1ef246e](https://github.com/urmzd/urmzd.com/commit/1ef246ee13f4e7229f4b5fc02e58e54e7ccaaa72))
+
+### Misc
+
+- **blog**: add diagrams and harness chart to routing post, fix dollar rendering (#62) ([47d8670](https://github.com/urmzd/urmzd.com/commit/47d8670070e85b155a4a04ce20018dd59cc261ab))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.28.5...v0.28.6)
+
+
 <!-- sr:release 0.28.5 -->
 ## 0.28.5 (2026-12-16)
 
