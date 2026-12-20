@@ -67,21 +67,23 @@ Sounds great, right? Absolutely. It’s one fewer decision!
 
 Do you need it, though?
 
-Let’s assume you couldn’t buy a subscription that subsidized your usage by a factor of almost 20. Would you continue to use AI the same way?
-
-That subscription might work for you. Unfortunately, it doesn’t work for a company trying to scale. Once you hit a certain number of seats, you have to pay per token. That cost can grow exponentially as productivity (and, unfortunately, slop) compounds.
-
-Some of us, myself included, would argue that you don’t really need routing. Picking a model yourself works just fine. But if you’re anything like me, you’ll just pick a frontier model for personal use and let it rip.
-
 I love Opus, I love Astra, and I love fast mode. I burn through tokens faster than the speed of light.
 
-Why? I’m not paying for them. The VCs subsidizing the labs are.
+So I went back and priced out my Claude Code usage.
 
-There’s another part to this. Depending on the scale of the work, the extra performance matters more to me than the tokens I save. I’ll switch from frontier provider A to frontier provider B without giving it a second thought.
+My [Claude Ultra subscription](https://claude.com/pricing) was \$200 a month. Between November 20 and December 18, 2026, I had 23 days of activity in my local logs. I counted each request once and priced the tokens at [Anthropic’s standard API rates](https://platform.claude.com/docs/en/about-claude/pricing), including cache reads and writes.
 
-Is that the right move for me? Fuck yeah.
+**Roughly \$9,600.**
 
-Is it the right move for your company if you’re paying per token? Fuck no.
+Would I have used AI the same way if I’d had to pay that bill? Fuck no.
+
+I can’t tell from those logs whether every request went through my subscription. And I certainly can’t tell you what it cost Anthropic to serve them.
+
+I checked [Anthropic’s SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1), too. For the first nine months of 2026, subscriptions accounted for 21% of revenue. Usage-based pricing accounted for the other 79%. Good luck figuring out how much money they made or lost on me from those two numbers.
+
+Here’s where routing gets interesting. If I’m within my subscription allowance, asking Opus to take another crack at a bug doesn’t change my bill. If I’m paying per token, it does.
+
+But if the cheaper model takes three attempts and Opus gets it right the first time, which one was cheaper?
 
 ## What are you trading off?
 
