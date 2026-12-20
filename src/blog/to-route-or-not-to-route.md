@@ -1,11 +1,11 @@
 ---
 title: "To Route or Not to Route? For That Is the Question"
 description: "Define the use case and its evals first. Test whether model routing improves cost, latency, and correctness over the best fixed configuration."
-pubDate: 2026-09-18
+pubDate: 2026-12-20
 tags: ["tech", "ai", "agents", "architecture", "cost"]
 shareText: "Can a router choose a better model for each request? Start with the work you need to solve and the evals that define success. Then measure whether selection beats the best fixed configuration, including its mistakes and overhead."
 heroImage: /images/route/cover.webp
-draft: true
+draft: false
 codename: route
 ---
 
@@ -67,21 +67,20 @@ Sounds great, right? Absolutely. It’s one fewer decision!
 
 Do you need it, though?
 
-Let’s assume you couldn’t buy a subscription that subsidized your usage by a factor of almost 20. Would you continue to use AI the same way?
+“Try again” is an easy button to click when the retry’s included in your subscription. Pay by the token and suddenly you’re counting clicks.
 
-That subscription might work for you. Unfortunately, it doesn’t work for a company trying to scale. Once you hit a certain number of seats, you have to pay per token. That cost can grow exponentially as productivity (and, unfortunately, slop) compounds.
+Say one model fixes a bug in three attempts at 4¢ each. Opus gets it on the first try for 10¢.
 
-Some of us, myself included, would argue that you don’t really need routing. Picking a model yourself works just fine. But if you’re anything like me, you’ll just pick a frontier model for personal use and let it rip.
+**Congratulations. The cheaper model just cost you 2¢ more.**
 
-I love Opus, I love Astra, and I love fast mode. I burn through tokens faster than the speed of light.
+<details>
+<summary class="cursor-pointer font-semibold">What if you rent the GPUs?</summary>
 
-Why? I’m not paying for them. The VCs subsidizing the labs are.
+At [\$9.50 per GPU-hour](https://nebius.com/prices), 16 B300s cost \$152 an hour. Double the GPUs and you’d better double the throughput just to break even.
 
-There’s another part to this. Depending on the scale of the work, the extra performance matters more to me than the tokens I save. I’ll switch from frontier provider A to frontier provider B without giving it a second thought.
+<!-- embed:gpu-cost -->
 
-Is that the right move for me? Fuck yeah.
-
-Is it the right move for your company if you’re paying per token? Fuck no.
+</details>
 
 ## What are you trading off?
 
