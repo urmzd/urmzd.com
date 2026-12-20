@@ -1,5 +1,19 @@
 # Changelog
 
+<!-- sr:release 0.29.0 -->
+## 0.29.0 (2026-12-20)
+
+### Features
+
+- **blog**: preview the illustrated model routing draft and fix mobile tables ([7f85a6d](https://github.com/urmzd/urmzd.com/commit/7f85a6da1819d8d089cd0c3b9a41d5883b505e97))
+
+### Misc
+
+- **deps**: bump actions/setup-python from 7.0.0 to 7.1.0 (#59) ([1f005c8](https://github.com/urmzd/urmzd.com/commit/1f005c84d2a0eaa13414853be286ea989434f565))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.28.6...v0.29.0)
+
+
 <!-- sr:release 0.28.6 -->
 ## 0.28.6 (2026-12-17)
 
