@@ -11,21 +11,17 @@ codename: route
 
 ![A yellow locomotive faces two routes to the same tunnel, one direct and one winding through the mountains.](/images/route/cover.webp)
 
-Your business doesn’t need to solve AGI unless it’s one of the handful of companies that want to. Most of the time, it needs to solve the problems customers pay it to solve. It needs to do that correctly, quickly, and at a profit.
+Say one model fixes a bug in three attempts at 4¢ each. Opus gets it on the first try for 10¢.
 
-There’s one more critical point here. All companies are both customers and producers. As a customer, you want the best performance at the lowest possible price. As a seller? Well, that depends entirely on how ethical you want to be.
+**Congratulations. The cheaper model just cost you 2¢ more.**
 
-In most cases, a business’s first priority is to make as much profit as possible. One way to do that is to use routers to optimize the production and consumption of the almighty token.
+Now tell me which model to pick *before* you’ve seen either fix.
 
-Much like the founding fathers of modern-day AI, I, too, ponder whether all tokens are born equal or become equal.
+**A router is worth what it saves you on the work you get right.** That depends on which decisions you control, what you can predict and what you’re willing to give up.
 
-You make choices every day. Where to go, what to buy, how long to spend pondering on the toilet. They’re difficult choices, clearly.
+## Why route?
 
-With so many models to choose from, do you really need to work with a handful of them? Do you want to think through model selection, or do you just want it to work?
-
-In this post, we’ll explore where routing works, where it doesn’t, and why almost every company has started building a router.
-
-## What are we optimizing for?
+“Try again” is an easy button to click when the retry’s included in your subscription. Pay by the token and suddenly you’re counting clicks.
 
 For one request, I care about three things. What did it cost? Did you get it right? How long did I wait?
 
@@ -37,94 +33,19 @@ I don’t particularly care that you can solve my problem for a penny if every h
 
 And I certainly don’t care that you’ve managed to solve my problem once if I’m paying you to solve it a million times.
 
-Then there’s the other half of reliability. How reliable is the system itself?
-
-What happens when the endpoint hosting your router’s first choice is getting absolutely hammered? What if it has significantly lower throughput or more aggressive rate limits? Or, in what seems to be the new normal, a classifier that decides my perfectly legitimate request is a threat to humanity?
-
-Well, that takes care of the router’s first choice.
-
-You might have accounted for some of these things. You’ve got retries, fallbacks, circuit breakers, and all the other wonderful things we’ve spent decades building distributed systems around.
-
-Now let’s say my coding agent has spent an hour working on the same repo. Provider A has cached the first 80,000 tokens of the conversation. I type “run the tests” and A goes down.
-
-Your router sends the request to provider B. Same model. Same prompt. Beautiful failover.
-
-Except B doesn’t have A’s cache. It has to process all 80,000 tokens again before it gets to the three words I just typed.
-
-![A locomotive switches tracks, leaving its cargo of documents behind.](/images/route/failover.webp)
-
-Great. How much did those cost you? How long did I wait? And did you end up sending my request to the model you were trying to avoid paying for in the first place?
-
-In other words, money, time, and, well, quality. It’s the same triangle that shows up everywhere. Good, fast, cheap. You often have to pick two.
-
-When a router promises all three, ask to see the retries.
-
-## Do you need a router?
-
 The pitch from companies that sell routers boils down to “Let us optimize those metrics for you.”
 
 Sounds great, right? Absolutely. It’s one fewer decision!
 
-Do you need it, though?
+Except somebody still has to make that decision. And there’s a pretty good chance you’ve already made a few of them.
 
-“Try again” is an easy button to click when the retry’s included in your subscription. Pay by the token and suddenly you’re counting clicks.
+## What are you routing?
 
-Say one model fixes a bug in three attempts at 4¢ each. Opus gets it on the first try for 10¢.
+My coding agent has spent an hour working on the same repo. I type three words.
 
-**Congratulations. The cheaper model just cost you 2¢ more.**
+**Run the tests.**
 
-<details>
-<summary class="cursor-pointer font-semibold">What if you rent the GPUs?</summary>
-
-At [\$9.50 per GPU-hour](https://nebius.com/prices), 16 B300s cost \$152 an hour. Double the GPUs and you’d better double the throughput just to break even.
-
-<!-- embed:gpu-cost -->
-
-</details>
-
-## What are you trading off?
-
-One interesting thing about open-weight models is that their developers train them on slightly different corpora. As a result, the models can generalize in different directions. That’s before we even get into post-training.
-
-And I don’t have to switch models to change the trade-off. I can turn up the reasoning effort on a model that supports it. If that gets me the same improvement, what exactly did the router buy me?
-
-You don’t always fly on the same plane or go to the same markets. Routing matters in the real world. But is that also true in the world of LLMs? Are you quietly trading away something you’d otherwise never notice?
-
-Someone recently brought up a wonderful little metric called `pass@k`. It tells you the probability that at least one of *k* attempts will succeed.
-
-Great. Now what happens when I want all *k* of them to succeed?
-
-There’s a metric for that, too. It’s called `pass^k`.
-
-But let’s take this a step further. What happens when all *k* attempts succeed and I still don’t like the result?
-
-Let’s assume I have a router that chooses among 16 models, each with its own little quirks, preferences, and tendencies. One loves abstractions. Another loves writing documentation for things that didn’t need documentation. A third decides that the best way to solve my problem is to introduce yet another dependency into my already bloated codebase.
-
-Congratulations, all 16 of them passed.
-
-Now let them loose on the same codebase for six months.
-
-What the fuck does my codebase look like?
-
-![Engineers build separate sections of railway that fail to line up.](/images/route/consistency.webp)
-
-There’s an interesting distinction here between the ability to *consistently complete a task* and the ability to *complete a task consistently*. Depending on what you’re building, that distinction might matter a lot more than the additional 3% you squeezed out of your benchmark.
-
-There’s another interesting little problem here. Say you stick with a single model behind a single endpoint. You use the exact same inputs and set the temperature to zero. What if I told you that you could still get vastly different answers?
-
-You may have very little control over batch invariance, changes in quantization, or changes in the underlying inference infrastructure.
-
-Now throw another 15 models into the mix.
-
-This brings me back to something I touched on in [How to Trust Evals](https://urmzd.com/blog/how-to-trust-evals/). When optimizing for one metric, make sure you understand what’s happening to the others.
-
-## Who controls the router?
-
-Whenever someone tells me they’ve built a router, I have a follow-up question.
-
-What, exactly, are you routing?
-
-Take my three words from earlier. “Run the tests.”
+How many decisions did I just ask it to make?
 
 | Layer | Who decides what? |
 | --- | --- |
@@ -155,7 +76,7 @@ For “run the tests,” I could’ve just run the fucking tests.
 
 ### Meanwhile, someone’s routing my router
 
-Remember those 80,000 tokens? Say one replica has already processed that exact prefix. Its key-value (KV) cache holds the work we’d like to reuse. There are 20 requests ahead of mine. Another replica is sitting idle with a cold cache.
+Say my request starts with 80,000 tokens of context. One replica has already processed that exact prefix. Its key-value (KV) cache holds the work we’d like to reuse. There are 20 requests ahead of mine. Another replica is sitting idle with a cold cache.
 
 Do I wait in line or pay to process those tokens again?
 
@@ -163,25 +84,11 @@ Even if I pick the model and the provider, I might never see either queue. And i
 
 I might care about getting one test result back before I lose my train of thought. My provider might care about how many tokens it can serve everyone per second. My provider hits its throughput target. I’m still waiting.
 
-### So where’s the moat?
+### Which decisions do you own?
 
 Am I suggesting you host everything yourself and call it a day?
 
 I mean, that would be nice. I don’t own 16 B300s, I don’t want my house to look like a data center, and I certainly can’t afford to buy Anthropic or OpenAI. Even if I owned every GPU in my stack, the second I called somebody else’s API, I’d be handing some of those decisions right back.
-
-But say you and I have access to the same models. I know which patches passed CI. You also know which ones your engineers rewrote, which ones they reverted, and why.
-
-Six months from now, whose router would you rather use?
-
-That’s where I think a business can build a moat. You can turn those outcomes into evals and use them to change where the next request goes.
-
-You can do that in your own environment, even if your provider retains none of your prompts. So when a vendor promises zero data retention (ZDR), my question is simple. How does your router find out that we reverted the patch on Friday?
-
-And if I’m going to build that feedback loop myself, how much is it worth?
-
-## How much is a perfect router worth?
-
-Before we get to the money, what choices does your router actually have?
 
 ![Tracks branch toward a private engine shed and a commercial depot.](/images/route/hosting.webp)
 
@@ -198,15 +105,38 @@ If you’re big enough, you might get a model vendor to negotiate that private d
 
 And “hosted” and “managed” answer different questions. A vendor can manage inference in your cloud account. You can also rent someone else’s GPUs and manage inference yourself. When the endpoint falls over at 3 a.m., whose phone rings?
 
-**What counts as a pass?** Do your evals catch the six-month codebase problem, or did all 16 models pass again?
+<details>
+<summary class="cursor-pointer font-semibold">What if you rent the GPUs?</summary>
 
-**Given all of that, if I gave you a perfect router tomorrow, how much would you actually save?**
+At [\$9.50 per GPU-hour](https://nebius.com/prices), 16 B300s cost \$152 an hour. Double the GPUs and you’d better double the throughput just to break even.
 
-Let’s make my life ridiculously easy. I get to see the answers before I pick the model. You only pay for the one I pick. I have to pick one for every request, even when both answers suck.
+<!-- embed:gpu-cost -->
+
+</details>
+
+### Who knows whether the fix worked?
+
+But say you and I have access to the same models. I know which patches passed CI. You also know which ones your engineers rewrote, which ones they reverted, and why.
+
+Six months from now, whose router would you rather use?
+
+That’s where I think a business can build a moat. You can turn those outcomes into evals and use them to change where the next request goes.
+
+You can do that in your own environment, even if your provider retains none of your prompts. So when a vendor promises zero data retention (ZDR), my question is simple. How does your router find out that we reverted the patch on Friday?
+
+## How much is a perfect router worth?
+
+Let’s narrow this down to one decision you control. For each request, you can pick one of two models.
+
+First, run the same workload through each model. Give both a fair shot. If turning up the reasoning effort solves the problem, I want that in the comparison.
+
+The best fixed configuration that meets your targets is the one your router has to beat.
 
 Say you’ve got 1,000 requests. The cheap model costs a penny per request. The expensive one costs ten cents. Both meet your latency target. You need 950 correct answers.
 
-You run both models on the same requests and get these made-up results.
+Let’s make my life ridiculously easy. I get to see the answers before I pick the model. You only pay for the one I pick. I have to pick one for every request, even when both answers suck.
+
+Here’s how I’d pick, using made-up results.
 
 | Who got it right? | Requests | My pick | Cost |
 | --- | ---: | --- | ---: |
@@ -222,19 +152,77 @@ The cheap model alone costs \$10 and misses your target. The expensive one costs
 
 That leaves you **\$76.50 per 1,000 requests** to play with. And I cheated.
 
+## What are you trading off?
+
+### How much does the decision cost?
+
 Here’s the part I’d want to know before buying a router. Can you spot those 150 requests *before* you see the answers? Miss even one and you’re below 950. Send an extra request to the expensive model and you’ve spent another nine cents.
 
-### Can you run it?
-
-Now I care about your hardware, your engineers, and your telemetry. Can you handle peak traffic? Can you tell which provider has the prompt cached? What does a retry do to your bill and your customer’s wait time?
-
 Say the orchestrator costs five cents per request. Across 1,000 requests, you’ve spent \$50 deciding how to spend \$23.50. Even if it picks perfectly, you’ve got \$26.50 left in savings before retries, fallbacks, or extra agent calls.
+
+### What happens when the first choice goes down?
+
+What happens when the endpoint hosting your router’s first choice is getting absolutely hammered? What if it has significantly lower throughput or more aggressive rate limits? Or, in what seems to be the new normal, a classifier that decides my perfectly legitimate request is a threat to humanity?
+
+Well, that takes care of the router’s first choice.
+
+You might have accounted for some of these things. You’ve got retries, fallbacks, circuit breakers, and all the other wonderful things we’ve spent decades building distributed systems around.
+
+Back to “run the tests.” Provider A has cached those 80,000 tokens. Just as I hit Enter, A goes down.
+
+Your router sends the request to provider B. Same model. Same prompt. Beautiful failover.
+
+Except B doesn’t have A’s cache. It has to process all 80,000 tokens again before it gets to the three words I just typed.
+
+![A locomotive switches tracks, leaving its cargo of documents behind.](/images/route/failover.webp)
+
+How much did that failover cost? How long did I wait? Did you end up calling the model you were trying to avoid paying for?
+
+### What counts as a pass?
+
+I’ve been awfully generous with the word “correct.” Let’s go back to that bug.
+
+Someone recently brought up a wonderful little metric called `pass@k`. It tells you the probability that at least one of *k* attempts will succeed.
+
+Great. Now what happens when I want all *k* of them to succeed?
+
+There’s a metric for that, too. It’s called `pass^k`.
+
+But let’s take this a step further. What happens when all *k* attempts succeed and I still don’t like the result?
+
+Let’s assume I have a router that chooses among 16 models, each with its own little quirks, preferences, and tendencies. One loves abstractions. Another loves writing documentation for things that didn’t need documentation. A third decides that the best way to solve my problem is to introduce yet another dependency into my already bloated codebase.
+
+Congratulations, all 16 of them passed.
+
+Now let them loose on the same codebase for six months.
+
+What the fuck does my codebase look like?
+
+![Engineers build separate sections of railway that fail to line up.](/images/route/consistency.webp)
+
+There’s an interesting distinction here between the ability to *consistently complete a task* and the ability to *complete a task consistently*. Depending on what you’re building, that distinction might matter a lot more than the additional 3% you squeezed out of your benchmark.
+
+There’s another interesting little problem here. Say you stick with a single model behind a single endpoint. You use the exact same inputs and set the temperature to zero. What if I told you that you could still get vastly different answers?
+
+You may have very little control over batch invariance, changes in quantization, or changes in the underlying inference infrastructure.
+
+Now throw another 15 models into the mix.
+
+This brings me back to something I touched on in [How to Trust Evals](https://urmzd.com/blog/how-to-trust-evals/). When optimizing for one metric, make sure you understand what’s happening to the others.
+
+If your eval ends when CI goes green, all 16 models still pass. Check how often someone rewrites or reverts the patch a week later.
+
+## When do you stop?
 
 Run the same workload through the best fixed configuration that meets your targets. Then give your router a shot. Count every call, time the whole task, and check whether the fix stuck.
 
 How much of that \$76.50 did you get to keep?
 
-## To route or not to route?
+Say a simple rule saves you \$20 per 1,000 requests. A classifier saves you \$21 at the same quality but adds 100 milliseconds to every request.
+
+Would you make every customer wait another tenth of a second to save a dollar across a thousand requests?
+
+If a third option costs more, takes longer and fixes no more bugs than the simple rule, drop it. Keep doing that and you’re left with the Pareto frontier. You still have to decide what those 100 milliseconds are worth.
 
 Your router isn’t perfect. Neither is the router it’s routing to. And neither is the one behind that.
 
@@ -244,8 +232,8 @@ Maybe 20% of your routing decisions get you 80% of the wins. Great. What’s the
 
 Another engineer? Another classifier? Another hundred milliseconds? Another six months of writing evals?
 
-At some point, you’re going to have to decide what you’re willing to sacrifice.
+So, should you route?
 
-Run your evals. Establish your baseline. Find your Pareto frontier.
+If the best fixed configuration meets your targets, make the router earn its keep. Measure what you save on completed tasks. Stop when the next improvement costs more than it’s worth.
 
 And remember, **the cost of optimization is itself something you need to optimize.**
