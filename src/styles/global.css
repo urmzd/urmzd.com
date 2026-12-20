@@ -1571,6 +1571,7 @@
   }
 
   .prose table {
+    overflow-wrap: normal;
     display: block;
     max-width: 100%;
     overflow-x: auto;
