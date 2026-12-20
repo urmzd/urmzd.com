@@ -27,10 +27,6 @@ export const VISUAL_EMBEDS = {
     component: 'GPEvolutionVisualizer',
     alt: 'Interactive simulation: genetic evolution across generations with selection, crossover, and mutation',
   },
-  'gpu-cost': {
-    component: 'GpuCostCalculator',
-    alt: 'Hypothetical GPU rental cost calculator for 72 million output tokens',
-  },
   'chat-demo': {
     component: 'ChatDemo',
     alt: 'Interactive demo: a chatbot exchange showing system prompt, user message, and model response',
