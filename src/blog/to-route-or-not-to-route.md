@@ -79,6 +79,15 @@ Would I have used AI the same way if I’d had to pay that bill? Fuck no.
 
 I can’t tell from those logs whether every request went through my subscription. And I certainly can’t tell you what it cost Anthropic to serve them.
 
+<details>
+<summary class="cursor-pointer font-semibold">What would it actually cost to serve me?</summary>
+
+At [Nebius’s December 20, 2026 rental rate](https://nebius.com/prices), 16 B300s generating 2,000 tokens per second together would cost about \$1,458 for my output alone. Double the GPUs *and* the throughput and the bill stays the same.
+
+<!-- embed:gpu-cost -->
+
+</details>
+
 I checked [Anthropic’s SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1), too. For the first nine months of 2026, subscriptions accounted for 21% of revenue. Usage-based pricing accounted for the other 79%. Good luck figuring out how much money they made or lost on me from those two numbers.
 
 Here’s where routing gets interesting. If I’m within my subscription allowance, asking Opus to take another crack at a bug doesn’t change my bill. If I’m paying per token, it does.
