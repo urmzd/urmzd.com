@@ -67,32 +67,20 @@ Sounds great, right? Absolutely. It’s one fewer decision!
 
 Do you need it, though?
 
-I love Opus, I love Astra, and I love fast mode. I burn through tokens faster than the speed of light.
+“Try again” is an easy button to click when the retry’s included in your subscription. Pay by the token and suddenly you’re counting clicks.
 
-So I went back and priced out my Claude Code usage.
+Say one model fixes a bug in three attempts at 4¢ each. Opus gets it on the first try for 10¢.
 
-My [Claude Ultra subscription](https://claude.com/pricing) was \$200 a month. Between November 20 and December 18, 2026, I had 23 days of activity in my local logs. I counted each request once and priced the tokens at [Anthropic’s standard API rates](https://platform.claude.com/docs/en/about-claude/pricing), including cache reads and writes.
-
-**Roughly \$9,600.**
-
-Would I have used AI the same way if I’d had to pay that bill? Fuck no.
-
-I can’t tell from those logs whether every request went through my subscription. And I certainly can’t tell you what it cost Anthropic to serve them.
+**Congratulations. The cheaper model just cost you 2¢ more.**
 
 <details>
-<summary class="cursor-pointer font-semibold">What would it actually cost to serve me?</summary>
+<summary class="cursor-pointer font-semibold">What if you rent the GPUs?</summary>
 
-At [Nebius’s December 20, 2026 rental rate](https://nebius.com/prices), 16 B300s generating 2,000 tokens per second together would cost about \$1,458 for my output alone. Double the GPUs *and* the throughput and the bill stays the same.
+At [\$9.50 per GPU-hour](https://nebius.com/prices), 16 B300s cost \$152 an hour. Double the GPUs and you’d better double the throughput just to break even.
 
 <!-- embed:gpu-cost -->
 
 </details>
-
-I checked [Anthropic’s SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm?output=1), too. For the first nine months of 2026, subscriptions accounted for 21% of revenue. Usage-based pricing accounted for the other 79%. Good luck figuring out how much money they made or lost on me from those two numbers.
-
-Here’s where routing gets interesting. If I’m within my subscription allowance, asking Opus to take another crack at a bug doesn’t change my bill. If I’m paying per token, it does.
-
-But if the cheaper model takes three attempts and Opus gets it right the first time, which one was cheaper?
 
 ## What are you trading off?
 

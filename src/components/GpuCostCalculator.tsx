@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const tokens = 69_061_500;
+const tokens = 72_000_000;
 const budget = 200;
 const defaults = { gpus: '16', rate: '9.50', speed: '2000' };
 const inputs = [
@@ -32,8 +32,8 @@ export default function GpuCostCalculator() {
   return (
     <div className="space-y-4 text-sm leading-relaxed tabular-nums">
       <p>
-        What if I rented GPUs to generate my 69,061,500 output tokens? Try changing the combined
-        speed across all GPUs and concurrent requests.
+        Estimate the cost of generating 72 million output tokens. Use the combined speed across all
+        GPUs and requests.
       </p>
       <div className="grid gap-3 sm:grid-cols-3">
         {inputs.map(([name, label, min]) => (
@@ -73,7 +73,7 @@ export default function GpuCostCalculator() {
               />
             </div>
             <p className="mt-3">
-              To stay within ${budget}, I’d need about{' '}
+              To stay within ${budget}, you’d need about{' '}
               <strong>{integer.format(target)} tokens per second</strong> in total, or{' '}
               {integer.format(target / gpus)} per GPU.
             </p>
@@ -92,8 +92,7 @@ export default function GpuCostCalculator() {
         Reset assumptions
       </button>
       <p className="text-muted-foreground">
-        This hypothetical estimate assumes fully shared GPUs and excludes prompt processing and idle
-        time. Anthropic’s actual costs are unknown.
+        This estimate excludes prompt processing and idle time.
       </p>
     </div>
   );

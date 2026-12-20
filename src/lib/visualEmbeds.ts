@@ -29,7 +29,7 @@ export const VISUAL_EMBEDS = {
   },
   'gpu-cost': {
     component: 'GpuCostCalculator',
-    alt: 'Hypothetical GPU rental cost calculator for 69 million output tokens',
+    alt: 'Hypothetical GPU rental cost calculator for 72 million output tokens',
   },
   'chat-demo': {
     component: 'ChatDemo',
