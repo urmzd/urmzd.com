@@ -34,6 +34,7 @@ const showTOC = tocHeadings.length >= 3;
   title={`urmzd | ${post.data.title}`}
   description={post.data.description}
   ogType="article"
+  ogImage={post.data.heroImage}
   publishedTime={post.data.pubDate}
   tags={post.data.tags}
   mdHref={post.data.draft ? undefined : `/blog/${post.id}.md`}

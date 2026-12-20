@@ -21,11 +21,13 @@ const draftBlogPaths = new Set(
   fs
     .readdirSync('./src/blog')
     .filter((f) => /\.mdx?$/.test(f))
-    .filter((f) => {
+    .flatMap((f) => {
       const frontmatter = fs.readFileSync(path.join('./src/blog', f), 'utf8').split(/^---$/m)[1] ?? '';
-      return /^draft:\s*true\s*$/m.test(frontmatter);
-    })
-    .map((f) => `/blog/${f.replace(/\.mdx?$/, '')}/`),
+      if (!/^draft:\s*true\s*$/m.test(frontmatter)) return [];
+      // Match postPath() when a draft is served under its codename.
+      const codename = frontmatter.match(/^codename:\s*['"]?([a-z]+)['"]?\s*$/m)?.[1];
+      return [`/blog/${codename ?? f.replace(/\.mdx?$/, '')}/`];
+    }),
 );
 
 // https://astro.build/config
