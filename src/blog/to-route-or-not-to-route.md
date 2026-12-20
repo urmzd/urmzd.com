@@ -105,15 +105,6 @@ If you’re big enough, you might get a model vendor to negotiate that private d
 
 And “hosted” and “managed” answer different questions. A vendor can manage inference in your cloud account. You can also rent someone else’s GPUs and manage inference yourself. When the endpoint falls over at 3 a.m., whose phone rings?
 
-<details>
-<summary class="cursor-pointer font-semibold">What if you rent the GPUs?</summary>
-
-At [\$9.50 per GPU-hour](https://nebius.com/prices), 16 B300s cost \$152 an hour. Double the GPUs and you’d better double the throughput just to break even.
-
-<!-- embed:gpu-cost -->
-
-</details>
-
 ### Who knows whether the fix worked?
 
 But say you and I have access to the same models. I know which patches passed CI. You also know which ones your engineers rewrote, which ones they reverted, and why.

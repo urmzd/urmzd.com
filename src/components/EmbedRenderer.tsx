@@ -11,7 +11,6 @@ import {
   SearchLandscapeVisual,
 } from './CriticalThinkingVisuals';
 import GPEvolutionVisualizer from './GPEvolutionVisualizer';
-import GpuCostCalculator from './GpuCostCalculator';
 import WelcomeTimeline from './WelcomeTimeline';
 
 const COMPONENTS: Record<string, ComponentType> = {
@@ -23,7 +22,6 @@ const COMPONENTS: Record<string, ComponentType> = {
   SearchLandscapeVisual,
   GPEvolutionVisualizer,
   ChatDemo,
-  GpuCostCalculator,
   WelcomeTimeline,
 };
 
