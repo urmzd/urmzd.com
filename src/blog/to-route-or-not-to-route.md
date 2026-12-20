@@ -1,11 +1,11 @@
 ---
 title: "To Route or Not to Route? For That Is the Question"
 description: "Define the use case and its evals first. Test whether model routing improves cost, latency, and correctness over the best fixed configuration."
-pubDate: 2026-09-18
+pubDate: 2026-12-20
 tags: ["tech", "ai", "agents", "architecture", "cost"]
 shareText: "Can a router choose a better model for each request? Start with the work you need to solve and the evals that define success. Then measure whether selection beats the best fixed configuration, including its mistakes and overhead."
 heroImage: /images/route/cover.webp
-draft: true
+draft: false
 codename: route
 ---
 
