@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.30.0 -->
+## 0.30.0 (2026-12-20)
+
+### Features
+
+- **blog**: publish To Route or Not to Route with a GPU cost calculator (#65) ([6da8d57](https://github.com/urmzd/urmzd.com/commit/6da8d57b76c9ccdb6f2e10d2d8eafda5979f8436))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.29.0...v0.30.0)
+
+
 <!-- sr:release 0.29.0 -->
 ## 0.29.0 (2026-12-20)
 
