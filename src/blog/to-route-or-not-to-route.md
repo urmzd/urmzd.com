@@ -41,7 +41,7 @@ Then there’s the other half of reliability. How reliable is the system itself?
 
 What happens when the endpoint hosting your router’s first choice is getting absolutely hammered? What if it has significantly lower throughput or more aggressive rate limits? Or, in what seems to be the new normal, a classifier that decides my perfectly legitimate request is a threat to humanity?
 
-Well, that fucking sucks.
+Well, that takes care of the router’s first choice.
 
 You might have accounted for some of these things. You’ve got retries, fallbacks, circuit breakers, and all the other wonderful things we’ve spent decades building distributed systems around.
 
@@ -57,7 +57,7 @@ Great. How much did those cost you? How long did I wait? And did you end up send
 
 In other words, money, time, and, well, quality. It’s the same triangle that shows up everywhere. Good, fast, cheap. You often have to pick two.
 
-Most routers claiming otherwise are full of shit. Mostly.
+When a router promises all three, ask to see the retries.
 
 ## Do you need a router?
 
@@ -108,7 +108,7 @@ What the fuck does my codebase look like?
 
 ![Engineers build separate sections of railway that fail to line up.](/images/route/consistency.webp)
 
-There’s an interesting distinction here between the ability to *consistently complete a task* and the ability to *complete a task consistently*. Depending on what you’re building, that distinction might matter a hell of a lot more than the additional 3% you squeezed out of your benchmark.
+There’s an interesting distinction here between the ability to *consistently complete a task* and the ability to *complete a task consistently*. Depending on what you’re building, that distinction might matter a lot more than the additional 3% you squeezed out of your benchmark.
 
 There’s another interesting little problem here. Say you stick with a single model behind a single endpoint. You use the exact same inputs and set the temperature to zero. What if I told you that you could still get vastly different answers?
 
@@ -122,7 +122,7 @@ This brings me back to something I touched on in [How to Trust Evals](https://ur
 
 Whenever someone tells me they’ve built a router, I have a follow-up question.
 
-What the fuck are you routing?
+What, exactly, are you routing?
 
 Take my three words from earlier. “Run the tests.”
 
@@ -135,7 +135,7 @@ Take my three words from earlier. “Run the tests.”
 | Infrastructure | Which region and replica get my request? |
 | Inference | Which cached work can the engine reuse? Which requests does it batch together? |
 
-Some of those decisions I made six months ago when I wrote the damn thing. Others happen every time I hit Enter. A few happen long after the request has left my hands.
+Some of those decisions go back six months, to when I wrote the code. Others happen every time I hit Enter. A few happen long after the request has left my hands.
 
 ### How many models did I use?
 
@@ -161,11 +161,11 @@ Do I wait in line or pay to process those tokens again?
 
 Even if I pick the model and the provider, I might never see either queue. And if I switch to a model with different weights, I generally can’t take the first model’s KV cache with me. Same completion, different computation.
 
-I might care about getting one test result back before I lose my train of thought. My provider might care about how many tokens it can serve everyone per second. Both of us can make perfectly reasonable routing decisions and still piss each other off.
+I might care about getting one test result back before I lose my train of thought. My provider might care about how many tokens it can serve everyone per second. My provider hits its throughput target. I’m still waiting.
 
 ### So where’s the moat?
 
-Am I suggesting you say “Fuck routing,” host your own shit, and configure it however you want?
+Am I suggesting you host everything yourself and call it a day?
 
 I mean, that would be nice. I don’t own 16 B300s, I don’t want my house to look like a data center, and I certainly can’t afford to buy Anthropic or OpenAI. Even if I owned every GPU in my stack, the second I called somebody else’s API, I’d be handing some of those decisions right back.
 
