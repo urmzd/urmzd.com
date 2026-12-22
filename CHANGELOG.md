@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- sr:release 0.30.1 -->
+## 0.30.1 (2026-12-22)
+
+### Bug Fixes
+
+- **docs**: retire the project index in favor of Humagen docs (#69) ([9668881](https://github.com/urmzd/urmzd.com/commit/96688816113af9be5453d54b90b17797d476f150))
+
+### Misc
+
+- **blog**: reorganize the routing article and remove the GPU calculator (#67) ([45486e5](https://github.com/urmzd/urmzd.com/commit/45486e5937e7a30b1465a280b7c5ccb6c4091a97))
+- **blog**: reserve profanity for two routing punchlines (#66) ([6ceec5f](https://github.com/urmzd/urmzd.com/commit/6ceec5f46bde586fffaf236e8fd2b97327742fbd))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.30.0...v0.30.1)
+
+
 <!-- sr:release 0.30.0 -->
 ## 0.30.0 (2026-12-20)
 
