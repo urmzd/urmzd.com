@@ -5,9 +5,8 @@
 # BOOKS_DIR may point at a directory with a humagen-sdk checkout.
 set -euo pipefail
 
-# Humagen and O4VE publish their own guides at docs.withhumagen.com and
-# docs.o4ve.com. Stubs in public/humagen/ and public/404.html redirect
-# Humagen's old addresses there.
+# Stubs in public/humagen/ and public/404.html redirect old Humagen
+# addresses to docs.withhumagen.com.
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:-"$root/_site"}
 books_dir=${BOOKS_DIR:-$(mktemp -d)}
