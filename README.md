@@ -33,11 +33,10 @@
 git clone https://github.com/urmzd/urmzd.com.git
 cd urmzd.com
 pnpm install
-cp .env.example .env
 pnpm run dev
 ```
 
-The site will be available at `http://localhost:4321`.
+Open `http://localhost:4321`. The GitHub loader uses `GITHUB_TOKEN` or an authenticated `gh` session when available. Otherwise it uses the anonymous API rate limit.
 
 **Requires** Node.js 24+ and pnpm (via corepack).
 
