@@ -31,30 +31,30 @@ class Links(HTMLParser):
 
 
 docs = MOVED["humagen"]
-if f'content="0; url={docs}"' not in (PUBLIC / "index.html").read_text():
-    raise SystemExit("The root must redirect to Humagen docs")
+root = (PUBLIC / "index.html").read_text().lower()
+if any(token in root for token in ("href", "refresh", "<script", "http://", "https://")):
+    raise SystemExit("The retired root must have no links or redirects")
 
-for name, required in [("index.html", {docs}), ("404.html", {docs, "/humagen-sdk/"})]:
-    links = Links()
-    links.feed((PUBLIC / name).read_text())
-    for link in links.anchors:
-        host = urlsplit(link).hostname or ""
-        if host == "o4ve.com" or host.endswith(".o4ve.com"):
-            raise SystemExit(f"{name} links to a retired site: {link}")
-    missing = required - links.anchors
-    if missing:
-        raise SystemExit(f"{name} is missing links to {sorted(missing)}")
-    if name == "index.html":
-        continue
-    if not links.stylesheets:
-        raise SystemExit(f"{name} is missing its stylesheet")
-    for asset in links.assets:
-        path = urlsplit(asset).path.lstrip("/")
-        if not (PUBLIC / path).is_file():
-            raise SystemExit(f"{name} references missing asset {asset}")
-    for href in links.stylesheets:
-        if name == "404.html" and not href.startswith("/"):
-            raise SystemExit(f"The 404 stylesheet must resolve from a missing nested URL: {href}")
+name = "404.html"
+required = {docs, "/humagen-sdk/"}
+links = Links()
+links.feed((PUBLIC / name).read_text())
+for link in links.anchors:
+    host = urlsplit(link).hostname or ""
+    if host == "o4ve.com" or host.endswith(".o4ve.com"):
+        raise SystemExit(f"{name} links to a retired site: {link}")
+missing = required - links.anchors
+if missing:
+    raise SystemExit(f"{name} is missing links to {sorted(missing)}")
+if not links.stylesheets:
+    raise SystemExit(f"{name} is missing its stylesheet")
+for asset in links.assets:
+    path = urlsplit(asset).path.lstrip("/")
+    if not (PUBLIC / path).is_file():
+        raise SystemExit(f"{name} references missing asset {asset}")
+for href in links.stylesheets:
+    if not href.startswith("/"):
+        raise SystemExit(f"The 404 stylesheet must resolve from a missing nested URL: {href}")
 
 for book, target in MOVED.items():
     stubs = sorted((PUBLIC / book).rglob("index.html"))

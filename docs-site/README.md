@@ -1,6 +1,6 @@
 # Humagen SDK documentation host
 
-The root of [docs.urmzd.com](https://docs.urmzd.com/) redirects to [Humagen documentation](https://docs.withhumagen.com/). The SDK guide and shared assets still use this host. CloudFront handles the root redirect and `public/index.html` provides a static fallback.
+CloudFront returns HTTP 410 Gone for the retired root and `/index.html`. Keep the static fallback free of links and redirects. The SDK guide and shared assets still use this host.
 
 | To update | Change the source in | Published address |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ python3 docs-site/scripts/check_site.py
 python3 docs-site/scripts/serve.py --directory docs-site/public
 ```
 
-Open [the local preview](http://127.0.0.1:8000/). Check the redirect and try a missing URL to verify the guide links. The local server serves the account site's files. To preview the full site with the guides it builds, build it first:
+Open [the local preview](http://127.0.0.1:8000/). Check that the root stays on the retired page and try a missing URL to verify the guide links. The local server serves the account site's files. To preview the full site with the guides it builds, build it first:
 
 ```sh
 python3 -m pip install zensical==0.1.2
