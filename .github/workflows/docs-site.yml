@@ -92,7 +92,7 @@ jobs:
       id-token: write
     environment:
       name: production
-      url: https://docs.urmzd.com
+      url: https://docs.urmzd.com/humagen-sdk/
     concurrency:
       group: deploy-docs
       cancel-in-progress: false
