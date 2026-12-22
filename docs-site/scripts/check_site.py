@@ -7,7 +7,6 @@ import sys
 from urllib.parse import quote, urlsplit
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
-BOOKS = {"/humagen-sdk/", "/humagen-sdk/architecture/orchestration/", "https://docs.withhumagen.com/", "https://docs.o4ve.com/"}
 # Guides that moved to their own domain: the old directory must redirect there.
 MOVED = {"humagen": "https://docs.withhumagen.com/"}
 
@@ -31,14 +30,22 @@ class Links(HTMLParser):
             self.stylesheets.append(attrs["href"])
 
 
-for name, required in [("index.html", BOOKS), ("404.html", {"/"})]:
+docs = MOVED["humagen"]
+if f'content="0; url={docs}"' not in (PUBLIC / "index.html").read_text():
+    raise SystemExit("The root must redirect to Humagen docs")
+
+for name, required in [("index.html", {docs}), ("404.html", {docs, "/humagen-sdk/"})]:
     links = Links()
     links.feed((PUBLIC / name).read_text())
+    for link in links.anchors:
+        host = urlsplit(link).hostname or ""
+        if host == "o4ve.com" or host.endswith(".o4ve.com"):
+            raise SystemExit(f"{name} links to a retired site: {link}")
     missing = required - links.anchors
     if missing:
         raise SystemExit(f"{name} is missing links to {sorted(missing)}")
-    if name == "index.html" and any(link.startswith("/orchagent/") for link in links.anchors):
-        raise SystemExit("Orchestration is part of the SDK guide")
+    if name == "index.html":
+        continue
     if not links.stylesheets:
         raise SystemExit(f"{name} is missing its stylesheet")
     for asset in links.assets:
