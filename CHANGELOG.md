@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.30.2 -->
+## 0.30.2 (2026-12-22)
+
+### Bug Fixes
+
+- **docs**: remove the legacy homepage redirect (#70) ([a825d25](https://github.com/urmzd/urmzd.com/commit/a825d2549ed4d07ec5f892aab8d4348f462e7413))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.30.1...v0.30.2)
+
+
 <!-- sr:release 0.30.1 -->
 ## 0.30.1 (2026-12-22)
 
