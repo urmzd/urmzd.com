@@ -3,7 +3,7 @@
 /**
  * Renders branded 1600x900 hero images for projects, in light and dark.
  * Each hero puts the project icon and name over a current screenshot, with the
- * urmzd mark, Instrument Sans and IBM Plex Mono from docs-site/public/brand.
+ * urmzd mark, Instrument Sans and IBM Plex Mono from scripts/project-hero/brand.
  * The project card shows the description under the image, so the image leaves it out.
  *
  * Projects live in scripts/project-hero/projects.json. A project's screenshot is

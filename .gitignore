@@ -33,7 +33,5 @@ pnpm-debug.log*
 .vscode/
 .env.*
 
-# docs.urmzd.com build output
-docs-site/_site/
 .worktrees/
 project-heroes/
