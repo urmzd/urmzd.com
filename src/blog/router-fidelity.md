@@ -48,6 +48,6 @@ These are illustrative distributions, not measurements of any model or accelerat
 
 ## Would I switch deployments?
 
-In [the deployment comparison](/blog/route/#how-close-is-the-same-model-to-itself), the candidate takes longer to produce the first token and generates subsequent tokens faster. The divergence tells me neither of those things.
+In [the deployment comparison](/blog/untangling-a-router/#how-close-is-the-same-model-to-itself), the candidate takes longer to produce the first token and generates subsequent tokens faster. The divergence tells me neither of those things.
 
-Suppose the two tokens most likely to come next are “approve” and “deny”. If they're almost tied, it might take very little to change which one wins. I'd want to know how often that happens on the requests I actually serve. That's a question for [my evals](/blog/route/#what-variation-am-i-actually-measuring).
+Suppose the two tokens most likely to come next are “approve” and “deny”. If they're almost tied, it might take very little to change which one wins. I'd want to know how often that happens on the requests I actually serve. That's a question for [my evals](/blog/untangling-a-router/#what-variation-am-i-actually-measuring).

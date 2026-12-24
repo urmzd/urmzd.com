@@ -13,7 +13,7 @@ The worker that processed my first request might still have the keys and values 
 
 ## What can I reuse?
 
-Let's put some numbers behind [the three ways a provider can handle my prefix](/blog/route/#what-does-the-provider-actually-give-me). In a conventional decoder-only transformer, each attention layer projects hidden states into queries, keys and values. For one attention head, the operation is roughly:
+Let's put some numbers behind [the three ways a provider can handle my prefix](/blog/untangling-a-router/#what-does-the-provider-actually-give-me). In a conventional decoder-only transformer, each attention layer projects hidden states into queries, keys and values. For one attention head, the operation is roughly:
 
 $$
 \operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_h}}+M\right)V
@@ -103,4 +103,4 @@ A 63% improvement in TTFT is only about a 7% improvement in this request's total
 
 I wouldn't assume prefill time is proportional to uncached tokens. Attention to the existing prefix, kernel efficiency and batching all matter. Nor would I add individual p95 measurements together and call the result my task's p95.
 
-If all I'm doing is comparing cache hit rates, I still don't know which provider to pick. I'd want to know [what happens to my bill when I come back](/blog/route/#the-cost-of-leaving-and-coming-back), too.
+If all I'm doing is comparing cache hit rates, I still don't know which provider to pick. I'd want to know [what happens to my bill when I come back](/blog/untangling-a-router/#the-cost-of-leaving-and-coming-back), too.
