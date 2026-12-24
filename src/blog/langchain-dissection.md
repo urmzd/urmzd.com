@@ -1,5 +1,5 @@
 ---
-title: "Ferb, I Know What We're Doing Today: A Pragmatic Dissection of LangChain"
+title: "A Pragmatic Dissection of LangChain"
 description: "LangChain's Runnable abstraction bundles too much into a single interface, creating the kind of technical debt that haunts production systems. A look at what went wrong and what clean composition actually looks like."
 pubDate: 2026-04-12
 tags: ["ai", "langchain", "software-engineering", "architecture", "python"]
