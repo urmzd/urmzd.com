@@ -1,6 +1,6 @@
 # Blog covers
 
-![Nine published covers with a shared mark and type, ranging from a prism at night to an aqueduct in sunlight](screenshots/blog-covers.jpg)
+![Published covers with a shared mark and type, ranging from a prism at night to an aqueduct in sunlight](screenshots/blog-covers.jpg)
 
 The illustration carries one idea. The small site mark and the first line of the headline stay familiar.
 Instrument Serif italic gives the final phrase a different pace. Color and subject change with the argument.
@@ -18,7 +18,6 @@ The [homepage](../splash/README.md) supplies the textured surface and quiet spac
 | People and AI | A human hand controls a mechanism above the workers. |
 | RAG | A reader retrieves one volume from a vast library. |
 | Silent Execution | A study of Marcus Aurelius pauses on a moment of restraint. |
-| To Route or Not to Route? | A train approaches a choice of tracks. |
 | Welcome | Warm light traces a river through the mountains of Badakhshan. |
 
 These are original generated illustrations. Treat them as visual cues. Use the article figures for numerical evidence.
@@ -52,4 +51,4 @@ uses the original static face. See the [Sans license](../../public/fonts/Instrum
 and [Serif license](../../public/fonts/Instrument-Serif-OFL.txt).
 
 Use the [thumbnail skill](../../skills/blog-thumbnails/SKILL.md) to compare local renders with this reference and check sharing metadata.
-The sample shows the nine published designs at 360 × 189 each. It does not represent a live social feed.
+The sample shows published designs at 360 × 189 each. It does not represent a live social feed.
