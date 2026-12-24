@@ -4,7 +4,7 @@ Instructions for AI agents working on this repository.
 
 ## Project overview
 
-Personal website and blog at [urmzd.com](https://urmzd.com). Built with Astro, React islands, Tailwind CSS v4, and Three.js. Content is authored in MDX (blog).
+Personal website and blog at [urmzd.com](https://urmzd.com). Built with Astro, React islands, Tailwind CSS v4, and Three.js. Author blog posts as Markdown in Obsidian Blog.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ src/
   pages/          # Astro routes (index, blog, projects, research, about, rss, og)
   components/     # React (.tsx) and Astro (.astro) components
   layouts/        # BaseLayout.astro — single layout wrapping all pages
-  blog/           # MDX blog posts (schema: title, description, pubDate, tags, draft, heroImage)
+  blog/           # Guarded Markdown exports from Obsidian Blog
   data/           # Static data: projects.ts, socialLinks.ts, imageCredits.ts, research.ts, welcomeTimeline.tsx, scriptMappings.ts
   hooks/          # React hooks (useScrollDirection, useReducedMotion, useSimulatedPulse, useTextScramble)
   lib/            # Utilities (i18n, readTime, search, utils, mdxToMarkdown, enhanceCodeBlocks)
@@ -30,7 +30,7 @@ public/
 
 - **Styling:** Tailwind CSS v4 with dark mode default. Use `cn()` from `src/lib/utils.ts` for class merging.
 - **Components:** React components use `.tsx`. Astro components use `.astro`. React islands are hydrated via `client:load` or `client:visible`.
-- **Content:** Blog posts go in `src/blog/` as `.mdx`. Posts must include valid frontmatter matching the schema in `content.config.ts`.
+- **Content:** Author blog notes in `~/Obsidian/Blog/`. Treat `src/blog/` as a guarded export. Read `skills/obsidian-blog/SKILL.md` first. Posts must include valid frontmatter matching the schema in `content.config.ts`.
 - **Images:** Place in `public/` under the appropriate subdirectory. Third-party photos require a credit entry in `src/data/imageCredits.ts`.
 - **Glassmorphism:** All cards, pills, badges, and interactive surfaces use the glassmorphism utility classes defined in `src/styles/global.css`. Use `glass-card` for card containers, `glass-pill` for small badges/tags/pills, `glass-input` for form inputs, and `glass-panel` for larger panels. Never use plain `border border-border` for pill/badge elements — always use the corresponding glass class. The `project-card` and `tech-badge` CSS classes already compose these (e.g., `project-card` includes `glass-card`, `tech-badge` includes `glass-pill`).
 - **Index page structure:** All collection listing pages (research, projects) follow the same layout: `<h1 class="mb-2 text-4xl font-bold">` followed by a `<p class="mb-10 text-muted-foreground">` subtitle explaining the page's purpose, then the card grid. The subtitle should be a single concise sentence describing what the reader will find.
@@ -115,10 +115,13 @@ Import individually or via barrel export from `../components`:
 
 ### Blog posts
 
-- Frontmatter requires: `title`, `description`, `pubDate`, `tags`. Optional: `heroImage`, `updatedDate`, `draft`, `shareText`.
-- Set `draft: true` to hide content from production.
+- Set `visibility: internal` and `draft: true` for private notes. They stay in the vault.
+- Exportable notes need `title`, `description`, `pubDate` and `tags`. Set `visibility: public-draft` and `draft: true` for unlisted drafts. Production builds include their pages and cards.
+- Use `visibility: public` and `draft: false` for approved public posts. The exporter removes `visibility` and vault links in `notes`.
+- Run `npm run sync:obsidian` to inspect the plan. No automatic mirror runs. Preserve conflicts and repository-only posts.
+- Read the [workflow](skills/obsidian-blog/SKILL.md) before `npm run sync:obsidian -- --apply`. It writes every safe pair, even when other rows fail. Review backups before recovery.
 - Tags are arrays of lowercase strings.
-- Can import and use React components with `client:load` or `client:visible` hydration.
+- The site can render MDX with React islands. The vault exporter accepts only `.md` posts.
 - Support KaTeX math via `remark-math` + `rehype-katex` (`$$` for display, `$` for inline).
 - Support Mermaid diagrams via fenced ` ```mermaid ` code blocks. `src/lib/remark-mermaid.ts` converts the fence into a placeholder and `MermaidRenderer` (loaded in the blog template) lazy-loads mermaid client-side, theme-aware (re-renders on dark/light toggle).
 
@@ -209,6 +212,9 @@ Repost generation is a separate workflow from editing blog content in this repos
 Any contributed images must be compatible with CC BY-NC-ND 4.0 or be original work.
 
 ## Available skills
+
+- **obsidian-blog** (`skills/obsidian-blog/SKILL.md`) governs authoring, visibility, companions, guarded sync and recovery.
+- **blog-readability** (`skills/blog-readability/SKILL.md`) reviews explanatory visuals, reading time and dense passages without editing the draft.
 
 - **visual-audit** (`skills/visual-audit/SKILL.md`): Audit visuals for replacements, feel consistency, reference integrity, and credit compliance. Use when adding, changing, or reviewing images and media.
 - **authoring-showcase** (`skills/authoring-showcase/SKILL.md`): Author a `SHOWCASE.md` so a GitHub repo renders on urmzd.com/projects or /research. Use when adding a repo to the portfolio or curating how it appears.
