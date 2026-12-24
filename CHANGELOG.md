@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- sr:release 0.31.0 -->
+## 0.31.0 (2026-12-24)
+
+### Features
+
+- **blog**: guard Obsidian exports and review reading density ([86afece](https://github.com/urmzd/urmzd.com/commit/86afece2cdec26c8d3dca1b154910c1a7fd165d4))
+
+### Misc
+
+- fix local setup without an environment template (#68) ([6c99cca](https://github.com/urmzd/urmzd.com/commit/6c99cca69c66772181ae02cfbef40e81410b2f0a))
+- remove the portfolio documentation publisher (#71) ([61cdd41](https://github.com/urmzd/urmzd.com/commit/61cdd4176b87c16f2741babef7f14c3e2744f770))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.30.2...v0.31.0)
+
+
 <!-- sr:release 0.30.2 -->
 ## 0.30.2 (2026-12-22)
 
