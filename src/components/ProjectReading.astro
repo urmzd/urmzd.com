@@ -5,6 +5,7 @@ import { guideFor } from '@/data/projectGuides';
 import { postPath } from '@/lib/postPath';
 import { projectPost, projectSources } from '@/lib/projectPost';
 import ProjectHero from './ProjectHero';
+import StudyPrint from './StudyPrint.astro';
 
 interface Props { entry: CollectionEntry<'projects'> }
 const { entry } = Astro.props;
@@ -16,6 +17,7 @@ const sources = projectSources(id, data, guide?.links);
 ---
 <div class="mx-auto max-w-3xl px-6 pb-16">
   <ProjectHero project={{...data, title: guide?.name ?? data.title}} client:load />
+  <StudyPrint id={id} />
   {guide && (
     <article class="project-guide">
       <p class="lead">{guide.lead}</p>

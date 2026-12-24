@@ -20,6 +20,19 @@ This inventory records origin and makes no additional license grant. No third-pa
 The social typefaces have separate [Instrument Sans](../public/fonts/Instrument-Sans-OFL.txt) and
 [Instrument Serif](../public/fonts/Instrument-Serif-OFL.txt) notices. See the [cover workflow](social-previews/README.md).
 
+## Study illustrations
+
+Each study has two original prints, except RLGP and Linear GP, which have one.
+All six came from OpenAI image generation at 1774 × 887 pixels. No third-party image was supplied.
+The hashes identify the generated originals before resizing. The originals are kept outside this repository.
+
+| Study | Academia card, under [src/assets/research](../src/assets/research) | Sharing cover and study page, under [src/assets/social](../src/assets/social) |
+| --- | --- | --- |
+| `rlgp-thesis` | Uses the MountainCar section print | `b8835040524dc3abe98f6c609dc04404d22b35099181dfb0968918eeeaf7cb85` |
+| `linear-gp` | None | `d1c9a696a131c739f324bb47d74ae5f71bad7d9c9ed87142a092217b4da44d11` |
+| `md-classifier` | `b05248bd42f691c115ca5ec0fea0bbfe60c622595ba5ac89d46132a505ad2b97` | `6b90c8d9b8809bf2e5ad2d5cc09e394f8b9a3b691be22753278b60814dedf9f3` |
+| `lepus-classifier` | `438f6b40cc80007b2835c7bda5318f7844d3c693505bcf3b64bd7a6fc14bbc3e` | `2f43182e52afa2467089250384c77594bf5c38f008a194753cd5c7967f92dfa9` |
+
 ## Project illustrations
 
 The [project covers](../src/assets/project-art) came from five text prompts to OpenAI image generation.

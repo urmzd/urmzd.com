@@ -1,0 +1,32 @@
+---
+import lepus from '@/assets/social/lepus-classifier.webp';
+import linear from '@/assets/social/linear-gp.webp';
+import md from '@/assets/social/md-classifier.webp';
+import rlgp from '@/assets/social/rlgp-thesis.webp';
+
+interface Props { id: string }
+
+// The prints made for each study's sharing cover, shown on the study's own page.
+const prints: Record<string, { art: ImageMetadata; alt: string }> = {
+  'rlgp-thesis': { art: rlgp, alt: 'A cart on rails balances an upright pole under the stars.' },
+  'linear-gp': { art: linear, alt: 'Two punched instruction tapes cross as they feed a brass machine.' },
+  'md-classifier': { art: md, alt: 'Handwritten notes pass through a small network to three possible labels.' },
+  'lepus-classifier': { art: lepus, alt: 'A cottontail and a hare sit under the branches of a classification tree.' },
+};
+const print = prints[Astro.props.id];
+---
+
+{print && <img class="study-print" src={print.art.src} width={print.art.width} height={print.art.height} alt={print.alt} fetchpriority="high" />}
+
+<style>
+  .study-print {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+  }
+  /* The prints leave their left side quiet for a cover's title. A phone keeps the subject large instead. */
+  @media (max-width: 700px) {
+    .study-print { aspect-ratio: 4 / 3; object-fit: cover; object-position: right; }
+  }
+</style>
