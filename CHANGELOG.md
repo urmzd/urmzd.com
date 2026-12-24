@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.34.0 -->
+## 0.34.0 (2026-12-24)
+
+### Features
+
+- **site**: illustrate each research cover with its own subject (#77) ([ea020ef](https://github.com/urmzd/urmzd.com/commit/ea020eff841a503785354c757e72bcaa51645635))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.33.1...v0.34.0)
+
+
 <!-- sr:release 0.33.1 -->
 ## 0.33.1 (2026-12-24)
 
