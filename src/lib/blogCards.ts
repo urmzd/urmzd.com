@@ -53,7 +53,6 @@ export const covers: Record<string, Cover> = {
     color: ink,
   },
   'how-to-trust-evals': { lines: ['How to', 'Trust Evals'], size: 94, color: paper },
-  'to-route-or-not-to-route': { lines: ['To Route or', 'Not to Route?'], size: 84, color: ink },
   'untangling-a-router': { lines: ['Untangling', 'a Router'], size: 94, color: paper },
   'router-cache': { lines: ['What Are We', 'Actually Caching?'], size: 76, color: ink },
   'router-fidelity': {
