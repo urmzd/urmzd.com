@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.33.1 -->
+## 0.33.1 (2026-12-24)
+
+### Bug Fixes
+
+- **blog**: shorten the LangChain article title (#76) ([da58d40](https://github.com/urmzd/urmzd.com/commit/da58d4060ef35311e697ed7dd8066c6339e824c7))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.33.0...v0.33.1)
+
+
 <!-- sr:release 0.33.0 -->
 ## 0.33.0 (2026-12-24)
 
