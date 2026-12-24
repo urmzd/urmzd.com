@@ -102,7 +102,28 @@ export function siteCover(slug: string, title: string): Cover {
     case 'research':
       return { ...mountain, lines: ['Academia'], size: 110 };
     case 'research/rlgp-thesis':
-      return { ...mountain, lines: ['Reinforced Linear', 'Genetic Programming'], size: 54 };
+      return {
+        art: join(artDir, 'rlgp-thesis.webp'),
+        lines: ['Reinforced Linear', 'Genetic Programming'],
+        size: 51,
+        color: paper,
+      };
+    case 'research/lepus-classifier':
+      return {
+        art: join(artDir, 'lepus-classifier.webp'),
+        lines: ['Lepus', 'Classifier'],
+        size: 94,
+        color: ink,
+      };
+    case 'research/md-classifier':
+      return {
+        art: join(artDir, 'md-classifier.webp'),
+        lines: ['MD', 'Classifier'],
+        size: 94,
+        color: paper,
+      };
+    case 'projects/linear-gp':
+      return { art: join(artDir, 'linear-gp.webp'), lines: ['Linear GP'], size: 94, color: ink };
     case 'projects/lightning-kfold':
       return { ...tools, lines: ['lightning-kfold'], size: 68 };
     case 'projects/open-artifact-protocol':
@@ -111,13 +132,12 @@ export function siteCover(slug: string, title: string): Cover {
 
   // Choose an illustration for the underlying subject. Keep space for the artwork.
   const id = slug.split('/').at(-1) ?? '';
-  const landscape = ['gymnasia', 'linear-gp', 'lepus-classifier', 'playscape', 'flappy-bird'];
+  const landscape = ['gymnasia', 'playscape', 'flappy-bird'];
   const language = [
     'languide',
     'openlearn',
     'fsrc',
     'whiteboardy',
-    'md-classifier',
     'incipit',
     'lazyspeak.nvim',
     'broadcast',

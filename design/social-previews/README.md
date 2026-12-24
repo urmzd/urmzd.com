@@ -52,3 +52,21 @@ and [Serif license](../../public/fonts/Instrument-Serif-OFL.txt).
 
 Use the [thumbnail skill](../../skills/blog-thumbnails/SKILL.md) to compare local renders with this reference and check sharing metadata.
 The sample shows published designs at 360 × 189 each. It does not represent a live social feed.
+
+## Research covers
+
+The [previous cards](screenshots/research-baseline.jpg) reused MountainCar and the quill.
+Keep MountainCar on the Academia index. Give each study its own subject.
+
+![Four research covers with distinct subjects](screenshots/research-after.jpg)
+
+| Study | Subject |
+| --- | --- |
+| RLGP thesis | CartPole balances a pole on a moving cart. |
+| Linear GP | Two punched tapes exchange instructions. |
+| MD Classifier | Symptom descriptions pass through a classifier with three possible labels. |
+| Lepus Classifier | A cottontail and a European hare illustrate the two classes. |
+
+These original OpenAI image generation illustrations are visual summaries.
+The diagrams do not specify model architectures or report experimental results.
+The renderer uses the four matching WebPs in `src/assets/social/` and adds the mark and lettering.
