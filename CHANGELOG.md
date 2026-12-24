@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.32.1 -->
+## 0.32.1 (2026-12-24)
+
+### Bug Fixes
+
+- **blog**: withdraw the legacy routing article (#74) ([e58f939](https://github.com/urmzd/urmzd.com/commit/e58f939b4ad66333f672327e1a2d6962c5909df8))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.32.0...v0.32.1)
+
+
 <!-- sr:release 0.32.0 -->
 ## 0.32.0 (2026-12-24)
 
