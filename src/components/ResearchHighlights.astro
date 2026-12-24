@@ -1,0 +1,195 @@
+---
+interface Props {
+  links: Map<string, string>;
+}
+
+const { links } = Astro.props;
+
+// Generation 99, Max and Median in rlgp-thesis/assets/experiments/aggregate_results/mountain_car_{lgp,q}.csv.
+// Classifier counts are the diagonals in md-classifier/docs/report/images/confusion_matrix_{ohe,ft}.png.
+const classifiers = [
+  { name: 'One-hot', matches: 14 },
+  { name: 'FastText', matches: 9 },
+];
+---
+
+<section aria-label="Featured research" class="grid gap-5 lg:grid-cols-3">
+  {links.has('rlgp-thesis') && (
+    <a class="research-feature glass-card" href={links.get('rlgp-thesis')}>
+      <div class="experiment">
+        <p class="topic">MountainCar · Generation 99</p>
+        <table aria-label="Population scores by register-to-action mapping">
+          <thead><tr><th>Score</th><th>Fixed</th><th>Learned</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Best</th><td><strong>−106.42</strong></td><td>−114.44</td></tr>
+            <tr><th scope="row">Median</th><td>−120.10</td><td><strong>−117.67</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Run averages. Higher scores are better.</p>
+      </div>
+      <div class="summary">
+        <h2>What did the car learn?</h2>
+        <p>The fixed mapping had the higher maximum. The learned mapping had the higher median. We don’t know how much the Q-learning bugs in the thesis code affected these scores.</p>
+      </div>
+    </a>
+  )}
+  {links.has('md-classifier') && (
+    <a class="research-feature glass-card" href={links.get('md-classifier')}>
+      <div class="experiment">
+        <p class="topic">MD Classifier · Labels matched</p>
+        {classifiers.map(({ name, matches }) => (
+          <div class="result">
+            <span>{name}</span>
+            <span class="marks" aria-hidden="true">
+              {Array.from({ length: 15 }, (_, i) => <i class:list={{ hit: i < matches }} />)}
+            </span>
+            <strong>{matches}/15</strong>
+          </div>
+        ))}
+        <p class="note">One of 15 descriptions differed between tests.</p>
+      </div>
+      <div class="summary">
+        <h2>What if the answer wasn’t on the list?</h2>
+        <p>Both classifiers had to pick one of three labels. The training examples also differed, so we can’t isolate the effect of encoding. These classroom results don’t establish clinical reliability.</p>
+      </div>
+    </a>
+  )}
+  {links.has('lepus-classifier') && (
+    <a class="research-feature glass-card" href={links.get('lepus-classifier')}>
+      <div class="experiment">
+        <p class="topic">Lepus Classifier · Accuracy</p>
+        <div class="scores">
+          <span><em>73%</em>Validation</span>
+          <span><em>47%</em>Test</span>
+        </div>
+        <p class="note">Final model, Table 11 in the report.</p>
+      </div>
+      <div class="summary">
+        <h2>What did the network recognize?</h2>
+        <p>We had 85 photographs of two species. The final model did much worse on the test images. The gap alone can’t tell us which features it learned.</p>
+      </div>
+    </a>
+  )}
+</section>
+
+<style>
+  .research-feature {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    transition: border-color 150ms;
+  }
+  .experiment, .summary {
+    padding: clamp(1rem, 2vw, 1.375rem);
+  }
+  .experiment {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 13rem;
+    border-bottom: 1px solid var(--research-rule);
+  }
+  .experiment::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--research-wave) center 34% / cover;
+    opacity: 0.085;
+  }
+  .topic, .note, .summary p, thead {
+    color: var(--muted-foreground);
+  }
+  .topic {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .note, thead {
+    font-size: 0.8125rem;
+  }
+  .scores {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+  }
+  .scores em {
+    display: block;
+    font: italic 3.5rem/1.1 var(--font-serif);
+  }
+  .scores span:last-child em, strong, .marks {
+    color: var(--research-ink);
+  }
+  table {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  th, td {
+    padding-block: 0.3rem;
+    font-weight: 500;
+    text-align: inherit;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  tbody tr {
+    border-top: 1px solid var(--research-rule);
+  }
+  .result {
+    display: grid;
+    grid-template-columns: 4rem 1fr 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .result strong {
+    text-align: right;
+  }
+  .marks {
+    display: flex;
+    gap: 2px;
+  }
+  .marks i {
+    flex: 1;
+    height: 0.875rem;
+    border: 1px solid;
+    border-radius: 3px;
+  }
+  .marks i:nth-child(5n+1):not(:first-child) {
+    margin-left: 4px;
+  }
+  .hit {
+    background: currentColor;
+  }
+  .summary h2 {
+    font-size: 1.3125rem;
+    line-height: 1.17;
+    letter-spacing: -0.03em;
+    font-weight: 650;
+    margin-bottom: 0.625rem;
+  }
+  .summary p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  @media (40rem <= width < 64rem) {
+    .research-feature {
+      grid-template: auto / 1fr 1fr;
+    }
+    .experiment {
+      border-bottom: none;
+      border-right: 1px solid var(--research-rule);
+    }
+    .summary {
+      align-self: center;
+    }
+  }
+</style>

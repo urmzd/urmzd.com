@@ -1,4 +1,4 @@
-import { VISUAL_EMBEDS, type VisualEmbedName } from './visualEmbeds';
+import { VISUAL_EMBEDS } from './visualEmbeds.ts';
 
 export interface PostFrontmatter {
   title: string;
@@ -36,22 +36,13 @@ export function mdxBodyToMarkdown(body: string): string {
     '($1 in $2 script)',
   );
 
-  // 5. Interactive visuals → clickable preview images linking to embed pages
-  {
-    const SITE = 'https://urmzd.com';
-    const componentToSlug: Record<string, string> = {};
-    for (const [slug, meta] of Object.entries(VISUAL_EMBEDS)) {
-      componentToSlug[meta.component] = slug;
-    }
-    for (const [componentName, slug] of Object.entries(componentToSlug)) {
-      const meta = VISUAL_EMBEDS[slug as VisualEmbedName];
-      const previewUrl = `${SITE}/images/visuals/${slug}.png`;
-      const embedUrl = `${SITE}/embed/${slug}`;
-      md = md.replace(
-        new RegExp(`<${componentName}[^>]*\\/?>`, 'g'),
-        `[![${meta.alt}](${previewUrl})](${embedUrl})`,
-      );
-    }
+  // Both Obsidian comments and legacy MDX components have a portable, linked still.
+  for (const [slug, { component, alt }] of Object.entries(VISUAL_EMBEDS)) {
+    const preview = `[![${alt}](https://urmzd.com/images/visuals/${slug}.png)](https://urmzd.com/embed/${slug})`;
+    md = md.replace(
+      new RegExp(`<!--\\s*embed:${slug}\\s*-->|<${component}\\b[^>]*>`, 'g'),
+      preview,
+    );
   }
 
   // 6. <BlockQuote author="A" source="S">Text</BlockQuote> → > Text\n>\n> — A, S

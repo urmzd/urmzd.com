@@ -39,7 +39,7 @@ const { title } = Astro.props;
       document.documentElement.classList[isDark ? 'add' : 'remove']('dark');
     </script>
   </head>
-  <body data-embed-body class="flow-root bg-background p-3 sm:p-6 text-foreground antialiased">
+  <body class="flow-root bg-background p-3 sm:p-6 text-foreground antialiased">
     <main class="mx-auto w-full max-w-4xl">
       <slot />
     </main>

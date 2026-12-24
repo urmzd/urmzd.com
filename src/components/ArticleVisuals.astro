@@ -1,0 +1,18 @@
+---
+import EmbedRenderer from './EmbedRenderer';
+import { articleVisuals, VISUAL_EMBEDS } from '../lib/visualEmbeds';
+
+// Only the site's rendered Markdown goes through set:html. Astro renders the
+// islands in document order, including those inside a callout or <details>.
+const parts = articleVisuals(await Astro.slots.render('default'));
+---
+
+{parts.map((part) => {
+  if (typeof part === 'string') return <Fragment set:html={part} />;
+  const { component, alt } = VISUAL_EMBEDS[part.slug];
+  return (
+    <div class="not-prose my-6" data-visual={part.slug} role="group" aria-label={alt}>
+      <EmbedRenderer name={component} client:visible />
+    </div>
+  );
+})}

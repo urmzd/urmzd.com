@@ -1,41 +1,20 @@
 ---
-import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { guideFor } from '@/data/projectGuides';
+import { getResearch } from '@/lib/llmsContent';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ProjectHero from '@/components/ProjectHero';
+import ProjectReading from '@/components/ProjectReading.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('projects', ({ data }) => data.kind === 'research');
-  return entries.map((entry) => ({ params: { slug: entry.id } }));
+  const entries = await getResearch();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { slug } = Astro.params;
-const entries = await getCollection('projects', ({ data }) => data.kind === 'research');
-const entry = entries.find((e) => e.id === slug);
-
-if (!entry) {
-  return Astro.redirect('/research');
-}
-
-const { Content } = await render(entry);
-const hasBody = (entry.body ?? '').trim().length > 0;
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const title = guideFor(entry.id)?.name ?? entry.data.title;
 ---
 
-<BaseLayout title={`urmzd | ${entry.data.title}`} description={entry.data.description} mdHref={`/research/${entry.id}.md`}>
-  <div class="mx-auto max-w-3xl px-6 pb-16">
-    <ProjectHero project={entry.data} client:load />
-
-    {entry.data.tags.length > 0 && (
-      <div class="mb-8 flex flex-wrap gap-2">
-        {entry.data.tags.map((tag) => (
-          <span class="tech-badge">{tag}</span>
-        ))}
-      </div>
-    )}
-
-    {hasBody && (
-      <article class="prose prose-neutral dark:prose-invert max-w-none">
-        <Content />
-      </article>
-    )}
-  </div>
+<BaseLayout title={`urmzd | ${title}`} description={entry.data.description} mdHref={`/research/${entry.id}.md`}>
+  <ProjectReading entry={entry} />
 </BaseLayout>

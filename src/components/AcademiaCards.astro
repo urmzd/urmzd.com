@@ -1,0 +1,153 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { BookOpen, CodeXml, Files, FileText } from 'lucide-react';
+import AcademicFigure from './AcademicFigure.astro';
+
+interface Props {
+  items: {
+    entry: CollectionEntry<'projects'>;
+    paper?: { href: string; label: string };
+  }[];
+}
+
+const { items } = Astro.props;
+const byId = new Map(items.map((item) => [item.entry.id, item]));
+const studies = [
+  {
+    id: 'rlgp-thesis',
+    title: 'RLGP',
+    name: 'Reinforced Linear Genetic Programming',
+    tags: ['BCS Honours', 'Genetic Programming'],
+    figure: 'mountain',
+    description: 'I built Linear GP, a Rust framework, to compare fixed and learned action rules. Only the fixed rule met the MountainCar target.',
+  },
+  {
+    id: 'md-classifier',
+    title: 'MD Classifier',
+    tags: ['Course Project', 'Language'],
+    figure: 'language',
+    description: 'FastText found all five migraine descriptions in our classroom test. So why were only five of its nine migraine predictions correct?',
+  },
+  {
+    id: 'lepus-classifier',
+    title: 'Lepus Classifier',
+    tags: ['Course Project', 'Computer Vision'],
+    figure: 'vision',
+    description: 'Could a neural network tell a cottontail from a hare? We collected 85 photos. Our network scored 73% on the validation set and 47% on the test set.',
+  },
+] as const;
+
+const cards = studies.flatMap((study) => {
+  const thesis = study.id === 'rlgp-thesis';
+  const item = byId.get(study.id);
+  if (!item) return [];
+  const repo = item.entry.data.githubUrl;
+  const sources = [
+    ...(item.paper ? [{ label: 'PDF', name: thesis ? 'Thesis PDF' : 'Report PDF', href: item.paper.href, Icon: FileText }] : []),
+    thesis
+      ? { label: 'Code', name: 'Code (Linear GP Rust framework)', href: 'https://github.com/urmzd/linear-gp', Icon: CodeXml }
+      : { label: 'Code', name: 'Code', href: repo, Icon: CodeXml },
+    thesis
+      ? { label: 'Thesis Source', name: 'Thesis Source', href: repo, Icon: Files }
+      : { label: 'README', name: 'README', href: `${repo}#readme`, Icon: BookOpen },
+  ];
+  return [{
+    ...study,
+    name: 'name' in study ? study.name : study.title,
+    href: `/research/${item.entry.id}`,
+    sources,
+  }];
+});
+---
+
+<div class="studies grid gap-4">
+  {cards.map(({ title, name, figure, tags, description, href, sources }) => (
+    <article class="study glass-card">
+      <AcademicFigure subject={figure} />
+      <div class="copy">
+        <div class="meta">
+          <span>{tags[0]}</span><span aria-hidden="true">·</span><span>{tags[1]}</span>
+        </div>
+        <h2>
+          <a class="study-link" href={href}>
+            {title}{name !== title && <span class="sr-only"> ({name})</span>}
+          </a>
+        </h2>
+        <p>{description}</p>
+        <div class="sources" role="group" aria-label={`Sources for ${name}`}>
+          {sources.map(({label, name: source, href, Icon}) => (
+            <a href={href} title={`${source} for ${name}`} aria-label={`${source} for ${name}`}>
+              <Icon size={16} aria-hidden="true" />{label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .study {
+    --pad: clamp(1rem, 2.2vw, 1.85rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    box-shadow: none;
+  }
+  .study:has(.study-link:hover) { border-color: var(--link); }
+  .study:has(.study-link:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+  .study :global(figure) {
+    padding: 1rem .75rem .25rem;
+    overflow: hidden;
+    border-radius: 1rem 1rem 0 0;
+    background: linear-gradient(to bottom, var(--fig), transparent);
+  }
+  .study :global(figure::after) { mask-image: linear-gradient(black, transparent); }
+  .study :global(.mountain) { padding-left: 0; }
+  .study :global(.mountain svg) {
+    mask-image: linear-gradient(black 89%, transparent), linear-gradient(to right, black 95%, transparent);
+    mask-composite: intersect;
+  }
+  .copy { padding: var(--pad) var(--pad) .6rem; align-self: center; }
+  .meta { display: flex; flex-wrap: wrap; column-gap: .45rem; font-size: .825rem; color: var(--muted-foreground); }
+  h2 { font-size: 1.375rem; line-height: 1.17; font-weight: 660; letter-spacing: -.035em; margin: .5rem 0; }
+  .study-link::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
+  .study .study-link:focus-visible { outline: none; text-decoration: underline; text-underline-offset: .18em; }
+  .copy p { color: var(--muted-foreground); font-size: .95rem; text-wrap: pretty; }
+  .sources {
+    margin-top: .375rem;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(.875rem, 2vw, 1.5rem);
+  }
+  .sources a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    scroll-margin-bottom: 4rem;
+    gap: .35rem;
+    color: var(--link);
+    font-size: .825rem;
+    font-weight: 600;
+  }
+  .sources a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 701px) {
+    .study { grid-template-columns: 39% minmax(0, 1fr); }
+    .study :global(figure) {
+      padding: .75rem 0 .75rem .75rem;
+      border-radius: 1rem 0 0 1rem;
+      background: linear-gradient(to right, var(--fig) 5%, transparent);
+    }
+    .study :global(figure::after) { mask-image: linear-gradient(to right, black, transparent); }
+  }
+  @media (min-width: 991px) {
+    .copy { padding-block: 1.4rem .75rem; }
+    h2 { font-size: 1.625rem; }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { guideFor } from '@/data/projectGuides';
+import { postPath } from '@/lib/postPath';
+import { projectPost, projectSources } from '@/lib/projectPost';
+import ProjectHero from './ProjectHero';
+
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const { data, id } = entry;
+const guide = guideFor(id);
+const academic = data.kind === 'research';
+const post = guide && projectPost(id, await getCollection('blog'));
+const sources = projectSources(id, data, guide?.links);
+---
+<div class="mx-auto max-w-3xl px-6 pb-16">
+  <ProjectHero project={{...data, title: guide?.name ?? data.title}} client:load />
+  {guide && (
+    <article class="project-guide">
+      <p class="lead">{guide.lead}</p>
+      {guide.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+    </article>
+  )}
+  {post && (
+    <a class="story" href={'/blog/' + postPath(post)}>
+      <span>Read the {academic ? 'research note' : 'blog post'}</span>
+      <strong>{post.data.title}</strong>
+    </a>
+  )}
+  <section class="sources" aria-labelledby="sources">
+    <h2 id="sources">{guide || post ? 'References' : 'Take a look here'}</h2>
+    <ul>
+      {[...sources].map(([href, label]) => (
+        <li>
+          <a href={href}>{label}{href.startsWith('/') ? <ArrowRight size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .project-guide {
+    font-size: clamp(1.05rem, 1.65vw, 1.125rem);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .project-guide p + p { margin-top: 1.12em; }
+  .lead {
+    font: italic clamp(1.7rem, 3vw, 2.125rem) / 1.22 var(--font-serif);
+    text-wrap: balance;
+  }
+  .sources, .story {
+    display: block;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.4rem;
+  }
+  .sources h2, .story span { font-weight: 600; font-size: 1.15rem; }
+  .sources ul { display: grid; margin-top: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); column-gap: 1.75rem; }
+  .sources a, .story strong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.875rem;
+    gap: .75rem;
+    color: var(--link);
+    font-weight: 500;
+    text-underline-offset: .2em;
+  }
+  .sources a { border-bottom: 1px solid var(--border); }
+  .sources a:is(:hover,:focus-visible), .story:is(:hover,:focus-visible) strong { text-decoration: underline; }
+  .sources a :global(svg) { flex: none; }
+</style>

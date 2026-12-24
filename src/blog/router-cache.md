@@ -1,0 +1,106 @@
+---
+title: What Are We Actually Caching?
+description: Follow a prefix through attention, KV memory, transfer and the time it takes to get an answer.
+pubDate: 2026-12-20
+tags: [tech, ai, inference]
+draft: true
+companionOf: untangling-a-router
+---
+
+Suppose I've just sent you 8,192 tokens. You process them, answer my question and I ask you to elaborate. How much of the work you just did can you reuse?
+
+The worker that processed my first request might still have the keys and values it computed. That's the key-value (KV) cache. If I send the follow-up to a different worker, I have another question. Is it cheaper to move the work or do it again?
+
+## What can I reuse?
+
+Let's put some numbers behind [the three ways a provider can handle my prefix](/blog/route/#what-does-the-provider-actually-give-me). In a conventional decoder-only transformer, each attention layer projects hidden states into queries, keys and values. For one attention head, the operation is roughly:
+
+$$
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_h}}+M\right)V
+$$
+
+Here $d_h$ is the head dimension and $M$ is the causal mask. During generation, the keys and values for previous tokens can be retained rather than recomputed. That doesn't mean the next token is free: it still needs to attend to the relevant history.
+
+```mermaid
+flowchart LR
+    A[Prefix tokens] --> B[Prefill]
+    B --> K[Stored keys and values per layer]
+    C[New token] --> Q[New query, key and value]
+    K --> D[Attention]
+    Q --> D
+    D --> E[Next-token distribution]
+    Q -->|Append new K and V| K
+```
+
+*Figure 1 — Attention and KV reuse. New queries attend to stored and newly computed keys and values; the cache grows with generation.*
+
+
+
+![Prefix reuse](/images/route/router-figures/prefix-reuse.svg)
+
+*Figure 2 — Prefix reuse. Teal: retained state; blue: new suffix; amber: recomputed state. Token counts are schematic.*
+
+## How much memory does that take?
+
+For a conventional full-attention model, ignoring allocator overhead, the approximate KV memory for one sequence is:
+
+$$
+S_{\mathrm{KV}}=2L\,H_{\mathrm{KV}}\,d_h\,b\,n
+$$
+
+The two accounts for keys and values; $L$ is the number of layers, $H_{\mathrm{KV}}$ the number of KV heads, $b$ bytes per stored element and $n$ the cached token count. Take an illustrative model with 32 layers, 8 KV heads, head dimension 128 and two-byte KV elements.
+
+$$
+2\times32\times8\times128\times2=131{,}072\ \text{bytes/token}
+$$
+
+That's 128 KiB per token. At 8,192 tokens, that's 1 GiB of KV state for one sequence. At 32,768 tokens, it's 4 GiB. These are aggregate logical sizes, not necessarily the memory on each GPU; sharding, shared prefixes, sliding-window attention, compression and other architectures change the calculation.
+
+## Should I move it or recompute it?
+
+Now suppose I can move that 1 GiB cache at an effective 10 GiB/s. The payload transfer alone takes $1/10=0.1$ seconds. If recomputing it takes 400 ms, I have up to 300 ms of room for lookup, coordination and other transfer overhead before recomputing becomes preferable. If it takes only 60 ms to recompute, transferring it may be the wrong choice. All these timings are hypothetical.
+
+$$
+T_{\text{transfer}}\approx T_{\text{setup}}+\frac{S_{\mathrm{KV}}}{B_{\text{effective}}}
+$$
+
+Even a cache hit has a cost. And the provider has to decide whether that memory is better spent retaining my history or serving somebody else's request.
+
+## From inference to latency
+
+A simplified breakdown of time to first token (TTFT) is:
+
+$$
+\begin{aligned}
+T_{\text{TTFT}} &\approx T_{\text{network}} + T_{\text{route}} \\
+&\quad + T_{\text{queue}} + T_{\text{cache}} \\
+&\quad + T_{\text{prefill}} + T_{\text{first decode}}
+\end{aligned}
+$$
+
+These terms describe a serial approximation; real systems can overlap work. Suppose I observe 30 ms of network time, 10 ms of routing, 40 ms of queueing and 20 ms for the first decode. A cold prefill taking 400 ms gives me 500 ms TTFT. A local cache lookup of 5 ms and remaining prefill of 80 ms give me 185 ms instead.
+
+| Component (illustrative) | Cold | Local hit |
+| --- | ---: | ---: |
+| Network, routing and queue | 80 ms | 80 ms |
+| Cache lookup | 0 ms | 5 ms |
+| Prefill | 400 ms | 80 ms |
+| First decode | 20 ms | 20 ms |
+| TTFT | 500 ms | 185 ms |
+
+That gives me the first token. How long am I waiting for the rest?
+
+If I generate 200 tokens at an average 20 ms between tokens, the approximate end-to-end inference times are:
+
+$$
+\begin{aligned}
+\text{Cold:}\quad &500 + 199 \times 20 = 4{,}480\,\text{ms} \\
+\text{Local hit:}\quad &185 + 199 \times 20 = 4{,}165\,\text{ms}
+\end{aligned}
+$$
+
+A 63% improvement in TTFT is only about a 7% improvement in this request's total latency. For an interactive application, I might still care quite a bit about those first 315 ms.
+
+I wouldn't assume prefill time is proportional to uncached tokens. Attention to the existing prefix, kernel efficiency and batching all matter. Nor would I add individual p95 measurements together and call the result my task's p95.
+
+If all I'm doing is comparing cache hit rates, I still don't know which provider to pick. I'd want to know [what happens to my bill when I come back](/blog/route/#the-cost-of-leaving-and-coming-back), too.

@@ -1,0 +1,70 @@
+# Site artwork sources
+
+## Section illustrations
+
+The Blog, Projects and Academia cards use original images generated for this site with OpenAI image generation.
+The design brief asked for quiet space on the left, textured paper and a different subject for each section.
+The three panels came from one 1024 × 1536 image. Its SHA-256 is
+`c19fcf39a5288e89de3db828116813efea63b67e4dfe84ddad51bc80d25abb05`.
+The export kept 1024 × 508 pixels per panel, trimming two pixels at each horizontal boundary.
+Sharp encoded each crop as WebP at quality 90. The renderer adds the site's mark and type separately.
+
+| Under [src/assets/sections](../src/assets/sections) | Subject | First row (zero-based) | WebP SHA-256 |
+| --- | --- | --- | --- |
+| [blog.webp](../src/assets/sections/blog.webp) | Quill and ink | 2 | `b32b437278adf982831b2b7a1e277515ed802e96e4dacd12585b342bd182dfb4` |
+| [projects.webp](../src/assets/sections/projects.webp) | Exploded mechanical assembly | 514 | `4134c55bd3dae5350b17d892ded0e01e3a7edbbe751fbe3804982c095233390c` |
+| [academia.webp](../src/assets/sections/academia.webp) | MountainCar and a summit flag | 1026 | `d48d53d2a95729976b18704e2c1fa4894c55e5ddac72f77063c8b7e4e61c26c7` |
+
+The [site license](../LICENSE) names graphics in `public/images/`. It does not expressly list the section art directory.
+This inventory records origin and makes no additional license grant. No third-party illustration was supplied as a source panel.
+The social typefaces have separate [Instrument Sans](../public/fonts/Instrument-Sans-OFL.txt) and
+[Instrument Serif](../public/fonts/Instrument-Serif-OFL.txt) notices. See the [cover workflow](social-previews/README.md).
+
+## Project illustrations
+
+The [project covers](../src/assets/project-art) came from five text prompts to OpenAI image generation.
+Each shows an idea behind a project. These illustrations do not depict product interfaces.
+No third-party image or screenshot was supplied. The site itself uses its existing light and dark wave images.
+
+Each source measured 1254 × 1254 pixels. The first four used two columns and four rows.
+The last used one column and two rows. Each crop omits four pixels along every edge.
+Sharp limited the width to 940 pixels and encoded WebP at quality 85.
+These hashes identify the original sheets before cropping. The filenames below omit the WebP extension.
+
+| Panels in reading order | Source SHA-256 |
+| --- | --- |
+| `humagen`, `humagen-cli`, `oag`, `sr`, `fsrc`, `anycontext`, `anyshot`, `dotfiles` | `82415cc4df82c998ec5e76329308902f4d836f7022d251870cf8af786e2940cc` |
+| `streamsafe`, `gymnasia`, `openlearn`, `lazyspeak.nvim`, `languide`, `incipit`, `inkmap`, `jamalong` | `3824148ce12fd2f25569a898b7f1f6482a8bed95572aaed53e08f073cddd16a3` |
+| `orchagent`, `vitrum`, `open-artifact-protocol`, `playscape`, `fiber`, `anchor`, `mnemonist`, `vultus` | `8eedf27b2d493f9db18722a1f5deb00f2910bdccaab5b5198fa7cd993b474371` |
+| `whiteboardy`, `zigbee-skill`, `broadcast`, `zoro`, `lightning-kfold`, `chess-cli`, `flappy-bird`, `barter-trader` | `b559da3ea8558a529158a12c3ad52406e1b052ebff90a75c6928ee18fb7176c3` |
+| `humagen-sdk`, `linear-gp` | `b42cc2b476cea2dc602dfcb6072772cefcd5dd35f90978bff492d8a5cdd5e1f3` |
+
+## Router figures
+
+The eleven SVGs came from the supplied closing bundle. Six Matplotlib exports omit trailing spaces in path data.
+The embedded color grid in the evaluation matrix matches the one in the bundle.
+The [source note](../public/images/route/router-figures/sources.md) identifies the brand marks and model documentation for the serving examples.
+The marks identify their respective owners. The source note credits Simple Icons. The exact conversion tool is unknown.
+
+## Project screenshot review
+
+These seven captures were used for local comparison. The public cards use original project illustrations.
+Each local file matched the exact Git blob linked below. This verifies origin only.
+The five source repositories have Apache 2.0 notices at their roots. I found no separate permission covering these captures.
+The site does not redistribute the seven images or apply its image terms to them.
+
+| Local filename | Public source at the matching revision | Git blob |
+| --- | --- | --- |
+| `agents-light.png` | [humagen/showcase/agents-light.png](https://github.com/urmzd/humagen/blob/260b6a3c5276bd1809fadcf8f456083afec88e8a/showcase/agents-light.png) | `b9730bedd207d6f6468a074220d24ff563e98b6e` |
+| `agents-dark.png` | [humagen/showcase/agents-dark.png](https://github.com/urmzd/humagen/blob/260b6a3c5276bd1809fadcf8f456083afec88e8a/showcase/agents-dark.png) | `b8b30e1e0cfc19a5eaff414a9a209df474904b15` |
+| `approval-wide.png` | [humagen-cli/showcase/terminal/approval-wide.png](https://github.com/urmzd/humagen-cli/blob/41e47de3832f10c89bc96d7c5a503a3ff34f0e26/showcase/terminal/approval-wide.png) | `644655660c7f9fbc95104d25b234aabb9fb396c1` |
+| `mathematics-chapter.png` | [openlearn/showcase/mathematics-chapter.png](https://github.com/urmzd/openlearn/blob/7b0eb0031c96b74926cfa95b220731536ebd4c21/showcase/mathematics-chapter.png) | `9d89f49b226034a287ea6eb8771a18add2205baa` |
+| `inkmap.png` | [inkmap/showcase/demo-light.png](https://github.com/urmzd/inkmap/blob/bd59d284e13e0a3b64a62f40e4924441be530715/showcase/demo-light.png) | `7caf35c5847d940cd164215b9040b54591adcf7d` |
+| `open-rooms-light.png` | [jamalong/showcase/open-rooms-light.png](https://github.com/urmzd/jamalong/blob/0c6ba576c5c1807e6309d40b5282d777cfb1fc40/showcase/open-rooms-light.png) | `1c5a868e3a3921e9492027da71492fb1f7016b51` |
+| `open-rooms-dark.png` | [jamalong/showcase/open-rooms-dark.png](https://github.com/urmzd/jamalong/blob/0c6ba576c5c1807e6309d40b5282d777cfb1fc40/showcase/open-rooms-dark.png) | `71dc42e4a89b565068fc15eef82e6ebe3310d1de` |
+
+[Openlearn](https://github.com/urmzd/openlearn/blob/7b0eb0031c96b74926cfa95b220731536ebd4c21/README.md#license)
+reserves the terms of individual assets and linked resources.
+[Inkmap](https://github.com/urmzd/inkmap/blob/main/src/inkmap/assets/THIRD_PARTY.md)
+records the MakeHuman arm mesh under CC0 and the three.js library under MIT. Those notices describe the inputs.
+Keep any future screenshot outside the release until its reuse terms and depicted content have been reviewed.

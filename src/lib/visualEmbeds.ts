@@ -38,3 +38,18 @@ export const VISUAL_EMBEDS = {
 } as const;
 
 export type VisualEmbedName = keyof typeof VISUAL_EMBEDS;
+
+// Split only rendered HTML. Code samples have escaped angle brackets by this stage.
+// A visual can also appear inside an Obsidian callout or a disclosure.
+export function articleVisuals(html: string) {
+  const parts: (string | { slug: VisualEmbedName })[] = [];
+  let start = 0;
+  for (const match of html.matchAll(/<!--\s*embed:([a-z0-9-]+)\s*-->/g)) {
+    const slug = match[1];
+    if (!Object.hasOwn(VISUAL_EMBEDS, slug)) continue;
+    parts.push(html.slice(start, match.index), { slug: slug as VisualEmbedName });
+    start = match.index + match[0].length;
+  }
+  parts.push(html.slice(start));
+  return parts;
+}

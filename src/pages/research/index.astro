@@ -1,35 +1,115 @@
 ---
+import AcademiaCards from '@/components/AcademiaCards.astro';
 import { getCollection } from 'astro:content';
+import { getResearch } from '@/lib/llmsContent';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectCard from '@/components/ProjectCard';
+import ResearchHighlights from '@/components/ResearchHighlights.astro';
+import { postPath } from '@/lib/postPath';
+import { projectPost, researchPaper } from '@/lib/projectPost';
 
-const entries = await getCollection('projects', ({ data }) => data.kind === 'research');
-const sorted = entries.sort((a, b) => {
-  const ay = a.data.year ?? 0;
-  const by = b.data.year ?? 0;
-  if (ay !== by) return by - ay;
-  return b.data.pushedAt.valueOf() - a.data.pushedAt.valueOf();
+const entries = await getResearch();
+const posts = await getCollection('blog');
+const sorted = entries.map((entry) => {
+  const post = projectPost(entry.id, posts);
+  return {
+    entry,
+    note: post ? `/blog/${postPath(post)}` : undefined,
+    paper: researchPaper(entry.id, entry.data.paperUrl),
+  };
 });
+
+// Keep uncurated repositories in the inventory, even if new ones appear.
+const classic = import.meta.env.ACADEMIA_LAYOUT === 'classic';
+const grouped = new Set(['rlgp-thesis', 'md-classifier', 'lepus-classifier']);
+const remaining = classic ? sorted : sorted.filter(({ entry }) => !grouped.has(entry.id));
 ---
 
-<BaseLayout title="urmzd | Research" description="Academic research by urmzd">
-  <div class="mx-auto max-w-3xl px-6 pt-24 pb-16">
-    <h1 class="mb-2 text-4xl font-bold">Research</h1>
-    <p class="mb-10 text-muted-foreground">Academic papers and theses exploring machine learning, optimization, and applied mathematics.</p>
+<BaseLayout title="urmzd | Academia" description="Undergraduate honours research and course projects at Dalhousie University.">
+  <div class="research-index mx-auto max-w-[76rem] px-4 pt-24 pb-16 sm:px-6 lg:px-9">
+    <h1 class="mb-6 font-serif text-[2.75rem] leading-tight italic">Academia</h1>
+    {classic ? <ResearchHighlights links={new Map(sorted.map(({ entry }) => [entry.id, `/research/${entry.id}`]))} /> : <AcademiaCards items={sorted} />}
 
-    <div class="grid gap-6">
-      {sorted.map((entry) => (
-        <ProjectCard project={{
-          slug: entry.id,
-          title: entry.data.title,
-          description: entry.data.description,
-          tags: entry.data.tags,
-          status: entry.data.status,
-          language: entry.data.language,
-          updated: entry.data.pushedAt.toISOString(),
-          href: `/research/${entry.id}`,
-        }} media={false} />
+    {remaining.length > 0 && <h2 class="mt-12 mb-5 text-2xl font-semibold">{classic ? 'All research' : 'Other work'}</h2>}
+    <div class="grid gap-5 md:grid-cols-2">
+      {remaining.map(({ entry, note, paper }) => (
+        <div class="research-item glass-card flex min-w-0 flex-col overflow-hidden rounded-xl">
+          <ProjectCard project={{
+            slug: entry.id,
+            title: entry.data.title,
+            description: entry.data.description,
+            tags: entry.data.tags,
+            status: entry.data.status,
+            language: entry.data.language,
+            updated: entry.data.pushedAt.toISOString(),
+            href: `/research/${entry.id}`,
+          }} media={false} />
+          <div class="resources flex flex-wrap gap-x-5 px-5 text-sm font-medium" role="group" aria-label={`Sources for ${entry.data.title}`}>
+            <a href={note ?? `${entry.data.githubUrl}#readme`}>{note ? 'Research note' : 'README'}</a>
+            {paper && <a href={paper.href}>{paper.label}</a>}
+            <a href={entry.data.githubUrl}>GitHub</a>
+          </div>
+        </div>
       ))}
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .research-index {
+    --research-ink: var(--link);
+    --research-rule: var(--border);
+    --research-wave: url("/images/splash/wave-paper.webp");
+  }
+
+  :global(.dark) .research-index {
+    --research-wave: url("/images/splash/wave-charcoal.webp");
+  }
+
+  .research-item,
+  .research-index :global(.research-feature) {
+    background: var(--card);
+    border-color: var(--research-rule);
+    box-shadow: none;
+  }
+
+  .research-item :global(.project-card) {
+    flex: 1;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .resources {
+    border-top: 1px solid var(--research-rule);
+    color: var(--research-ink);
+  }
+
+  .resources a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .resources a:hover {
+    text-decoration: underline;
+  }
+
+  .research-item:has(a:hover),
+  .research-index :global(.research-feature:hover) {
+    border-color: var(--research-ink);
+  }
+
+  .research-index :global(a:focus-visible) {
+    outline: 3px solid var(--research-ink);
+    outline-offset: 3px;
+    scroll-margin-top: 5rem;
+  }
+
+  .research-item :global(a:focus-visible) {
+    outline-offset: -3px;
+  }
+</style>
