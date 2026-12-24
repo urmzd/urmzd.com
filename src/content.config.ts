@@ -1,9 +1,13 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { githubLoader } from './lib/github-loader';
 
 const blog = defineCollection({
-  loader: glob({ pattern: ['**/*.md', '**/*.mdx'], base: './src/blog' }),
+  // Preserve the tracked copy of a withdrawn draft without exposing it through any collection consumer.
+  loader: glob({
+    pattern: ['**/*.md', '**/*.mdx', '!becoming-a-unicorn-developer-with-agents.md'],
+    base: './src/blog',
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -17,6 +21,8 @@ const blog = defineCollection({
       .string()
       .regex(/^[a-z]+$/)
       .optional(),
+    // Each companion returns to #<its post id> in the parent post.
+    companionOf: reference('blog').optional(),
     shareText: z.string().optional(),
   }),
 });

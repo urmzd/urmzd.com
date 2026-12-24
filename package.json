@@ -51,6 +51,7 @@
   },
   "name": "urmzd",
   "scripts": {
+    "sync:obsidian": "node scripts/sync-obsidian.mjs",
     "astro": "astro",
     "build": "astro build",
     "check": "astro check",

@@ -65,7 +65,7 @@ Keep the subject line under 72 characters. Use the body for additional context w
 
 ## Content
 
-- Blog posts go in `src/blog/` as `.mdx` files.
+- Author posts in Obsidian Blog. Follow the [guarded export workflow](skills/obsidian-blog/SKILL.md).
 - Follow the frontmatter schema used by existing posts.
 - Content (blog posts, images, branding) is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
