@@ -12,7 +12,7 @@ tags:
   - inference
   - providers
 shareText: How much routing do you actually want to do?
-draft: true
+draft: false
 codename: route
 ---
 
