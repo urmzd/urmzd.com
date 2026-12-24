@@ -12,6 +12,7 @@ import remarkEmbeds from './src/lib/remark-embeds';
 import remarkMermaid from './src/lib/remark-mermaid';
 import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
+import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -56,6 +57,10 @@ i18n: {
       tailwindcss()
     ],
     resolve: {
+      // Use the stylesheet and fonts from the same KaTeX instance as the renderer.
+      alias: {
+        'katex/dist/katex.min.css': createRequire(import.meta.resolve('rehype-katex')).resolve('katex/dist/katex.min.css'),
+      },
       dedupe: ['react', 'react-dom']
     },
     optimizeDeps: {

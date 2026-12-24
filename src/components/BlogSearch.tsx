@@ -2,10 +2,11 @@
 
 import { X } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 interface BlogPost {
   id: string;
+  cover?: string;
   title: string;
   description: string;
   pubDate: string;
@@ -16,14 +17,37 @@ interface BlogPost {
 
 interface BlogSearchProps {
   posts: BlogPost[];
+  initialLayout: 'faded' | 'grid';
 }
 
-export default function BlogSearch({ posts }: BlogSearchProps) {
-  // Tag links on articles point here as /blog?tag=<tag>.
-  const [activeTag, setActiveTag] = useState<string | null>(() => {
-    if (typeof window === 'undefined') return null;
-    return new URLSearchParams(window.location.search).get('tag');
-  });
+function BlogArt({ src, eager }: { src: string; eager: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <img
+      className="blog-art"
+      alt=""
+      src={src}
+      loading={eager ? 'eager' : 'lazy'}
+      onError={() => setFailed(true)}
+      ref={(image) => {
+        // A cached error may have fired before hydration.
+        if (image?.complete && !image.naturalWidth) setFailed(true);
+      }}
+    />
+  );
+}
+
+export default function BlogSearch({ posts, initialLayout }: BlogSearchProps) {
+  // Only local previews can override the default layout.
+  const [layout, setLayout] = useState(initialLayout);
+  const [activeTag, setActiveTag] = useState<string | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const view = params.get('view');
+    if (import.meta.env.DEV && (view === 'grid' || view === 'faded')) setLayout(view);
+    setActiveTag(params.get('tag'));
+  }, []);
 
   const filteredPosts = useMemo(
     () => (activeTag ? posts.filter((p) => p.tags?.includes(activeTag)) : posts),
@@ -47,7 +71,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
               type="button"
               onClick={clearTag}
               aria-label={`Remove tag filter ${activeTag}`}
-              className="glass-pill inline-flex items-center gap-1 rounded-full border-primary bg-primary px-2.5 py-1 text-xs text-primary-foreground"
+              className="glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm text-foreground"
             >
               #{activeTag}
               <X className="size-3" aria-hidden="true" />
@@ -55,7 +79,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
           </div>
         )}
 
-        <div aria-live="polite" aria-atomic="true">
+        <div className="empty:hidden" aria-live="polite" aria-atomic="true">
           {activeTag && (
             <p className="blog-search-count">
               {filteredPosts.length === 0
@@ -66,52 +90,43 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
         </div>
 
         {filteredPosts.length === 0 ? (
-          <p className="text-muted-foreground">No posts yet. Check back soon!</p>
+          !activeTag && <p className="text-muted-foreground">No posts yet. Check back soon!</p>
         ) : (
-          <ul className="space-y-6">
-            {filteredPosts.map((post) => (
-              <li key={post.id}>
-                <a
-                  href={`/blog/${post.id}`}
-                  className="group block rounded-xl p-6 transition-all glass-card hover:border-primary/40"
-                >
-                  <h2 className="text-2xl font-semibold group-hover:text-primary">
-                    {post.title}
-                    {post.draft && (
-                      <span className="ml-2 inline-block align-middle rounded-full border border-muted-foreground/30 px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                        Draft
-                      </span>
-                    )}
-                  </h2>
-                  <p className="mt-2 line-clamp-3 text-muted-foreground">{post.description}</p>
-                  <div className="mt-4 flex flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-2">
-                    <time>
-                      {new Date(post.pubDate).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                        timeZone: 'UTC',
-                      })}
-                    </time>
-                    {post.readTime && (
-                      <>
-                        <span className="hidden sm:inline">|</span>
-                        <span>{post.readTime}</span>
-                      </>
+          <ul className="blog-list" data-layout={layout}>
+            {filteredPosts.map((post, index) => (
+              <li key={post.id} className="min-w-0">
+                <a href={`/blog/${post.id}`} className="blog-entry glass-card">
+                  {post.cover && <BlogArt src={post.cover} eager={index < 3} />}
+                  <div className="blog-copy">
+                    <div className="blog-meta">
+                      <time dateTime={post.pubDate}>
+                        {new Date(post.pubDate).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                          timeZone: 'UTC',
+                        })}
+                      </time>
+                      {post.readTime && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          {post.readTime}
+                        </>
+                      )}
+                      {post.draft && (
+                        <span className="glass-pill rounded-full px-2 py-0.5 text-xs">Draft</span>
+                      )}
+                    </div>
+                    <h2>{post.title}</h2>
+                    <p>{post.description}</p>
+                    {!!post.tags?.length && (
+                      <div className="blog-tags">
+                        {post.tags.map((tag) => (
+                          <span key={tag}>#{tag}</span>
+                        ))}
+                      </div>
                     )}
                   </div>
-                  {post.tags && post.tags.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="glass-pill rounded-full px-2.5 py-0.5 text-xs text-muted-foreground"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </a>
               </li>
             ))}

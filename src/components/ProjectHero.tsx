@@ -1,91 +1,58 @@
-import { ExternalLink, FileText, Github, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import ShareButton from './ShareButton';
 import StatusBadge, { type ProjectStatus } from './StatusBadge';
 
 export interface ProjectHeroData {
   title: string;
   description: string;
+  kind: 'research' | 'project';
   status: ProjectStatus;
-  githubUrl: string;
-  homepageUrl?: string;
   language?: string;
   stars: number;
   pushedAt: Date;
   year?: number;
   venue?: string;
-  paperUrl?: string;
 }
 
-interface ProjectHeroProps {
-  project: ProjectHeroData;
-}
-
-function formatDate(d: Date): string {
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
-export default function ProjectHero({ project }: ProjectHeroProps) {
+export default function ProjectHero({ project }: { project: ProjectHeroData }) {
   return (
-    <section className="pt-28 pb-12">
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <h1 className="text-4xl font-bold sm:text-5xl lg:text-6xl">{project.title}</h1>
+    <header className="mb-7 border-border border-b pt-24 pb-5">
+      <div className="mb-4 flex flex-wrap items-center gap-3 text-muted-foreground text-sm">
+        <a
+          href={project.kind === 'research' ? '/research' : '/projects'}
+          className="text-[var(--link)] underline-offset-4 hover:underline"
+        >
+          {project.kind === 'research' ? 'Academia' : 'Projects'}
+        </a>
         <StatusBadge status={project.status} />
       </div>
-
-      {project.description && (
-        <p className="mb-6 max-w-2xl text-lg text-muted-foreground">{project.description}</p>
-      )}
-
-      <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+      <h1 className="font-semibold text-4xl leading-[1.05] tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
+        {project.title}
+      </h1>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground text-sm">
         {project.year && <span>{project.year}</span>}
         {project.venue && <span>{project.venue}</span>}
         {project.language && <span>{project.language}</span>}
         {project.stars > 0 && (
           <span className="inline-flex items-center gap-1">
-            <Star className="h-3.5 w-3.5" /> {project.stars}
+            <Star className="h-3.5 w-3.5" aria-label="Stars" /> {project.stars}
           </span>
         )}
-        <span>Updated {formatDate(project.pushedAt)}</span>
-      </div>
-
-      <div className="flex flex-wrap gap-3">
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-        >
-          <Github className="h-4 w-4" />
-          View on GitHub
-        </a>
-        {project.homepageUrl && (
-          <a
-            href={project.homepageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            <ExternalLink className="h-4 w-4" />
-            Homepage
-          </a>
-        )}
-        {project.paperUrl && (
-          <a
-            href={project.paperUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            <FileText className="h-4 w-4" />
-            Paper
-          </a>
-        )}
+        <span>
+          Updated{' '}
+          {project.pushedAt.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            timeZone: 'UTC',
+          })}
+        </span>
         <ShareButton
           url={typeof window !== 'undefined' ? window.location.href : ''}
           title={project.title}
           description={project.description}
         />
       </div>
-    </section>
+    </header>
   );
 }

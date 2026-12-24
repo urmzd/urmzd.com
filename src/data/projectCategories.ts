@@ -39,6 +39,7 @@ const DEFAULT_CATEGORY: CategoryId = 'devtools';
 
 /** Repos whose topics would place them in the wrong section. */
 const EXPLICIT: Record<string, CategoryId> = {
+  'linear-gp': 'ml',
   'lazyspeak.nvim': 'agents',
   'zigbee-skill': 'agents',
   whiteboardy: 'learning',

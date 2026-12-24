@@ -1,76 +1,82 @@
-import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { CATEGORIES, type CategoryId } from '@/data/projectCategories';
 import { cn } from '@/lib/utils';
 import ProjectCard, { type ProjectCardData } from './ProjectCard';
+import ProjectFocus from './ProjectFocus';
 
 export interface ExplorerProject extends ProjectCardData {
   category: CategoryId;
+  githubUrl: string;
+  article?: string;
+  screen?: string[];
 }
+
+type Layout = 'focus' | 'classic';
 
 interface ProjectExplorerProps {
   projects: ExplorerProject[];
+  initialLayout: Layout;
 }
 
 type Filter = CategoryId | 'all';
 
-function readParams(): { q: string; category: Filter } {
-  if (typeof window === 'undefined') return { q: '', category: 'all' };
-  const params = new URLSearchParams(window.location.search);
-  const c = params.get('category');
-  const category = CATEGORIES.some((x) => x.id === c) ? (c as CategoryId) : 'all';
-  return { q: params.get('q') ?? '', category };
-}
-
-function matches(p: ExplorerProject, terms: string[]): boolean {
-  if (terms.length === 0) return true;
-  const hay = [p.title, p.description, p.language ?? '', ...p.tags].join(' ').toLowerCase();
-  return terms.every((t) => hay.includes(t));
-}
-
-function CardGrid({ items, dense }: { items: ExplorerProject[]; dense?: boolean }) {
+function CardGrid({
+  items,
+  layout,
+  dense,
+}: {
+  items: ExplorerProject[];
+  layout: Layout;
+  dense?: boolean;
+}) {
   return (
-    <ul className={cn('grid gap-5 sm:grid-cols-2', dense && 'lg:grid-cols-3')}>
+    <ul
+      className={cn(
+        'grid gap-5',
+        layout === 'classic' && 'sm:grid-cols-2',
+        layout === 'classic' && dense && 'lg:grid-cols-3',
+      )}
+    >
       {items.map((p) => (
-        <li key={p.slug}>
-          <ProjectCard project={p} />
+        <li key={p.slug} className="min-w-0">
+          {layout === 'focus' ? <ProjectFocus project={p} /> : <ProjectCard project={p} />}
         </li>
       ))}
     </ul>
   );
 }
 
-export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
-  const [query, setQuery] = useState('');
+export default function ProjectExplorer({ projects, initialLayout }: ProjectExplorerProps) {
+  const [layout, setLayout] = useState(initialLayout);
   const [category, setCategory] = useState<Filter>('all');
 
   // Hydrate from the URL after mount so server and client render the same HTML.
   useEffect(() => {
-    const initial = readParams();
-    setQuery(initial.q);
-    setCategory(initial.category);
+    const params = new URLSearchParams(window.location.search);
+    const selected = params.get('category');
+    if (CATEGORIES.some((c) => c.id === selected)) setCategory(selected as CategoryId);
+    if (import.meta.env.DEV) {
+      const view = params.get('view');
+      if (view === 'focus' || view === 'classic') setLayout(view);
+    }
   }, []);
 
-  // Keep the URL shareable: /projects?category=agents&q=rust
-  useEffect(() => {
+  function selectCategory(next: Filter) {
+    setCategory(next);
     const url = new URL(window.location.href);
-    if (query) url.searchParams.set('q', query);
-    else url.searchParams.delete('q');
-    if (category !== 'all') url.searchParams.set('category', category);
-    else url.searchParams.delete('category');
+    url.searchParams.delete('q');
+    if (next === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', next);
     window.history.replaceState({}, '', url.toString());
-  }, [query, category]);
-
-  const terms = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
-  const searched = useMemo(() => projects.filter((p) => matches(p, terms)), [projects, terms]);
+  }
 
   const counts = useMemo(() => {
-    const c = new Map<Filter, number>([['all', searched.length]]);
-    for (const p of searched) c.set(p.category, (c.get(p.category) ?? 0) + 1);
+    const c = new Map<Filter, number>([['all', projects.length]]);
+    for (const p of projects) c.set(p.category, (c.get(p.category) ?? 0) + 1);
     return c;
-  }, [searched]);
+  }, [projects]);
 
-  const visible = category === 'all' ? searched : searched.filter((p) => p.category === category);
+  const visible = category === 'all' ? projects : projects.filter((p) => p.category === category);
   const active = visible.filter((p) => p.status === 'active');
   const archived = visible.filter((p) => p.status === 'archived');
   const sections = CATEGORIES.map((c) => ({
@@ -85,32 +91,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
 
   return (
     <div>
-      <search className="mb-10 space-y-4">
-        <label className="relative block">
-          <span className="sr-only">Search projects</span>
-          <Search
-            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects or topics"
-            className="glass-input w-full rounded-xl py-3 pr-11 pl-11 text-base text-foreground placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          )}
-        </label>
-
+      <div className="mb-7 space-y-3">
         <fieldset className="flex flex-wrap gap-2">
           <legend className="sr-only">Filter by category</legend>
           {pills.map((pill) => {
@@ -121,20 +102,16 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
                 key={pill.id}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => setCategory(pill.id)}
+                onClick={() => selectCategory(pill.id)}
                 className={cn(
-                  'glass-pill inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                  'glass-pill inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                   selected
                     ? 'border-primary bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {pill.label}
-                <span
-                  className={cn('text-xs tabular-nums', selected ? 'opacity-80' : 'opacity-60')}
-                >
-                  {n}
-                </span>
+                <span className="text-xs tabular-nums">{n}</span>
               </button>
             );
           })}
@@ -145,20 +122,14 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
             ? 'No projects match.'
             : `${active.length} active, ${archived.length} archived`}
         </p>
-      </search>
+      </div>
 
       {visible.length === 0 && (
         <div className="glass-card rounded-xl p-8 text-center">
-          <p className="mb-4 text-muted-foreground">
-            {query ? `Nothing matches “${query}”` : 'Nothing here yet'}
-            {category !== 'all' && ' in this category'}.
-          </p>
+          <p className="mb-4 text-muted-foreground">No projects in this category.</p>
           <button
             type="button"
-            onClick={() => {
-              setQuery('');
-              setCategory('all');
-            }}
+            onClick={() => selectCategory('all')}
             className="glass-pill rounded-full px-4 py-2 text-sm text-foreground"
           >
             Show all projects
@@ -174,7 +145,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
             </h2>
             <p className="text-sm text-muted-foreground">{s.blurb}</p>
           </div>
-          <CardGrid items={s.items} />
+          <CardGrid items={s.items} layout={layout} />
         </section>
       ))}
 
@@ -188,7 +159,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
               Finished, superseded or paused. Code stays public and read-only.
             </p>
           </div>
-          <CardGrid items={archived} dense />
+          <CardGrid items={archived} layout={layout} dense />
         </section>
       )}
     </div>

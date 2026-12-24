@@ -1,0 +1,74 @@
+<div class="article-background" aria-hidden="true"></div>
+
+<style>
+  /* Keep scrolling text behind an opaque surface until it clears the controls. */
+  :global(body:has(.article-background) header.z-header) {
+    background: linear-gradient(to bottom, var(--background) 72%, transparent);
+    border-color: transparent;
+    backdrop-filter: none;
+  }
+
+  /* Continue the fade through the wave texture without covering the title. */
+  .article-background::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 9rem;
+    background: linear-gradient(to bottom, var(--background) 25%, transparent);
+  }
+
+  .article-background {
+    /* Leave the 45rem text column clear as the side margins shrink. */
+    --margin: max(1rem, 50% - 22.5rem);
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/images/splash/wave-paper.webp") center 60% / cover no-repeat;
+    opacity: 0.56;
+    mask-image: linear-gradient(
+      to right,
+      black,
+      rgb(0 0 0 / 75%) calc(var(--margin) * 0.4),
+      transparent var(--margin),
+      transparent calc(100% - var(--margin)),
+      rgb(0 0 0 / 75%) calc(100% - var(--margin) * 0.4),
+      black
+    );
+  }
+
+  :global(.dark) .article-background {
+    background-image: url("/images/splash/wave-charcoal.webp");
+  }
+
+  @media (max-width: 52rem) {
+    .article-background {
+      opacity: 0.28;
+      mask-image: linear-gradient(
+        to right,
+        black,
+        rgb(0 0 0 / 22%) 1rem,
+        transparent 4rem,
+        transparent calc(100% - 4rem),
+        rgb(0 0 0 / 22%) calc(100% - 1rem),
+        black
+      );
+    }
+  }
+
+  @media (orientation: portrait) {
+    .article-background {
+      background-image: url("/images/splash/wave-paper-portrait.webp");
+    }
+
+    :global(.dark) .article-background {
+      background-image: url("/images/splash/wave-charcoal-portrait.webp");
+    }
+  }
+
+  @media print, (forced-colors: active) {
+    .article-background {
+      display: none;
+    }
+  }
+</style>

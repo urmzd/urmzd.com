@@ -1,72 +1,50 @@
 ---
 name: authoring-showcase
 description: >
-  Author a SHOWCASE.md file in a GitHub repo so it appears on urmzd.com/projects
-  or urmzd.com/research. Use when: adding a repo to the portfolio, customizing
-  how a project appears on the site, or overriding the GitHub description/tags
-  with curated copy.
-compatibility: "Requires: gh CLI authenticated, write access to the target repo"
+  Curate project and Academia listings, repository metadata, short software guides,
+  research postmortems and source links for urmzd.com. Use when adding a portfolio
+  entry or editing SHOWCASE.md.
 allowed-tools: Bash Read Edit Write Grep Glob
 metadata:
   author: urmzd
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Authoring SHOWCASE.md
 
-Portfolio and research pages on urmzd.com are auto-generated from GitHub. Each repo opts in via a topic (`showcase` or `research`) and may include a `SHOWCASE.md` file to control the rendered page.
+The site owns the reading experience. Public repositories supply metadata and primary sources.
+Write each introduction in [projectGuides.ts](../../src/data/projectGuides.ts), keyed by the exact repository name.
+Keep blog posts in [Obsidian Blog](../obsidian-blog/SKILL.md). Never copy a private retrospective into a project guide.
 
 ## How the pipeline works
 
-At build time, `src/lib/github-loader.ts` queries the GitHub API for all repos owned by `urmzd` and lists every one that is:
+The [GitHub loader](../../src/lib/github-loader.ts) selects public, non-fork repositories owned by `urmzd`.
+It excludes the profile, `docs.urmzd.com` and repositories with the `unlisted` topic.
+The `research` topic normally selects Academia at `/research/<repo>`. Other entries use `/projects/<repo>`.
+[Portfolio classification](../../src/lib/projectPost.ts) keeps Linear GP under Projects as software from the RLGP honours research.
+Its earlier research URL redirects to the software page.
 
-- `private: false`
-- `fork: false`
-- not the profile repo (`urmzd`) or `docs.urmzd.com`
-- not tagged `unlisted`
+Projects group active entries by [category](../../src/data/projectCategories.ts), newest push first within each group.
+Archived work follows. Keep existing links and statuses when adding a guide.
+The loader can use a SHOWCASE or README body for image discovery. HTML and Markdown detail pages never embed those bodies.
+The [detail template](../../src/components/ProjectReading.astro) shows the guide and its references.
+An entry without a guide has a links-only reading area.
 
-The site rebuilds daily, so a new public repo appears within a day without any topic. Topic determines routing:
+## Prepare a guide
 
-- `research` → `urmzd.com/research/<repo>`
-- otherwise → `urmzd.com/projects/<repo>`
+1. Read the public README, project metadata and relevant examples. For a research claim, check the paper, data and exact revision.
+2. Verify the source and route. Change topics or external repositories only when the user asks for that change.
+3. Write a one-minute introduction in the author's voice. Explain what the software does, the choice behind it and one concrete example.
+4. For Academia, explain the question, what happened and what the reader can learn. Identify the dataset, metric and limits.
+   Separate later software corrections from the original findings. Avoid causal claims when test inputs or training data differ.
+5. Supply a display name, lead, paragraphs and relevant links. The template already adds the heading, GitHub, README and available paper.
+   Use the explicit association in `projectPost.ts` for a related published post. Keep links distinct and label their purpose.
+6. When a preview is missing or its reuse terms are unclear, illustrate one concrete idea from the guide. Save the image as `src/assets/project-art/<slug>.webp`. Keep the subject left of center so it survives the fade into the summary. Record the source in [artwork sources](../../design/artwork-sources.md). Check both themes at phone and desktop widths. Block the image once to check the text and links.
 
-On /projects, entries are sorted newest push first, grouped by category (see `src/data/projectCategories.ts`), and archived repos sit in a separate Archived section. The card image is the SHOWCASE.md `image`, else the first non-badge image in the body, else the first image in the repo's `showcase/` directory. A `showcase/*.gif` is swapped for a same-named `.png` when one exists.
+## Optional SHOWCASE metadata
 
-For each eligible repo the body is resolved in this order:
-
-1. `SHOWCASE.md` at repo root — frontmatter overrides repo metadata; body is the page content.
-2. `README.md` — used as the body when no SHOWCASE.md exists.
-3. Description-only — when neither file exists.
-
-## When to Use
-
-- Adding a new repo to the portfolio or research index
-- A repo's GitHub description is too terse or too generic for the site
-- README has install/CI badges and section structure that reads poorly as a portfolio page
-- Surfacing research-specific metadata (year, venue, paper link) not present on GitHub
-
-## Instructions
-
-### 1. Route the repo
-
-Public repos appear on /projects automatically. Route to /research or hide one with a topic:
-
-```bash
-gh repo edit urmzd/<repo> --add-topic research   # for /research
-gh repo edit urmzd/<repo> --add-topic unlisted   # keep a public repo off the site
-```
-
-### 2. Decide whether SHOWCASE.md is needed
-
-Skip it if the README already reads well as a standalone page. Create one when you need:
-
-- A curated narrative distinct from install instructions
-- Title/description/tags different from GitHub metadata
-- Research-specific metadata (year, venue, paper URL)
-
-### 3. Create SHOWCASE.md at the repo root
-
-Project example:
+The author can add a `SHOWCASE.md` file at the repository root for metadata overrides.
+A repository needs no SHOWCASE file to appear. Example frontmatter for a software project follows.
 
 ```markdown
 ---
@@ -74,50 +52,7 @@ title: Incipit
 description: Resume CLI with multi-provider AI review
 tags: [career-tools, ai, cli]
 ---
-
-## What it does
-
-One-paragraph pitch focused on the hardest engineering problem solved.
-
-## Why it exists
-
-The motivation — what was broken about existing tools.
-
-## How it works
-
-Architecture highlights — concrete details (languages, algorithms, patterns).
 ```
-
-Research example:
-
-```markdown
----
-title: Reinforced Linear Genetic Programming
-description: BCS thesis on Q-learning-augmented LGP for RL and classification
-tags: [genetic-programming, reinforcement-learning]
-year: 2023
-venue: arXiv
-paperUrl: https://arxiv.org/abs/...
----
-
-## Motivation
-
-...
-
-## Approach
-
-...
-
-## Results
-
-...
-
-## Key Takeaway
-
-...
-```
-
-### 4. Frontmatter fields
 
 All fields are optional. Missing fields fall back to GitHub metadata.
 
@@ -125,36 +60,18 @@ All fields are optional. Missing fields fall back to GitHub metadata.
 - `title` — display name on the site. Defaults to repo name.
 - `description` — 1-sentence tagline, under 80 chars. Defaults to the repo's GitHub description.
 - `tags` — array of strings shown as chips. Defaults to the repo's GitHub topics.
-- `image` — card image on /projects, relative to the repo root or absolute. Defaults to the first image in the body.
+- `image` — preview for cards using repository imagery. Can be relative to the repo root or absolute. The default project list uses local illustrations. The classic layout can use repository images.
 - `category` — one of `agents`, `devtools`, `infra`, `ml`, `learning`. Defaults to a topic-based guess.
 
 **Research-only:**
 - `year` — publication year (number). Controls sort order on /research.
 - `venue` — publication venue (e.g. "arXiv", "NeurIPS").
-- `paperUrl` — link to the paper PDF or arXiv entry.
+- `paperUrl` — link to the paper PDF or arXiv entry. Verify the link label against the actual destination.
 
-### 5. Body guidelines
+## Verify locally
 
-- **Lead with impact** — first sentence names the hardest problem solved (projects) or the headline result (research).
-- **No GitHub-specific chrome** — skip install badges, CI status, license footers. They belong in README.md, not SHOWCASE.md.
-- **Concrete over generic** — name algorithms, protocols, architectures, metrics. Avoid marketing copy.
-- **Assume no prior context** — a reader arriving from the portfolio index has not seen the README.
-- **Research body uses four sections**: `## Motivation`, `## Approach`, `## Results`, `## Key Takeaway`.
-- **Markdown only** — no MDX components. Relative image and link paths are rewritten to GitHub URLs.
-
-### 6. Verify
-
-After pushing, trigger a site rebuild and confirm the page appears at the expected URL. The loader uses repo name as the slug.
-
-## Gotchas
-
-- Every public, non-fork repo appears unless tagged `unlisted`. The `showcase` topic is no longer required.
-- Archived repos appear in the Archived section with an "Archived" badge.
-- Forks are always excluded regardless of topic.
-- Relative paths resolve against the repo's default branch on GitHub.
-- Frontmatter `tags` fully replaces GitHub topics for display; to show both, duplicate the topics in `tags`.
-- A repo tagged both `showcase` and `research` renders as research.
-
-## Output
-
-A SHOWCASE.md file in the target repo and, if needed, an updated topic list via `gh repo edit`.
+1. Run `node --test scripts/project-guides.test.mjs scripts/project-post.test.mjs`. Add new curated IDs to the coverage test.
+2. Verify the index, categories, active and archived counts, HTML, Markdown, social image and reciprocal links.
+3. Check the keyboard path, source labels and wrapping on a phone and a desktop in both themes.
+4. Verify a missing guide with a fixture. Confirm the page has source links and no embedded README.
+5. Check drafts and unlisted entries stay outside the intended audience. Report any source gaps and unverified external links.

@@ -1,0 +1,56 @@
+---
+title: What Variation Am I Actually Measuring?
+description: Separate uncertainty in a pass rate from variation within and between routes, then check what the verifier rewards.
+pubDate: 2026-12-20
+tags: [tech, ai, evals]
+draft: true
+companionOf: untangling-a-router
+---
+
+A router passes 80% of my tests. Does each route pass 80%? Does one pass everything and another fail every time? How many tests did I run?
+
+Those questions have different answers, even when the number on my dashboard doesn't change.
+
+## How precisely did I measure the pass rate?
+
+For a sense of scale, suppose I observe 90% success over 100 independent, representative trials. A rough standard error for the observed success rate is:
+
+$$
+\mathrm{SE}=\sqrt{\frac{\hat p(1-\hat p)}{n}}=\sqrt{\frac{0.9\times0.1}{100}}=0.03
+$$
+
+A rough normal-approximation 95% interval is therefore $90\% \pm 5.9$ percentage points. With 1,000 trials at the same observed rate, the margin falls to about 1.9 points. At an illustrative five cents per trial, I've gone from \$5 to \$50 for one configuration. That's before comparing candidates, paying reviewers or repeating the exercise under different load and cache conditions. For real comparisons I'd prefer paired tasks, suitable confidence intervals and methods that account for correlated repetitions; these numbers are just an intuition for the cost of precision.
+
+## Where does the variation come from?
+
+Let's say $Y$ is a measured outcome, such as a task's pass or fail result, and $R$ is the route actually taken. For a specified workload and routing policy, the law of total variance gives us:
+
+$$
+\begin{aligned}
+\operatorname{Var}(Y) &= \mathbb{E}[\operatorname{Var}(Y\mid R)] \\
+&\quad + \operatorname{Var}(\mathbb{E}[Y\mid R])
+\end{aligned}
+$$
+
+The first term describes variation within routes; the second describes variation between their conditional means. Neither tells me, on its own, whether the experience is any good. And if the router sends harder tasks to one provider than another, those conditional means reflect the task mix as well as the routes. They aren't a causal comparison of providers.
+
+## What does an 80% pass rate hide?
+
+Suppose I run two routes on the same representative mix of tasks, with equal probability of selecting either route. One passes 90% and the other 70%. For a binary pass indicator, the within-route and between-route variances are:
+
+$$
+\begin{aligned}
+\text{Within} &= \frac{0.9\times0.1+0.7\times0.3}{2} = 0.15 \\[6pt]
+\text{Between} &= \frac{(0.9-0.8)^2+(0.7-0.8)^2}{2} = 0.01
+\end{aligned}
+$$
+
+The total is $0.16$, consistent with an overall pass rate of 80% and variance $0.8\times0.2$. These are illustrative population rates, not measured estimates.
+
+## What should I repeat?
+
+If I send every easy task to A and every difficult one to B, I can get different pass rates even if the two routes behave identically on each task. I'd run both on the same tasks before crediting the difference to the router.
+
+Then I'd hold the output fixed and ask the verifier to grade it again. If the verdict changes, what exactly did I learn about the route? That's the distinction between execution and verification in [How to Trust Evals](/blog/how-to-trust-evals/#judge-quality).
+
+I can reduce the uncertainty in my estimate by running more trials. I can't fix a biased verifier that way.

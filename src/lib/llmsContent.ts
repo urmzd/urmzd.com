@@ -1,5 +1,6 @@
-import { getCollection } from 'astro:content';
-import { mdxBodyToMarkdown } from './mdxToMarkdown';
+import { type CollectionEntry, getCollection } from 'astro:content';
+import { guideFor } from '@/data/projectGuides';
+import { portfolioKind, projectSources } from './projectPost';
 
 export const SITE = 'https://urmzd.com';
 
@@ -22,49 +23,43 @@ export async function getBlog() {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+/** Resolve site sections once for HTML, portable documents, indexes and social images. */
+export async function getPortfolio() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => {
+    const kind = portfolioKind(entry.id, entry.data.kind);
+    return kind === entry.data.kind ? entry : { ...entry, data: { ...entry.data, kind } };
+  });
+}
+
 /** Projects (kind=project), most recently pushed first. */
 export async function getProjects() {
-  const entries = await getCollection('projects', ({ data }) => data.kind === 'project');
+  const entries = (await getPortfolio()).filter(({ data }) => data.kind === 'project');
   return entries.sort((a, b) => b.data.pushedAt.valueOf() - a.data.pushedAt.valueOf());
 }
 
 /** Research entries (kind=research), newest first. */
 export async function getResearch() {
-  const entries = await getCollection('projects', ({ data }) => data.kind === 'research');
-  return entries.sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
+  const entries = (await getPortfolio()).filter(({ data }) => data.kind === 'research');
+  return entries.sort(
+    (a, b) =>
+      (b.data.year ?? 0) - (a.data.year ?? 0) ||
+      b.data.pushedAt.valueOf() - a.data.pushedAt.valueOf(),
+  );
 }
 
 export function blogLink(id: string): LinkedEntry['url'] {
   return `${SITE}/blog/${id}`;
 }
 
-/**
- * Serialize a project/research collection entry to a portable Markdown
- * document: frontmatter, a heading, source links, then the unwrapped body (or
- * the description when the repo has no SHOWCASE.md body).
- */
-export function projectToMarkdown(entry: {
-  body?: string;
-  data: {
-    kind: 'project' | 'research';
-    title: string;
-    description: string;
-    tags: string[];
-    status: string;
-    githubUrl: string;
-    homepageUrl?: string;
-    language?: string;
-    stars: number;
-    pushedAt: Date;
-    year?: number;
-    venue?: string;
-    paperUrl?: string;
-  };
-}): string {
+// Use the same editorial copy and links as the HTML page, including the links-only fallback.
+export function projectToMarkdown(entry: CollectionEntry<'projects'>): string {
+  const guide = guideFor(entry.id);
+  const title = guide?.name ?? entry.data.title;
   const d = entry.data;
   const yaml = [
     '---',
-    `title: ${JSON.stringify(d.title)}`,
+    `title: ${JSON.stringify(title)}`,
     `description: ${JSON.stringify(d.description)}`,
     `kind: ${d.kind}`,
     `status: ${d.status}`,
@@ -82,16 +77,16 @@ export function projectToMarkdown(entry: {
     .filter(Boolean)
     .join('\n');
 
-  const links = [
-    `- GitHub: ${d.githubUrl}`,
-    d.homepageUrl ? `- Homepage: ${d.homepageUrl}` : null,
-    d.paperUrl ? `- Paper: ${d.paperUrl}` : null,
-  ]
-    .filter(Boolean)
+  const sources = projectSources(entry.id, d, guide?.links);
+  const links = [...sources]
+    .map(([href, label]) => `- [${label}](${new URL(href, SITE)})`)
     .join('\n');
-
-  const rawBody = (entry.body ?? '').trim();
-  const body = rawBody ? mdxBodyToMarkdown(rawBody).trim() : d.description;
-
-  return `${yaml}\n\n# ${d.title}\n\n${d.description}\n\n${links}\n\n${body}\n`;
+  const body = guide ? [guide.lead, ...guide.paragraphs] : [];
+  return `${[
+    yaml,
+    `# ${title}`,
+    ...body,
+    guide ? '## References' : '## Take a look here',
+    links,
+  ].join('\n\n')}\n`;
 }

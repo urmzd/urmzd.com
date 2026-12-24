@@ -5,29 +5,122 @@ import SocialLinksGrid from '@/components/SocialLinksGrid';
 ---
 
 <BaseLayout title="urmzd | About">
-  <div class="mx-auto max-w-3xl px-6 pt-24 pb-16">
-    <div class="mb-10">
-      <h1 class="text-4xl font-bold">Urmzd Mukhammadnaim</h1>
-      <Phonetic ipa="ʊərˈmuːzd mʊˌhɑːmɑdˈnaɪm" className="mt-1 block" client:load />
+  <article class="mx-auto max-w-5xl px-5 pt-14 pb-12 sm:px-8 sm:pb-16">
+    <header class="byline">
+      <h1>Urmzd Mukhammadnaim</h1>
+      <Phonetic ipa="ʊərˈmuːzd mʊˌhɑːmɑdˈnaɪm" className="mt-3 block text-sm sm:text-base" />
+    </header>
+
+    <div class="grid gap-9 pt-9 lg:grid-cols-[1fr_15rem] lg:gap-20 lg:pt-12">
+      <div class="story">
+        <p class="origin">
+          Urmzd derives from <em>Ahura Mazda</em> — the Avestan name meaning
+          "Lord of Wisdom."
+        </p>
+        <p>
+          It's a name rooted in Zoroastrian tradition, carried across
+          Central Asia into Tajik and Persian cultures where my family originates.
+        </p>
+
+        <p>
+          I'm a software engineer based in Austin, Texas. I build tools that turn structured
+          thinking into working software — from developer utilities and machine learning
+          pipelines to interactive web experiences like this site. When I'm not writing code,
+          I'm likely on the mats training Brazilian Jiu-Jitsu or exploring a new city.
+        </p>
+        <p>For the full story, check out my <a href="/blog/welcome">welcome post</a>.</p>
+      </div>
+
+      <SocialLinksGrid />
     </div>
-
-    <div class="prose prose-neutral dark:prose-invert max-w-none">
-      <p>
-        <strong>Urmzd</strong> derives from <em>Ahura Mazda</em> — the Avestan name meaning
-        "Lord of Wisdom." It's a name rooted in Zoroastrian tradition, carried across
-        Central Asia into Tajik and Persian cultures where my family originates.
-      </p>
-
-      <p>
-        I'm a software engineer based in Austin, Texas. I build tools that turn structured
-        thinking into working software — from developer utilities and machine learning
-        pipelines to interactive web experiences like this site. When I'm not writing code,
-        I'm likely on the mats training Brazilian Jiu-Jitsu or exploring a new city.
-        For the full story, check out my <a href="/blog/welcome">welcome post</a>.
-      </p>
-
-      <h2>Get in Touch</h2>
-      <SocialLinksGrid client:load />
-    </div>
-  </div>
+  </article>
 </BaseLayout>
+
+<style>
+  .byline {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Keep the crest on the rule, clear of the name and its pronunciation. */
+  .byline::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 43%;
+    background: url("/images/splash/wave-paper.webp") right 54% / 180% auto no-repeat;
+    mask-image: radial-gradient(ellipse 50% 85% at 50% 100%, black 35%, transparent 100%);
+    opacity: 0.52;
+    pointer-events: none;
+  }
+
+  :global(.dark) .byline::before {
+    background-image: url("/images/splash/wave-charcoal.webp");
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5.3vw, 3.5rem);
+    font-weight: 620;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .story {
+    max-width: 40rem;
+    font-size: clamp(1.0625rem, 1.8vw, 1.125rem);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .story p + p {
+    margin-top: 1.2em;
+  }
+
+  .origin {
+    font: italic clamp(1.75rem, 3.15vw, 2.125rem) / 1.2 var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .origin em {
+    white-space: nowrap;
+  }
+
+  .story a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .story a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 40rem) {
+    .byline {
+      padding-bottom: 3.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.875rem, 9.8vw, 2.75rem);
+    }
+
+    .byline::before {
+      width: min(50%, 14rem);
+      height: 5rem;
+      top: auto;
+      background-position: right 46%;
+      opacity: 0.44;
+    }
+  }
+
+  @media print, (forced-colors: active) {
+    .byline::before {
+      display: none;
+    }
+  }
+</style>

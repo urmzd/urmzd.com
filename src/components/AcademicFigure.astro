@@ -1,0 +1,92 @@
+---
+interface Props {
+  subject: 'mountain' | 'language' | 'vision';
+}
+const { subject } = Astro.props;
+---
+
+{subject === "mountain" && (
+  <figure class="mountain">
+    <svg role="img" aria-label="MountainCar schematic. The car must build momentum to climb to the flag. This is an illustration of the task." viewBox="0 0 540 196">
+    <defs><pattern id="hhill" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(35)"><path d="M0 0V5" stroke="currentColor" stroke-width="1.2"/></pattern></defs>
+
+    <circle cx="370" cy="59" r="32" fill="var(--warm)" opacity=".52"/>
+    <path d="M0 37L34 59 89 32 143 100 194 71 254 114 327 47 357 74 394 50 440 103 540 35V196H0Z" fill="currentColor" opacity=".1"/>
+    <path d="M0 45L60 86 117 73 185 125 245 80 290 126 363 87 473 129 540 71V196H0Z" fill="url(#hhill)" opacity=".4"/>
+    <path d="M-2 65C105 67 118 176 247 176S394 51 542 51V200H-2Z" fill="var(--hill)" stroke="currentColor" stroke-width="3"/>
+    <path d="M-2 73C105 75 118 184 247 184S394 59 542 59V200H-2Z" fill="url(#hhill)"/>
+    <path d="M474 59V14" stroke="currentColor" stroke-width="3"/><path d="M475 14l39 9 -39 11" fill="var(--warm)"/>
+    <g transform="translate(280 161) rotate(-11)" fill="var(--hill)" stroke="currentColor" stroke-width="2.5"><path d="M-29 2V-10L-17 -14 -9 -26H10L18 -14 31 -9V2Z"/><path d="M-15 -14H18M2 -25V-14"/><circle cx="-17" cy="5" r="6"/><circle cx="19" cy="5" r="6"/></g>
+    <path d="M164 86Q228 139 306 103M164 86l12 1m-12 -1 4 12M306 103l-11 -3m11 3-6 10" fill="none" stroke="var(--warm)" stroke-width="3"/>
+    <text x="24" y="35" class="label">MountainCar</text></svg>
+  </figure>
+)}
+
+{subject === "language" && (
+  <figure class="language">
+    <svg role="img" aria-label="A symptom description enters a classifier with only three possible labels. No prediction is shown." viewBox="0 0 540 196">
+    <defs><pattern id="htext" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(35)"><path d="M0 0V5" stroke="currentColor" stroke-width="1.2"/></pattern></defs>
+
+    <g fill="none" stroke="currentColor" stroke-width="2"><path d="M23 52H214Q227 52 227 65V117Q227 130 214 130H72L43 152 47 130H23Q12 130 12 117V65Q12 52 23 52Z" fill="var(--card)"/>
+    <path d="M228 94H264M300 94H328Q342 94 342 80V46Q342 36 354 36H373M300 94H373M300 94H328Q342 94 342 108V142Q342 152 354 152H373"/>
+    <path d="M267 68H298V120H267Z" fill="url(#htext)"/><path d="M274 76H305V128H274Z" fill="var(--text)"/><path d="M274 76H305V128H274Z" fill="url(#htext)"/>
+    <g fill="var(--text)"><circle cx="376" cy="36" r="5"/><circle cx="376" cy="94" r="5"/><circle cx="376" cy="152" r="5"/></g></g>
+    <text x="120" y="86" text-anchor="middle" class="label">“My head is</text><text x="120" y="114" text-anchor="middle" class="label">hurting”</text>
+    <text x="392" y="42">Migraine</text><text x="392" y="100">Depression</text><text x="392" y="158">Tetanus</text></svg>
+  </figure>
+)}
+
+{subject === "vision" && (
+  <figure class="vision">
+    <svg role="img" aria-label="Illustration of a rabbit photograph entering a two-class image classifier. The project used 85 photographs in total." viewBox="0 0 540 196">
+    <defs><pattern id="hfield" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(35)"><path d="M0 0V5" stroke="currentColor" stroke-width="1.2"/></pattern></defs>
+
+    <g stroke="currentColor" stroke-width="1.6" fill="none">
+    <path d="M18 33L199 10 220 161 39 185Z" fill="url(#hfield)"/><path d="M45 17H228V173H45Z" fill="var(--field)"/>
+    <path d="M57 31H216V156H57Z" stroke-width="1" opacity=".6"/>
+    <ellipse cx="136" cy="141" rx="67" ry="8" stroke="none" fill="currentColor" opacity=".17"/>
+    <circle cx="82" cy="121" r="12" fill="var(--card)"/>
+    <path d="M89 139C73 128 81 95 105 87Q118 82 139 85L152 74C140 65 129 40 135 38Q145 34 157 65C155 42 165 32 168 38Q175 46 165 66Q181 64 188 78L197 86Q199 96 176 99Q175 112 162 122L165 134Q180 134 178 141L154 141L145 126Q143 135 131 137Q148 135 148 141H97Z" fill="var(--card)" stroke-width="2.3"/>
+    <path d="M89 136C77 98 119 86 132 104Q143 124 120 136Z" fill="url(#hfield)" stroke="none"/>
+    <path d="M111 98Q132 96 134 116Q136 129 121 134M154 81Q145 96 169 99M139 44L150 67M166 42L162 63M188 89l17 4M187 86l20 -2"/>
+    <circle cx="178" cy="79" r="3" fill="currentColor"/>
+    <path d="M230 97H266M300 97H314Q322 97 322 89V57H350M300 97H314Q322 97 322 105V140H350" stroke-width="2"/>
+    <path d="M263 74H301V118H263Z" fill="url(#hfield)"/><path d="M273 74V118M283 74V118M293 74V118M263 85H301M263 96H301M263 107H301"/>
+    </g>
+    <text x="370" y="63">Species A</text><text x="370" y="146">Species B</text></svg>
+  </figure>
+)}
+
+
+<style>
+  figure {
+    --warm: light-dark(#a34e32, #f1ad86);
+    --green: light-dark(#456750, #b8d1a7);
+    --hill: light-dark(#e6edf0, #1d303b);
+    --fig: light-dark(#e8eee9, #233334);
+    --text: light-dark(#f4e9dc, #382e2b);
+    --field: light-dark(#eceddb, #2b352c);
+    container-type: inline-size;
+    display: grid;
+    align-content: center;
+    background: var(--fig);
+    color: var(--link);
+    position: relative;
+    margin: 0;
+  }
+  .mountain { --fig: var(--hill); }
+  .language { --fig: var(--text); color: var(--warm); }
+  .vision { --fig: var(--field); color: var(--green); }
+  svg { display: block; width: 100%; stroke-linecap: round; stroke-linejoin: round; }
+  text { font: 600 18px var(--font-sans); fill: currentColor; }
+  .label { font: italic 26px var(--font-serif); }
+
+  @container (max-width: 420px) {
+    text:not(.label) { font-size: 23px; }
+  }
+  @container (max-width: 290px) {
+    text:not(.label) { font-size: 25px; }
+    .label { font-size: 28px; }
+  }
+  figure::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='1' d='M0 0h140v140H0z'/%3E%3C/svg%3E")}
+</style>

@@ -1,9 +1,9 @@
-import { type CollectionEntry, getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import type { APIContext } from 'astro';
-import { projectToMarkdown } from '@/lib/llmsContent';
+import { getProjects, projectToMarkdown } from '@/lib/llmsContent';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('projects', ({ data }) => data.kind === 'project');
+  const entries = await getProjects();
   return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 

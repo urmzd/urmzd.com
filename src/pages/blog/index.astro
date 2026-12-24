@@ -1,29 +1,118 @@
 ---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogSearch from '@/components/BlogSearch';
 import { getCollection } from 'astro:content';
 import { calculateReadTime } from '@/lib/readTime';
 import { postPath } from '@/lib/postPath';
 
-// Drafts stay out of the production page, toggle included, so their titles and
-// slugs never ship in the HTML. `pnpm run dev` still lists them.
+// Only the owner can change the built layout. Unknown values keep faded rows.
+const layout = import.meta.env.BLOG_LAYOUT === 'grid' ? 'grid' : 'faded';
+// Drafts stay out of the production index, including the hydrated props.
 const allPosts = await getCollection('blog', ({ data }) => import.meta.env.DEV || data.draft !== true);
 const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const blogPosts = sortedPosts.map((post) => ({
-  id: postPath(post),
-  title: post.data.title,
-  description: post.data.description,
-  pubDate: post.data.pubDate.toISOString(),
-  readTime: calculateReadTime(post.body || '').text,
-  tags: post.data.tags,
-  draft: post.data.draft ?? false,
+const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/social/*.webp');
+const blogPosts = await Promise.all(sortedPosts.map(async (post) => {
+  const loadCover = covers[`../../assets/social/${post.id}.webp`];
+  const cover = loadCover && await getImage({ src: (await loadCover()).default, width: 960, format: 'webp' });
+  return {
+    cover: cover?.src,
+    id: postPath(post),
+    title: post.data.title,
+    description: post.data.description,
+    pubDate: post.data.pubDate.toISOString(),
+    readTime: calculateReadTime(post.body || '').text,
+    tags: post.data.tags,
+    draft: post.data.draft ?? false,
+  };
 }));
 ---
 
 <BaseLayout title="urmzd | Blog">
-  <div class="mx-auto max-w-3xl px-6 pt-24 pb-16">
-    <h1 class="mb-8 text-4xl font-bold">Blog</h1>
-    <BlogSearch client:load posts={blogPosts} />
+  <div class="blog-index mx-auto max-w-[76rem] px-4 pt-24 pb-16 sm:px-6 lg:px-9">
+    <h1 class="mb-6 font-serif text-[2.75rem] leading-tight italic">Blog</h1>
+    <BlogSearch client:load posts={blogPosts} initialLayout={layout} />
   </div>
 </BaseLayout>
+
+<style is:global>
+  .blog-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .blog-entry {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 1rem;
+    border-color: var(--border);
+    background: var(--card);
+    box-shadow: none;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .blog-entry:hover { border-color: var(--link); }
+  .blog-entry:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  .blog-art { width: 100%; aspect-ratio: 2; object-fit: cover; object-position: 80% center; }
+  .blog-copy { display: flex; flex: 1; flex-direction: column; gap: .65rem; padding: 1.35rem; }
+  .blog-copy h2 { font-size: 1.45rem; font-weight: 660; line-height: 1.17; letter-spacing: -.035em; }
+  .blog-copy p { font-size: .95rem; color: var(--muted-foreground); }
+  .blog-meta, .blog-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; color: var(--muted-foreground); font-size: .825rem; }
+  .blog-tags { margin-top: auto; padding-top: .25rem; gap: .75rem; font-size: .8rem; color: var(--link); }
+  .blog-meta .glass-pill { color: var(--foreground); }
+
+  [data-layout="grid"].blog-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+
+    @media (max-width: 990px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 700px) { grid-template-columns: 1fr; }
+  }
+
+  .blog-list[data-layout="faded"] {
+    .blog-art {
+      position: absolute;
+      inset: 0 0 0 auto;
+      z-index: -1;
+      width: 52%;
+      height: 100%;
+      object-position: right center;
+      mask-image: linear-gradient(90deg, transparent 23%, #0001 33%, black 63%);
+    }
+    .blog-art + .blog-copy { width: 65%; }
+    .blog-copy { padding: 1.4rem 1.85rem; gap: .5rem; }
+    h2 { font-size: 1.625rem; }
+
+    @media (max-width: 990px) {
+      .blog-copy { padding: 1.25rem; }
+      h2 { font-size: 1.375rem; }
+      .blog-art { object-position: 76% center; }
+    }
+
+    @media (max-width: 700px) {
+      .blog-art {
+        width: 100%;
+        height: 10.25rem;
+        object-position: 80% 45%;
+        mask-image: linear-gradient(black, #000d 25%, #0001 72%, transparent 84%),
+                    linear-gradient(90deg, transparent 38%, #0002 47%, black 74%);
+        mask-composite: intersect;
+      }
+      .blog-art + .blog-copy { width: 100%; padding: 1.125rem; }
+      .blog-art + .blog-copy .blog-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .15rem;
+        min-height: 6rem;
+        color: var(--foreground);
+      }
+      .blog-meta [aria-hidden] { display: none; }
+    }
+  }
+</style>

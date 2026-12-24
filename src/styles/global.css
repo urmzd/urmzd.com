@@ -125,11 +125,11 @@
  *   --brand          Tajik gold  (hue ~87)  — primary accent, prompts, warnings
  *   --brand-secondary Tajik green (hue ~145) — secondary accent, info, active states
  *   --destructive    Tajik red   (hue ~29)  — errors, destructive actions
- *   Achromatic grays (0 chroma) for all neutral surfaces.
+ *   Paper and charcoal surfaces follow the homepage print. Slate blue marks links and focus.
  *
  * Fonts
  *   --font-sans   "Instrument Sans" — body copy, headings (self-hosted, OFL)
- *   --font-serif  "Instrument Serif" — hero quote, italic only (self-hosted, OFL)
+ *   --font-serif  "Instrument Serif" — section titles and hero quote (self-hosted, OFL)
  *   --font-mono   "IBM Plex Mono"  — code, terminals
  *   --font-script "Great Vibes"    — decorative name treatment
  *
@@ -156,25 +156,27 @@
 
   --radius: 0.625rem;
 
-  /* Base palette */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* The wave, page chrome and reading surfaces share one palette. */
+  color-scheme: light;
+  --background: #f7f1e6;
+  --foreground: #292827;
+  --card: #fffbf4;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: #ede6da;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #615c56;
+  --accent: #e3e7e6;
+  --accent-foreground: #223e4c;
   --destructive: oklch(0.5 0.23 29);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #ddd5c8;
+  --input: #c9c0b0;
+  --link: #2a5972;
+  --ring: var(--link);
 
   /* Brand accents — Tajik flag */
   --brand: oklch(0.84 0.18 87);
@@ -230,24 +232,18 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+  --background: #1e1f20;
+  --foreground: #f5eee2;
+  --card: #27282a;
+  --secondary: #333436;
+  --muted-foreground: #c1bbb1;
+  --accent: #333e45;
+  --accent-foreground: #dfeff7;
   --destructive: oklch(0.6 0.22 29);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: #47474a;
+  --input: #575758;
+  --link: #98c5db;
 
   /* Brand accents — Tajik flag */
   --brand: oklch(0.86 0.18 87);
@@ -291,6 +287,11 @@
   body.mobile-menu-open,
   body.command-palette-open {
     overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 
   /* Scroll margin for anchor navigation */
@@ -1235,30 +1236,11 @@
 
   /* Project components */
   .project-card {
-    @apply rounded-xl p-6 transition-all;
-    background: oklch(0 0 0 / 2%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid oklch(0 0 0 / 4%);
-    box-shadow: 0 2px 16px oklch(0 0 0 / 2%);
-  }
-
-  .dark .project-card {
-    background: oklch(1 0 0 / 1.5%);
-    border-color: oklch(1 0 0 / 3%);
-    box-shadow: 0 4px 24px oklch(0 0 0 / 10%);
+    @apply rounded-2xl border border-border bg-card p-6 transition-colors;
   }
 
   .project-card:hover {
-    border-color: oklch(0 0 0 / 8%);
-    box-shadow: 0 8px 32px oklch(0 0 0 / 6%);
-    background: oklch(0 0 0 / 3.5%);
-  }
-
-  .dark .project-card:hover {
-    border-color: oklch(1 0 0 / 6%);
-    box-shadow: 0 8px 32px oklch(0 0 0 / 20%);
-    background: oklch(1 0 0 / 2.5%);
+    border-color: var(--link);
   }
 
   /* Preview strip at the top of a project card: a screenshot, or a quiet
@@ -1556,11 +1538,29 @@
   }
 }
 
+/* Keep long-form text in the same inks as the rest of the page. */
+.prose {
+  --tw-prose-body: color-mix(in srgb, var(--foreground) 90%, var(--background));
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-links: var(--link);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
 /* Keep content readable without making the whole page scroll sideways. */
 @layer base {
   main {
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+
+  /* Scale display math on narrow screens, keeping scroll for longer equations. */
+  .prose .katex-display {
+    font-size: clamp(0.75rem, 3.55vw, 1em);
   }
 
   .prose pre,
@@ -1577,6 +1577,12 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
   }
+}
+
+:is(header.z-header, .mobile-navigation) :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 .mobile-navigation {

@@ -1,45 +1,47 @@
-'use client';
-
-import {
-  SiArxiv,
-  SiBehance,
-  SiGithub,
-  SiNpm,
-  SiPypi,
-  SiRust,
-  SiX,
-} from '@icons-pack/react-simple-icons';
-import { IconBrandLinkedin, IconMail, IconRss } from '@tabler/icons-react';
 import { type SocialLink, socialLinks } from '@/data/socialLinks';
 
-const iconMap: Record<SocialLink['icon'], React.ReactNode> = {
-  github: <SiGithub className="h-5 w-5" />,
-  linkedin: <IconBrandLinkedin className="h-5 w-5" />,
-  x: <SiX className="h-5 w-5" />,
-  email: <IconMail className="h-5 w-5" />,
-  behance: <SiBehance className="h-5 w-5" />,
-  arxiv: <SiArxiv className="h-5 w-5" />,
-  npm: <SiNpm className="h-5 w-5" />,
-  cargo: <SiRust className="h-5 w-5" />,
-  pypi: <SiPypi className="h-5 w-5" />,
-  rss: <IconRss className="h-5 w-5" />,
+const groups: Record<string, SocialLink['icon'][]> = {
+  Contact: ['email', 'linkedin'],
+  Work: ['github', 'arxiv', 'behance'],
+  Packages: ['npm', 'cargo', 'pypi'],
+  Follow: ['x', 'rss'],
 };
+
+const byIcon = new Map(socialLinks.map((link) => [link.icon, link]));
 
 export default function SocialLinksGrid() {
   return (
-    <div className="not-prose flex flex-wrap gap-4">
-      {socialLinks.map((link) => (
-        <a
-          key={link.icon}
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground"
+    <nav
+      aria-label="Profile links"
+      className="grid content-start gap-y-1 border-border border-t pt-5 sm:grid-cols-2 sm:gap-y-5 lg:grid-cols-1 lg:border-t-0 lg:pt-2"
+    >
+      {Object.entries(groups).map(([heading, icons]) => (
+        <div
+          key={heading}
+          className="grid grid-cols-[min(29vw,7.5rem)_1fr] items-baseline sm:block"
         >
-          {iconMap[link.icon]}
-          <span>{link.title}</span>
-        </a>
+          <h2 className="font-semibold text-muted-foreground text-xs uppercase tracking-widest">
+            {heading}
+          </h2>
+          <ul className="flex flex-wrap gap-x-3 min-[360px]:gap-x-5 sm:mt-1.5">
+            {icons.map((icon) => {
+              const link = byIcon.get(icon);
+              return link ? (
+                <li key={icon}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 min-w-8 items-center font-medium text-[var(--link)] underline-offset-4 hover:underline focus-visible:underline"
+                  >
+                    {link.title}
+                  </a>
+                </li>
+              ) : null;
+            })}
+          </ul>
+        </div>
       ))}
-    </div>
+    </nav>
   );
 }

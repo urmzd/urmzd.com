@@ -28,12 +28,15 @@ public/
 
 ## Key conventions
 
+- **Site identity:** Follow [the shared palette and type rules](design/README.md) before editing theme or artwork.
 - **Styling:** Tailwind CSS v4 with dark mode default. Use `cn()` from `src/lib/utils.ts` for class merging.
 - **Components:** React components use `.tsx`. Astro components use `.astro`. React islands are hydrated via `client:load` or `client:visible`.
 - **Content:** Author blog notes in `~/Obsidian/Blog/`. Treat `src/blog/` as a guarded export. Read `skills/obsidian-blog/SKILL.md` first. Posts must include valid frontmatter matching the schema in `content.config.ts`.
 - **Images:** Place in `public/` under the appropriate subdirectory. Third-party photos require a credit entry in `src/data/imageCredits.ts`.
 - **Glassmorphism:** All cards, pills, badges, and interactive surfaces use the glassmorphism utility classes defined in `src/styles/global.css`. Use `glass-card` for card containers, `glass-pill` for small badges/tags/pills, `glass-input` for form inputs, and `glass-panel` for larger panels. Never use plain `border border-border` for pill/badge elements — always use the corresponding glass class. The `project-card` and `tech-badge` CSS classes already compose these (e.g., `project-card` includes `glass-card`, `tech-badge` includes `glass-pill`).
-- **Index page structure:** All collection listing pages (research, projects) follow the same layout: `<h1 class="mb-2 text-4xl font-bold">` followed by a `<p class="mb-10 text-muted-foreground">` subtitle explaining the page's purpose, then the card grid. The subtitle should be a single concise sentence describing what the reader will find.
+- **Index pages:** Use an italic serif heading. Blog defaults to faded rows. Projects and Academia use horizontal cards with stacked phone layouts. Keep category filters on Projects.
+- **Portfolio:** Use `src/data/projectGuides.ts` for software introductions and research postmortems. Missing guides show only source links. Never embed a README as the reading experience.
+- **Media:** Check [source evidence](design/artwork-sources.md) before using screenshots. Use original illustrations when reuse terms are unclear.
 - **Card content integrity:** All card content — including tags, metadata, and secondary links — must be inside the card container (the `<a>` or wrapping element with `glass-card` / `project-card`). Never render card-related content as a sibling outside the card. Use `event.stopPropagation()` on nested interactive elements (e.g., tag links) to prevent them from triggering the parent card's navigation.
 - **No content-visibility on cards:** Do not use `content-visibility: auto` or `contain-intrinsic-size` on card elements. These cause layout instability when actual content height differs from the estimated intrinsic size.
 - **Linting:** Biome handles lint and format. Run `pnpm run lint` and `pnpm run format:check` before committing.
@@ -215,14 +218,15 @@ Any contributed images must be compatible with CC BY-NC-ND 4.0 or be original wo
 
 - **obsidian-blog** (`skills/obsidian-blog/SKILL.md`) governs authoring, visibility, companions, guarded sync and recovery.
 - **blog-readability** (`skills/blog-readability/SKILL.md`) reviews explanatory visuals, reading time and dense passages without editing the draft.
+- **blog-thumbnails** (`skills/blog-thumbnails/SKILL.md`) covers editorial illustrations and feed-scale metadata checks.
 
 - **visual-audit** (`skills/visual-audit/SKILL.md`): Audit visuals for replacements, feel consistency, reference integrity, and credit compliance. Use when adding, changing, or reviewing images and media.
-- **authoring-showcase** (`skills/authoring-showcase/SKILL.md`): Author a `SHOWCASE.md` so a GitHub repo renders on urmzd.com/projects or /research. Use when adding a repo to the portfolio or curating how it appears.
+- **authoring-showcase** (`skills/authoring-showcase/SKILL.md`): Curate metadata, introductions, postmortems and sources for Projects and Academia.
 
 
 ## Do not
 
-- Remove or rename `public/fonts/Inter-*.ttf` — OG image generation depends on them.
+- Remove or rename the Instrument fonts referenced in `src/lib/blogCards.ts`. Keep their OFL notices.
 - Add images without credit entries for third-party work.
 - Modify `content.config.ts` schemas without updating all existing content to match.
 - Use `git add -A` — stage specific files to avoid committing `.env` or build artifacts.
