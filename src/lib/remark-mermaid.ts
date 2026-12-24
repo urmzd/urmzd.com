@@ -7,8 +7,8 @@
  * re-renders on theme toggle (the build can't know the runtime theme
  * because dark mode is a class on <html>, not a media query).
  */
+import type { RemarkPlugin } from '@astrojs/markdown-remark';
 import type { Code, Root } from 'mdast';
-import type { Plugin } from 'unified';
 import { visit } from 'unist-util-visit';
 
 function escapeHtml(value: string): string {
@@ -19,7 +19,7 @@ function escapeHtml(value: string): string {
     .replaceAll('"', '&quot;');
 }
 
-const remarkMermaid: Plugin<[], Root> = () => {
+const remarkMermaid: RemarkPlugin<[]> = () => {
   return (tree: Root) => {
     visit(tree, 'code', (node: Code, index, parent) => {
       if (index === undefined || !parent) return;

@@ -8,7 +8,6 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import remarkGfm from 'remark-gfm';
 import remarkCallouts from './src/lib/remark-callouts';
-import remarkEmbeds from './src/lib/remark-embeds';
 import remarkMermaid from './src/lib/remark-mermaid';
 import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
@@ -48,7 +47,7 @@ i18n: {
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkGfm, remarkCallouts, remarkEmbeds, remarkMermaid, remarkMath],
+      remarkPlugins: [remarkGfm, remarkCallouts, remarkMermaid, remarkMath],
       rehypePlugins: [rehypeKatex, rehypeSlug],
     }),
   },

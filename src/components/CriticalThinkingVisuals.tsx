@@ -254,7 +254,7 @@ export function ConfirmationBiasVisual() {
   return (
     <div ref={ref} className="my-8">
       <div className="overflow-hidden rounded-xl border border-foreground/15">
-        <div className="flex items-center justify-between border-b border-foreground/10 px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/10 px-4 py-3">
           <span className="text-[11px] font-semibold tracking-[.12em] text-foreground/80">
             {biased ? 'Through Confirmation Bias' : 'All Available Evidence'}
           </span>
@@ -298,7 +298,7 @@ export function ConfirmationBiasVisual() {
           </button>
         </div>
 
-        <div className="grid grid-cols-4 gap-3 p-5 sm:grid-cols-6">
+        <div className="grid grid-cols-3 gap-3 p-4 min-[390px]:grid-cols-4 sm:grid-cols-6 sm:p-5">
           {EVIDENCE.map((confirms, i) => (
             <motion.div
               key={i}
@@ -336,7 +336,7 @@ export function ConfirmationBiasVisual() {
                 </svg>
               </div>
               <span
-                className={`text-[10px] font-semibold ${confirms ? 'text-chart-2' : 'text-chart-5'}`}
+                className={`text-[10px] font-semibold ${confirms ? 'text-green-800 dark:text-green-300' : 'text-amber-900 dark:text-amber-300'}`}
               >
                 {confirms ? 'Supports' : 'Contradicts'}
               </span>
@@ -790,7 +790,7 @@ export function ConsilienceVisual() {
           return (
             <motion.g
               key={`src-${i}`}
-              animate={{ opacity: verified > i ? 1 : 0.25 }}
+              animate={{ opacity: verified > i ? 1 : 0.72 }}
               transition={{ duration: 0.5 }}
             >
               <circle
@@ -817,7 +817,7 @@ export function ConsilienceVisual() {
                 textAnchor={anchor}
                 fontSize={TXT.MD.fontSize}
                 fill="var(--foreground)"
-                fillOpacity="0.6"
+                fillOpacity="0.87"
                 style={{ fontFamily: FONT }}
               >
                 {s.interest}

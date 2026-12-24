@@ -50,3 +50,16 @@ Review the [desktop](screenshots/site-desktop.jpg) and [mobile](screenshots/site
 Compare the earlier diagrams with the blended project illustrations on [desktop](screenshots/project-cards-desktop.jpg)
 and [mobile](screenshots/project-cards-mobile.jpg). The left side shows the earlier design in each comparison.
 Check the alignment of the source links and how much space the illustration leaves for the summary.
+
+## Interactive articles
+
+The reader scrolls the article itself. A visual can expand or change without a second scrollbar.
+Use an Obsidian marker such as `<!-- embed:confirmation-bias -->` on a separate line.
+The article inserts the registered component in that place, including inside notes and disclosures.
+For cross-posts, the Markdown export substitutes a static preview linked to the standalone interactive version.
+Run `scripts/generate-visual-previews.mjs` against a local preview to refresh the images.
+The timeline preview shows the first milestone. The full timeline stays in the article.
+
+Compare the original framed views on the left with the inline versions on the right in each pair.
+Check the [callout and evidence controls](screenshots/inline-desktop.jpg) and the
+[phone labels and timeline](screenshots/inline-visuals.jpg).

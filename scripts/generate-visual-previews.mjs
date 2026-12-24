@@ -1,68 +1,61 @@
 #!/usr/bin/env node
 
-/**
- * Captures screenshots of each embed page for use as preview images
- * in the markdown export.
- *
- * Prerequisites:
- *   pnpm run build && pnpm run preview   (in another terminal)
- *   pnpm exec playwright install chromium
- *
- * Usage:
- *   node scripts/generate-visual-previews.mjs [base-url]
- *   Default base URL: http://localhost:4321
- */
-
-import { chromium } from 'playwright';
+// Run against a local build with an installed Playwright browser.
+// PLAYWRIGHT_CHANNEL=chrome node scripts/generate-visual-previews.mjs http://127.0.0.1:4322
 import { mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { chromium } from 'playwright';
+import { VISUAL_EMBEDS } from '../src/lib/visualEmbeds.ts';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..');
-const OUT_DIR = join(ROOT, 'public', 'images', 'visuals');
-const BASE_URL = process.argv[2] || 'http://localhost:4321';
+const output = join(import.meta.dirname, '../public/images/visuals');
+const base = new URL(process.argv[2] || 'http://localhost:4321');
+mkdirSync(output, { recursive: true });
 
-// Import the embed slugs from the source mapping.
-// We inline them here to avoid needing tsx/ts-node for a simple script.
-const EMBED_SLUGS = [
-  'critical-thinking-loop',
-  'first-principles',
-  'confirmation-bias',
-  'extrapolation',
-  'consilience',
-  'search-landscape',
-  'gp-evolution',
-  'chat-demo',
-  'welcome-timeline',
-];
-
-async function main() {
-  mkdirSync(OUT_DIR, { recursive: true });
-
-  const browser = await chromium.launch();
-  const context = await browser.newContext({
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
+try {
+  const page = await browser.newPage({
     viewport: { width: 800, height: 600 },
+    deviceScaleFactor: 1.5,
     colorScheme: 'dark',
+    serviceWorkers: 'block',
   });
-  const page = await context.newPage();
-
-  for (const slug of EMBED_SLUGS) {
-    const url = `${BASE_URL}/embed/${slug}`;
-    console.log(`Capturing ${slug}...`);
-    await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.fonts.ready);
-    // Allow animations to settle into a presentable state
-    await page.waitForTimeout(2000);
-    await page.screenshot({ path: join(OUT_DIR, `${slug}.png`) });
-    console.log(`  → public/images/visuals/${slug}.png`);
+  // Each preview uses only the site's assets. Avoid analytics and external players.
+  await page.route('**/*', route => {
+    if (new URL(route.request().url()).origin === base.origin) return route.continue();
+    return route.abort();
+  });
+  for (const slug of Object.keys(VISUAL_EMBEDS)) {
+    await page.goto(new URL(`/embed/${slug}`, base).href, { waitUntil: 'domcontentloaded' });
+    await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+    await page.evaluate(() => document.fonts.ready);
+    // A completed exchange and a populated chart make sense outside the live page.
+    if (slug === 'chat-demo') {
+      await page.getByRole('button', { name: /Run/ }).click();
+      await page.getByText('Done', { exact: true }).waitFor();
+    } else if (slug === 'gp-evolution') {
+      await page.getByRole('button', { name: /Play/ }).click();
+      await page.getByText(/Gen 1\d \/ 100/).waitFor();
+      await page.getByRole('button', { name: /Pause/ }).click();
+    } else if (slug === 'consilience') {
+      // Four sources light up at 1.2 second intervals.
+      await page.waitForTimeout(5400);
+    } else if (slug === 'welcome-timeline') {
+      await page.locator('img:visible').first().evaluate(img => img.decode());
+    } else {
+      await page.waitForTimeout(2200);
+    }
+    // Trim unused space below short visuals. Keep the first milestone as the timeline preview.
+    const height = await page.evaluate(() => {
+      const next = [...document.querySelectorAll('h3')].filter(el => el.offsetWidth > 0)[1];
+      return Math.ceil(next ? next.getBoundingClientRect().top - 12 : document.body.offsetHeight);
+    });
+    await page.screenshot({
+      clip: { x: 0, y: 0, width: 800, height: Math.min(600, height) },
+      path: join(output, `${slug}.png`),
+      style: 'astro-dev-toolbar { display: none !important }',
+    });
+    console.log(`Saved ${slug}.png`);
   }
-
+} finally {
   await browser.close();
-  console.log('Done.');
 }
-
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});

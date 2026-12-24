@@ -2,15 +2,6 @@
 import { type MotionValue, motion, useMotionValue, useTransform } from 'motion/react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-// Local embeds grow to their content height, so the containing page owns scroll.
-function scrollContext() {
-  const frame = window.frameElement;
-  return {
-    viewport: frame?.ownerDocument.defaultView ?? window,
-    top: frame ? frame.getBoundingClientRect().top + frame.clientTop : 0,
-  };
-}
-
 interface Subsection {
   label: string;
   content: () => React.ReactNode;
@@ -147,14 +138,13 @@ export const Timeline = ({ data, title, description }: TimelineProps) => {
   useEffect(() => {
     const handleScroll = () => {
       const viewportTop = 0;
-      const { viewport, top } = scrollContext();
-      const viewportBottom = viewport.innerHeight;
-      const activationPoint = viewport.innerHeight * 0.4; // Dot activates when it reaches 40% from top
+      const viewportBottom = window.innerHeight;
+      const activationPoint = window.innerHeight * 0.4; // Dot activates when it reaches 40% from top
 
       const newIntensities = entryRefs.current.map((el) => {
         if (!el) return 0;
         const rect = el.getBoundingClientRect();
-        const dotCenter = rect.top + top + 20; // Approximate dot position
+        const dotCenter = rect.top + 20; // Approximate dot position
 
         // If dot is above the viewport (scrolled past), keep it lit
         if (dotCenter < activationPoint) {
@@ -178,13 +168,12 @@ export const Timeline = ({ data, title, description }: TimelineProps) => {
       setGlowIntensities(newIntensities);
     };
 
-    const { viewport } = scrollContext();
-    viewport.addEventListener('scroll', handleScroll, { passive: true });
-    viewport.addEventListener('resize', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
     handleScroll();
     return () => {
-      viewport.removeEventListener('scroll', handleScroll);
-      viewport.removeEventListener('resize', handleScroll);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, [data?.length]);
 
@@ -193,24 +182,22 @@ export const Timeline = ({ data, title, description }: TimelineProps) => {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    const { viewport } = scrollContext();
     const updateProgress = () => {
       const rect = container.getBoundingClientRect();
-      const top = rect.top + scrollContext().top;
       // Same start/end offsets as the standalone timeline: 10% and 50%.
-      const distance = rect.height - viewport.innerHeight * 0.4;
-      const progress = distance > 0 ? (viewport.innerHeight * 0.1 - top) / distance : 0;
+      const distance = rect.height - window.innerHeight * 0.4;
+      const progress = distance > 0 ? (window.innerHeight * 0.1 - rect.top) / distance : 0;
       scrollYProgress.set(Math.max(0, Math.min(1, progress)));
     };
     const observer = new ResizeObserver(updateProgress);
     observer.observe(container);
-    viewport.addEventListener('scroll', updateProgress, { passive: true });
-    viewport.addEventListener('resize', updateProgress);
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
     updateProgress();
     return () => {
       observer.disconnect();
-      viewport.removeEventListener('scroll', updateProgress);
-      viewport.removeEventListener('resize', updateProgress);
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
     };
   }, [scrollYProgress]);
 
@@ -230,10 +217,7 @@ export const Timeline = ({ data, title, description }: TimelineProps) => {
   };
 
   return (
-    <div
-      className="relative w-full bg-background font-sans md:px-10 scroll-snap-y-proximity"
-      ref={containerRef}
-    >
+    <div className="relative w-full font-sans" ref={containerRef}>
       {(title || description) && (
         <div className="max-w-7xl mx-auto py-20 px-4 md:px-8 lg:px-10">
           {title && <h2 className="text-lg md:text-4xl mb-4 text-foreground max-w-4xl">{title}</h2>}
@@ -276,7 +260,7 @@ export const Timeline = ({ data, title, description }: TimelineProps) => {
             <div
               key={index}
               ref={(el) => setEntryRef(el, index)}
-              className={`${item.compact ? 'pt-6 md:pt-16' : 'pt-10 md:pt-40'} scroll-snap-start`}
+              className={item.compact ? 'pt-6 md:pt-16' : 'pt-10 md:pt-24'}
             >
               {/* Mobile layout - date on left, dot center, content right */}
               <div className="flex md:hidden">
@@ -301,7 +285,7 @@ export const Timeline = ({ data, title, description }: TimelineProps) => {
                 </div>
 
                 {/* Content column - right side */}
-                <div className="relative pl-4 pr-4 flex-1 z-10">{renderContent()}</div>
+                <div className="relative min-w-0 pl-2 flex-1 z-10">{renderContent()}</div>
               </div>
 
               {/* Desktop layout - alternating left/right */}

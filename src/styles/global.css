@@ -1225,15 +1225,6 @@
     line-height: 1.2;
   }
 
-  /* Scroll snap utilities for timeline */
-  .scroll-snap-y-proximity {
-    scroll-snap-type: y proximity;
-  }
-
-  .scroll-snap-start {
-    scroll-snap-align: start;
-  }
-
   /* Project components */
   .project-card {
     @apply rounded-2xl border border-border bg-card p-6 transition-colors;

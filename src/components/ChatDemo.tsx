@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const STEPS = [
   {
@@ -25,7 +25,7 @@ const STEP_DELAY = 500;
 
 const roleStyle: Record<string, string> = {
   system: 'text-chat-system',
-  user: 'text-chat-user',
+  user: 'text-green-400',
   assistant: 'text-chat-assistant',
 };
 
@@ -34,50 +34,43 @@ export default function ChatDemo() {
   const [typed, setTyped] = useState('');
   const [playing, setPlaying] = useState(false);
   const [done, setDone] = useState(false);
-  const cancelRef = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const reset = () => {
-    cancelRef.current = true;
+    clearTimeout(timer.current);
     setVisibleSteps(0);
     setTyped('');
     setPlaying(false);
     setDone(false);
-    setTimeout(() => {
-      cancelRef.current = false;
-    }, 50);
   };
 
   const play = () => {
     if (playing || done) return;
-    cancelRef.current = false;
     setPlaying(true);
 
     const runStep = (stepIdx: number) => {
-      if (cancelRef.current || stepIdx >= STEPS.length) {
-        if (!cancelRef.current) setDone(true);
+      if (stepIdx >= STEPS.length) {
+        setDone(true);
         setPlaying(false);
         return;
       }
 
       const content = STEPS[stepIdx].content;
       let charIdx = 0;
-
       const typeChar = () => {
-        if (cancelRef.current) return;
-        charIdx++;
-        setTyped(content.slice(0, charIdx));
+        setTyped(content.slice(0, ++charIdx));
         if (charIdx < content.length) {
-          setTimeout(typeChar, CHAR_DELAY);
+          timer.current = setTimeout(typeChar, CHAR_DELAY);
         } else {
-          setTimeout(() => {
-            if (cancelRef.current) return;
+          timer.current = setTimeout(() => {
             setVisibleSteps(stepIdx + 1);
             setTyped('');
-            setTimeout(() => runStep(stepIdx + 1), STEP_DELAY);
+            timer.current = setTimeout(() => runStep(stepIdx + 1), STEP_DELAY);
           }, STEP_DELAY);
         }
       };
-
       typeChar();
     };
 
@@ -97,7 +90,7 @@ export default function ChatDemo() {
           <button
             type="button"
             onClick={reset}
-            className="rounded px-2 py-0.5 text-xs text-muted-foreground hover:text-chat-text transition-colors"
+            className="rounded px-2 py-0.5 text-xs text-chat-text hover:underline transition-colors"
           >
             Reset
           </button>
@@ -105,7 +98,7 @@ export default function ChatDemo() {
             type="button"
             onClick={play}
             disabled={playing || done}
-            className="rounded bg-chat-border px-2 py-0.5 text-xs text-chat-text hover:bg-muted disabled:opacity-40 transition-colors"
+            className="rounded bg-chat-border px-2 py-0.5 text-xs text-chat-text hover:underline disabled:opacity-80 transition-colors"
           >
             {playing ? 'Running…' : done ? 'Done' : '▶ Run'}
           </button>
@@ -115,9 +108,9 @@ export default function ChatDemo() {
       {/* body */}
       <div className="space-y-3 p-4 min-h-[7rem]">
         {STEPS.slice(0, visibleSteps).map((step) => (
-          <div key={step.role} className="flex gap-3">
+          <div key={step.role} className="flex flex-col gap-1 sm:flex-row sm:gap-3">
             <span
-              className={`shrink-0 w-20 text-right text-xs pt-0.5 font-bold ${roleStyle[step.role]}`}
+              className={`shrink-0 sm:w-20 sm:text-right text-xs pt-0.5 font-bold ${roleStyle[step.role]}`}
             >
               {step.label}
             </span>
@@ -127,9 +120,9 @@ export default function ChatDemo() {
 
         {/* currently typing step */}
         {playing && visibleSteps < STEPS.length && (
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-1 sm:flex-row sm:gap-3">
             <span
-              className={`shrink-0 w-20 text-right text-xs pt-0.5 font-bold ${roleStyle[STEPS[visibleSteps].role]}`}
+              className={`shrink-0 sm:w-20 sm:text-right text-xs pt-0.5 font-bold ${roleStyle[STEPS[visibleSteps].role]}`}
             >
               {STEPS[visibleSteps].label}
             </span>
@@ -142,11 +135,11 @@ export default function ChatDemo() {
 
         {/* idle placeholder */}
         {!playing && visibleSteps === 0 && !done && (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground/60">
+          <div className="flex items-center gap-2 text-xs text-chat-text">
             <span className="h-2 w-2 rounded-full bg-chat-border animate-pulse" />
             <span>
-              Press <span className="text-chat-text/70 font-semibold">▶ Run</span> to step through
-              the exchange.
+              Press <span className="text-chat-text font-semibold">▶ Run</span> to step through the
+              exchange.
             </span>
           </div>
         )}

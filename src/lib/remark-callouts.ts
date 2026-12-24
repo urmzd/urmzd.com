@@ -15,8 +15,8 @@
  * These render identically to the JSX components they replace, and also
  * render natively in Obsidian as styled callouts.
  */
+import type { RemarkPlugin } from '@astrojs/markdown-remark';
 import type { Blockquote, Html, Paragraph, Root, Text } from 'mdast';
-import type { Plugin } from 'unified';
 import { visit } from 'unist-util-visit';
 
 const CALLOUT_REGEX = /^\[!(\w+)\]\s*(.*)?$/;
@@ -106,7 +106,7 @@ function parseAttribution(meta: string): { author: string; source?: string } | n
   return { author: meta.trim() };
 }
 
-const remarkCallouts: Plugin<[], Root> = () => {
+const remarkCallouts: RemarkPlugin<[]> = () => {
   return (tree: Root) => {
     visit(tree, 'blockquote', (node: Blockquote, index, parent) => {
       if (index === undefined || !parent) return;

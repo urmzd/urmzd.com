@@ -8,6 +8,7 @@ import { postPath } from '@/lib/postPath';
 import CodeBlockEnhancer from '@/components/CodeBlockEnhancer';
 import MermaidRenderer from '@/components/MermaidRenderer';
 import HeadingLinkEnhancer from '@/components/HeadingLinkEnhancer';
+import ArticleVisuals from '@/components/ArticleVisuals.astro';
 import RouterFigures from '@/components/RouterFigures.astro';
 import MobileTOC from '@/components/MobileTOC';
 
@@ -72,7 +73,7 @@ const resume = guide && `/blog/${postPath(guide)}/#${post.id}`;
       )}
     </Fragment>
 
-    <Content />
+    {post.body?.includes('embed:') ? <ArticleVisuals><Content /></ArticleVisuals> : <Content />}
 
     <div slot="after-content">
       {resume && <a class="resume-guide" href={resume}>← Continue reading {guide.data.title}</a>}
