@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.33.0 -->
+## 0.33.0 (2026-12-24)
+
+### Features
+
+- **blog**: publish Untangling a Router (#75) ([55d28f1](https://github.com/urmzd/urmzd.com/commit/55d28f11a64fcc1b254755c1e17e9174594c923b))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.32.1...v0.33.0)
+
+
 <!-- sr:release 0.32.1 -->
 ## 0.32.1 (2026-12-24)
 
