@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.32.0 -->
+## 0.32.0 (2026-12-24)
+
+### Features
+
+- **site**: refresh the portfolio and add four unlisted router drafts (#73) ([64be4a2](https://github.com/urmzd/urmzd.com/commit/64be4a2cb718d4e19b91d0f3fbf598ddb1d4be59))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.31.0...v0.32.0)
+
+
 <!-- sr:release 0.31.0 -->
 ## 0.31.0 (2026-12-24)
 
