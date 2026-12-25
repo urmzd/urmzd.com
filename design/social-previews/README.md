@@ -70,3 +70,4 @@ Keep MountainCar on the Academia index. Give each study its own subject.
 These original OpenAI image generation illustrations are visual summaries.
 The diagrams do not specify model architectures or report experimental results.
 The renderer uses the four matching WebPs in `src/assets/social/` and adds the mark and lettering.
+Each study's own page shows the same print without them, through `src/components/StudyPrint.astro`.

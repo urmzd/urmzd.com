@@ -1,7 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { BookOpen, CodeXml, Files, FileText } from 'lucide-react';
-import AcademicFigure from './AcademicFigure.astro';
+import mountain from '@/assets/sections/academia.webp';
+import language from '@/assets/research/md-classifier.webp';
+import vision from '@/assets/research/lepus-classifier.webp';
 
 interface Props {
   items: {
@@ -18,21 +20,24 @@ const studies = [
     title: 'RLGP',
     name: 'Reinforced Linear Genetic Programming',
     tags: ['BCS Honours', 'Genetic Programming'],
-    figure: 'mountain',
+    figure: mountain,
+    alt: 'A car climbs toward a summit flag at sunset.',
     description: 'I built Linear GP, a Rust framework, to compare fixed and learned action rules. Only the fixed rule met the MountainCar target.',
   },
   {
     id: 'md-classifier',
     title: 'MD Classifier',
     tags: ['Course Project', 'Language'],
-    figure: 'language',
+    figure: language,
+    alt: 'Handwriting trails from a woman pressing her temple.',
     description: 'FastText found all five migraine descriptions in our classroom test. So why were only five of its nine migraine predictions correct?',
   },
   {
     id: 'lepus-classifier',
     title: 'Lepus Classifier',
     tags: ['Course Project', 'Computer Vision'],
-    figure: 'vision',
+    figure: vision,
+    alt: 'A cottontail faces a long-eared hare in a meadow.',
     description: 'Could a neural network tell a cottontail from a hare? We collected 85 photos. Our network scored 73% on the validation set and 47% on the test set.',
   },
 ] as const;
@@ -61,9 +66,11 @@ const cards = studies.flatMap((study) => {
 ---
 
 <div class="studies grid gap-4">
-  {cards.map(({ title, name, figure, tags, description, href, sources }) => (
+  {cards.map(({ title, name, figure, alt, tags, description, href, sources }) => (
     <article class="study glass-card">
-      <AcademicFigure subject={figure} />
+      <div class:list={["art", { mountain: figure === mountain }]}>
+        <img src={figure.src} width={figure.width} height={figure.height} alt={alt} />
+      </div>
       <div class="copy">
         <div class="meta">
           <span>{tags[0]}</span><span aria-hidden="true">·</span><span>{tags[1]}</span>
@@ -100,18 +107,20 @@ const cards = studies.flatMap((study) => {
   }
   .study:has(.study-link:hover) { border-color: var(--link); }
   .study:has(.study-link:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
-  .study :global(figure) {
-    padding: 1rem .75rem .25rem;
+  .art {
+    position: relative;
+    aspect-ratio: 2;
     overflow: hidden;
     border-radius: 1rem 1rem 0 0;
-    background: linear-gradient(to bottom, var(--fig), transparent);
+    mask-image: linear-gradient(black 85%, transparent);
   }
-  .study :global(figure::after) { mask-image: linear-gradient(black, transparent); }
-  .study :global(.mountain) { padding-left: 0; }
-  .study :global(.mountain svg) {
-    mask-image: linear-gradient(black 89%, transparent), linear-gradient(to right, black 95%, transparent);
-    mask-composite: intersect;
+  .art img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
+  .mountain img { object-position: right; }
   .copy { padding: var(--pad) var(--pad) .6rem; align-self: center; }
   .meta { display: flex; flex-wrap: wrap; column-gap: .45rem; font-size: .825rem; color: var(--muted-foreground); }
   h2 { font-size: 1.375rem; line-height: 1.17; font-weight: 660; letter-spacing: -.035em; margin: .5rem 0; }
@@ -138,13 +147,13 @@ const cards = studies.flatMap((study) => {
   }
   .sources a:hover { text-decoration: underline; text-underline-offset: 4px; }
   @media (min-width: 701px) {
-    .study { grid-template-columns: 39% minmax(0, 1fr); }
-    .study :global(figure) {
-      padding: .75rem 0 .75rem .75rem;
+    .study { grid-template-columns: max(39%, 18rem) minmax(0, 1fr); }
+    .art {
+      aspect-ratio: auto;
       border-radius: 1rem 0 0 1rem;
-      background: linear-gradient(to right, var(--fig) 5%, transparent);
+      mask-image: linear-gradient(to right, black 88%, transparent);
     }
-    .study :global(figure::after) { mask-image: linear-gradient(to right, black, transparent); }
+    .mountain { mask-image: linear-gradient(to right, black 95%, transparent); }
   }
   @media (min-width: 991px) {
     .copy { padding-block: 1.4rem .75rem; }
