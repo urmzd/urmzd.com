@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>urmzd.com intro film</title>
+<style>
+  @font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-stretch: 75% 100%; src: url("/public/fonts/instrument-sans-latin-wdth-normal.woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("/public/fonts/instrument-serif-latin-400-italic.woff2"); }
+  :root { --night: #242423; --paper: #f7f1e6; --foam: #f5eee2; --ink: #292827; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--night); }
+  body { font-family: "Instrument Sans"; color: var(--foam); -webkit-font-smoothing: antialiased; }
+  .abs, .scene { position: absolute; }
+  .scene { inset: 0; visibility: hidden; }
+  canvas.full { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #paper { position: absolute; inset: 0; background: var(--paper); }
+  .word { display: inline-block; white-space: pre; will-change: transform; }
+  .verse { top: 432px; font-family: "Instrument Serif"; font-style: italic; font-size: 100px; line-height: 1.08; letter-spacing: -0.015em; text-shadow: 0 0 40px rgb(15 16 17 / .8); }
+  .verse.one { top: 462px; font-size: 144px; }
+  .say { left: 130px; top: 772px; font-family: "Instrument Serif"; font-style: italic; font-size: 148px; line-height: 1.1; letter-spacing: -0.015em; text-shadow: 0 2px 40px rgb(15 16 17 / .7); transform-origin: 0 50%; }
+  .note { left: 138px; top: 946px; font-size: 36px; font-weight: 520; letter-spacing: -0.005em; text-shadow: 0 1px 18px rgb(15 16 17 / .9); transform-origin: 0 50%; }
+  .stage { perspective: 1800px; perspective-origin: 50% 50%; }
+  .d3 { transform-style: preserve-3d; }
+  .center { left: 0; width: 1920px; text-align: center; }
+  #intro .title { top: 462px; font-weight: 620; font-size: 92px; letter-spacing: -0.045em; line-height: 1.15; }
+  #intro .line { top: 584px; font-family: "Instrument Serif"; font-style: italic; font-size: 46px; line-height: 1.15; }
+  #grid { left: 960px; top: 0; width: 0; height: 0; }
+  .card { position: absolute; width: 380px; height: 188px; margin: -94px 0 0 -190px; border-radius: 14px; overflow: hidden; backface-visibility: hidden; box-shadow: 0 24px 40px rgb(0 0 0 / .45); }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #wall .veil { inset: 0; background: linear-gradient(#242423 0 21%, rgb(36 36 35 / 0) 34%); }
+  .count { top: 84px; font-weight: 620; font-size: 112px; letter-spacing: -0.045em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .count i { font-family: "Instrument Serif"; font-size: 1.12em; font-weight: 400; letter-spacing: -0.015em; }
+  #fade { position: absolute; inset: 0; pointer-events: none; }
+  #outro { color: var(--ink); }
+  .quote { top: 236px; font-family: "Instrument Serif"; font-style: italic; font-size: 116px; line-height: 1.08; letter-spacing: -0.015em; }
+  .credit { top: 522px; font-size: 25px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .url { top: 478px; font-weight: 640; font-size: 150px; letter-spacing: -0.05em; line-height: 1.15; }
+  .mark { overflow: visible; }
+</style>
+<body>
+  <canvas id="sea" class="full" width="1920" height="1080"></canvas>
+  <canvas id="spray" class="full" width="1920" height="1080"></canvas>
+  <canvas id="dust" class="full" width="1920" height="1080"></canvas>
+  <canvas id="over" class="full" width="1920" height="1080"></canvas>
+  <div id="words"></div>
+  <section id="intro" class="scene"><div class="abs center title"></div><div class="abs center line"></div></section>
+  <section id="wall" class="scene">
+    <div class="scene stage" style="visibility:inherit"><div id="grid" class="abs d3"></div></div>
+    <div class="abs veil"></div><div class="abs center count"><span></span> <i>open-source projects</i></div>
+  </section>
+  <div id="paper"><canvas id="shore" class="full" width="1920" height="1080"></canvas></div>
+  <section id="outro" class="scene"><div class="abs center quote"></div><div class="abs center credit">After Mary Oliver</div><div class="abs center url"></div></section>
+  <div id="fade"></div>
+  <script type="module" src="film.js"></script>
+</body>
+</html>
