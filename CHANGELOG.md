@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.35.0 -->
+## 0.35.0 (2026-12-25)
+
+### Features
+
+- **site**: bring the study artwork onto the Academia cards and study pages (#78) ([724d0bc](https://github.com/urmzd/urmzd.com/commit/724d0bc39f41182a46be43b172ef825bb55a8b23))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.34.0...v0.35.0)
+
+
 <!-- sr:release 0.34.0 -->
 ## 0.34.0 (2026-12-24)
 
