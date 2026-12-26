@@ -1,5 +1,19 @@
 # Changelog
 
+<!-- sr:release 0.37.0 -->
+## 0.37.0 (2026-12-26)
+
+### Features
+
+- **site**: give each project its own link preview (#83) ([135fcb9](https://github.com/urmzd/urmzd.com/commit/135fcb95220aec6ce5c054064aa23f669faec12a))
+
+### Misc
+
+- **design**: store the original generated artwork (#80) ([bbf269f](https://github.com/urmzd/urmzd.com/commit/bbf269f1db9b3e9b74744b77fbeb748b41e36144))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.36.0...v0.37.0)
+
+
 <!-- sr:release 0.36.0 -->
 ## 0.36.0 (2026-12-26)
 
