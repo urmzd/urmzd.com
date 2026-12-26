@@ -68,7 +68,7 @@ const cards = studies.flatMap((study) => {
 <div class="studies grid gap-4">
   {cards.map(({ title, name, figure, alt, tags, description, href, sources }) => (
     <article class="study glass-card">
-      <div class:list={["art", { mountain: figure === mountain }]}>
+      <div class:list={["art", { mountain: figure === mountain }]} data-mountain-car={figure === mountain ? "" : undefined}>
         <img src={figure.src} width={figure.width} height={figure.height} alt={alt} />
       </div>
       <div class="copy">
@@ -93,6 +93,12 @@ const cards = studies.flatMap((study) => {
   ))}
 </div>
 
+<script>
+  import { watchMountainCar } from '@/lib/mountainCar';
+
+  for (const art of document.querySelectorAll<HTMLElement>('[data-mountain-car]')) watchMountainCar(art);
+</script>
+
 <style>
   .study {
     --pad: clamp(1rem, 2.2vw, 1.85rem);
@@ -114,13 +120,13 @@ const cards = studies.flatMap((study) => {
     border-radius: 1rem 1rem 0 0;
     mask-image: linear-gradient(black 85%, transparent);
   }
-  .art img {
+  .art img, .art :global(canvas) {
     position: absolute;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .mountain img { object-position: right; }
+  .mountain img, .mountain :global(canvas) { object-position: right; }
   .copy { padding: var(--pad) var(--pad) .6rem; align-self: center; }
   .meta { display: flex; flex-wrap: wrap; column-gap: .45rem; font-size: .825rem; color: var(--muted-foreground); }
   h2 { font-size: 1.375rem; line-height: 1.17; font-weight: 660; letter-spacing: -.035em; margin: .5rem 0; }

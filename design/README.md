@@ -39,6 +39,7 @@ The manifest uses charcoal before a preference is available. Keep status and cha
 | Academia cards had a second reading action and a hard edge around each diagram. | Blend each diagram into a short study summary. Stretch the title link over the card and group the source links below the summary. | Select the diagram or title. Tab through the PDF, code and source links separately. |
 | Repeated icons made projects hard to distinguish. | Give each project an illustration and fade it into the summary. Keep the source links together. | Check that the image opens the guide and a failed load leaves the text and links usable. |
 | After a command-palette change the theme button missed a click. | Read the current document class on every toggle. | Toggle through search, then the header. Resize and reload. Check keyboard focus. |
+| Still prints felt flat on Home and Academia. | Move one part of a print, and only where the motion explains the subject. The sea is the only loop, and it has a pause button. The MountainCar card plays once. | Watch the [wave](../src/lib/waveMotion.ts) and the [car](../src/lib/mountainCar.ts) in both themes. Turn on reduced motion and confirm that both stay still. |
 
 Check at 320, 390, 717 and 1440 pixels, plus a short landscape viewport. Include reduced motion.
 Aim for 4.5 to 1 contrast for ordinary text and 3 to 1 for large text and controls.

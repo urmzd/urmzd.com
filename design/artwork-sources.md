@@ -59,6 +59,19 @@ Two panels are not on the site. They are kept here for later use.
 | [untangling-a-router.png](originals/covers/untangling-a-router.png) | `untangling-a-router` | `e0509ca331b72659343c00efd97f68ae611b17ecc10c42a205c407883f29513e` |
 | [router-variation.png](originals/covers/router-variation.png) | `router-variation` | `8d4b3d7a2a7ab061c97a1e94828de670888b9d07921ebbee1aeaedb086decc0d` |
 
+## Moving layers
+
+The files in [src/assets/motion](../src/assets/motion) come from prints already listed here. No new artwork was generated.
+[prepare-layers.py](motion/prepare-layers.py) makes all of them. It reads the wave originals in [design/splash/source](splash/source)
+and the section image, [sections.png](originals/covers/sections.png).
+
+| Layer | Contents |
+| --- | --- |
+| `sea-*` | The wave without its loose spray. The script repairs the paper behind each drop. |
+| `spray-*`, `spray.json` | The original drops in one strip, with their positions in the print |
+| `swell*` | How far each area may move |
+| `mountain-hill`, `mountain-car`, `mountain-flag`, `ridge.json` | The MountainCar print in three layers, with the height of the slope |
+
 ## Project illustrations
 
 The [project covers](../src/assets/project-art) came from five text prompts to OpenAI image generation.

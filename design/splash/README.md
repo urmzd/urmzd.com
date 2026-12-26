@@ -20,7 +20,9 @@ The portrait crest is drawn farther inside the frame so a narrow screen keeps th
 ## Motion and layout
 
 - The existing brand path supplies the silhouette. Three brush strokes reveal it, then the mark settles to its finished shape. [Logo component](../../src/components/CinematicMark.tsx)
-- The initial styles contain small versions of the four illustrations. The homepage preloads the full WebP for the active theme and viewport. The artwork stays still during and after the logo reveal. Reduced motion shows the complete mark immediately. [Homepage](../../src/pages/index.astro)
+- The initial styles contain small versions of the four illustrations. The homepage preloads the full WebP for the active theme and viewport. The artwork stays still during the logo reveal. Reduced motion shows the complete mark immediately. [Homepage](../../src/pages/index.astro)
+- After the reveal the sea starts to move. The crest turns, a slow swell passes under it, and the spray lifts and fades. The paper and the words stay still. [Wave motion](../../src/lib/waveMotion.ts)
+- The moving layers sit on top of the still print. The print remains for reduced motion, data saving, no WebGL or a failed load. The button at the bottom right pauses the sea and remembers the choice.
 - Feather the top and bottom into the page color. Keep the foam lines distinct around the crest, and preserve text contrast against the artwork. Select the portrait artwork on smaller portrait screens. [Landing styles](../../src/styles/landing.css)
 
 ## Review captures
