@@ -14,8 +14,8 @@ export default function LandingExperience() {
         <CinematicMark />
         <h1>Urmzd Mukhammadnaim</h1>
         <figure className="cinematic-quote">
-          <blockquote>“I don’t want to have simply visited this world.”</blockquote>
-          <figcaption>After Mary Oliver</figcaption>
+          <blockquote>“I don’t want to end up simply having visited this world.”</blockquote>
+          <figcaption>Mary Oliver</figcaption>
         </figure>
       </div>
       <div className="cinematic-social">
