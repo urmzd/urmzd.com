@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.36.0 -->
+## 0.36.0 (2026-12-26)
+
+### Features
+
+- **site**: move the home wave and the MountainCar print (#82) ([681b4de](https://github.com/urmzd/urmzd.com/commit/681b4de6cbbad3ced9368c29e1bd1a1072299b1f))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.35.1...v0.36.0)
+
+
 <!-- sr:release 0.35.1 -->
 ## 0.35.1 (2026-12-26)
 
