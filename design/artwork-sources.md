@@ -1,10 +1,22 @@
 # Site artwork sources
 
+## Originals
+
+[design/originals](originals) holds the unedited PNGs from OpenAI image generation. The build does not read them.
+Each file matches the SHA-256 recorded below, before cropping, resizing or WebP encoding.
+The four homepage wave originals are in [design/splash/source](splash/source).
+
+| Folder | Files | Contents |
+| --- | --- | --- |
+| [research](originals/research) | 6 | Two Academia card prints and four study prints |
+| [covers](originals/covers) | 7 | The section illustrations and the blog covers |
+| [projects](originals/projects) | 5 | Sheets holding the 34 project covers |
+
 ## Section illustrations
 
 The Blog, Projects and Academia cards use original images generated for this site with OpenAI image generation.
 The design brief asked for quiet space on the left, textured paper and a different subject for each section.
-The three panels came from one 1024 × 1536 image. Its SHA-256 is
+The three panels came from one 1024 × 1536 image, [sections.png](originals/covers/sections.png). Its SHA-256 is
 `c19fcf39a5288e89de3db828116813efea63b67e4dfe84ddad51bc80d25abb05`.
 The export kept 1024 × 508 pixels per panel, trimming two pixels at each horizontal boundary.
 Sharp encoded each crop as WebP at quality 90. The renderer adds the site's mark and type separately.
@@ -24,7 +36,7 @@ The social typefaces have separate [Instrument Sans](../public/fonts/Instrument-
 
 Each study has two original prints, except RLGP and Linear GP, which have one.
 All six came from OpenAI image generation at 1774 × 887 pixels. No third-party image was supplied.
-The hashes identify the generated originals before resizing. The originals are kept outside this repository.
+The hashes identify the generated originals before resizing. The originals are in [originals/research](originals/research).
 
 | Study | Academia card, under [src/assets/research](../src/assets/research) | Sharing cover and study page, under [src/assets/social](../src/assets/social) |
 | --- | --- | --- |
@@ -33,11 +45,25 @@ The hashes identify the generated originals before resizing. The originals are k
 | `md-classifier` | `b05248bd42f691c115ca5ec0fea0bbfe60c622595ba5ac89d46132a505ad2b97` | `6b90c8d9b8809bf2e5ad2d5cc09e394f8b9a3b691be22753278b60814dedf9f3` |
 | `lepus-classifier` | `438f6b40cc80007b2835c7bda5318f7844d3c693505bcf3b64bd7a6fc14bbc3e` | `2f43182e52afa2467089250384c77594bf5c38f008a194753cd5c7967f92dfa9` |
 
+## Blog cover illustrations
+
+The blog covers came from six OpenAI images. Four hold three stacked panels at 1024 × 1536 pixels. Two hold one picture at 1774 × 887.
+Two panels are not on the site. They are kept here for later use.
+
+| Original | Pictures, top to bottom | SHA-256 |
+| --- | --- | --- |
+| [sh-rag-welcome.png](originals/covers/sh-rag-welcome.png) | `sh`, `rag-is-immortal`, `welcome` | `3159421eeccb9a33774fe4b021002c83d5edcc0cf5085a0cc7336b32dd4e783b` |
+| [critical-thinking-people-langchain.png](originals/covers/critical-thinking-people-langchain.png) | `critical-thinking`, `people-not-ai`, `langchain-dissection` | `35454cee2aa92a945dc496996cf770bf6783c00fad8ad9e982e52b71eb50af91` |
+| [durable-evals-railway.png](originals/covers/durable-evals-railway.png) | `durable-agent-workflows-are-just-data-pipelines`, `how-to-trust-evals`, unused mountain railway | `e033917fb086651fc60012fab05384de5d9b75830ca8ca543dcdbd0af9047ac7` |
+| [cache-fidelity-birds.png](originals/covers/cache-fidelity-birds.png) | `router-cache`, `router-fidelity`, unused first version of the birds | `1e7af1feca1147466521e95900c1b7b0ad1dc8fb561f3c6b4a26502b546d192f` |
+| [untangling-a-router.png](originals/covers/untangling-a-router.png) | `untangling-a-router` | `e0509ca331b72659343c00efd97f68ae611b17ecc10c42a205c407883f29513e` |
+| [router-variation.png](originals/covers/router-variation.png) | `router-variation` | `8d4b3d7a2a7ab061c97a1e94828de670888b9d07921ebbee1aeaedb086decc0d` |
+
 ## Moving layers
 
 The files in [src/assets/motion](../src/assets/motion) come from prints already listed here. No new artwork was generated.
 [prepare-layers.py](motion/prepare-layers.py) makes all of them. It reads the wave originals in [design/splash/source](splash/source)
-and the 1024 × 1536 section image whose SHA-256 is above.
+and the section image, [sections.png](originals/covers/sections.png).
 
 | Layer | Contents |
 | --- | --- |
@@ -55,7 +81,8 @@ No third-party image or screenshot was supplied. The site itself uses its existi
 Each source measured 1254 × 1254 pixels. The first four used two columns and four rows.
 The last used one column and two rows. Each crop omits four pixels along every edge.
 Sharp limited the width to 940 pixels and encoded WebP at quality 85.
-These hashes identify the original sheets before cropping. The filenames below omit the WebP extension.
+These hashes identify the original sheets before cropping. The rows match `sheet-1.png` to `sheet-5.png` in
+[originals/projects](originals/projects), in order. The filenames below omit the WebP extension.
 
 | Panels in reading order | Source SHA-256 |
 | --- | --- |
