@@ -27,8 +27,13 @@ The [reference guide](../../skills/blog-thumbnails/references/art-direction.md) 
 
 The three [section prints](../artwork-sources.md) share the cover typography and give each collection a distinct subject.
 A quill introduces writing, an exploded assembly introduces software, and a car climbing a hill introduces the honours experiment.
-Use the existing wave prints for Home and About. Individual project cards can borrow a related section print.
-Choose by subject and check the title against its background at feed size.
+Use the existing wave prints for Home and About.
+
+Each project uses its own picture from [src/assets/project-art](../../src/assets/project-art). Its subject sits on the left,
+so the renderer moves the picture to the right half and fades its edge into the picture's most common color.
+It picks cream or ink lettering and adjusts that color until the contrast reaches 7 to 1. The grain comes from the Academia print.
+Set a later starting point in `from` in [blogCards.ts](../../src/lib/blogCards.ts) when the crop hides the subject.
+A project without a picture borrows the Projects print. Linear GP keeps the study print described below.
 
 ## Rendering contract
 

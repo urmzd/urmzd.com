@@ -36,7 +36,8 @@ const personSchema = {
 // Version generated thumbnails so clients can fetch updates to immutable images.
 function getOgImagePath(pathname: string): string {
   const slug = pathname.split('/').filter(Boolean).at(-1) ?? 'index';
-  const customCover = ['rlgp-thesis', 'linear-gp', 'md-classifier', 'lepus-classifier'].includes(slug);
+  const customCover =
+    ['rlgp-thesis', 'linear-gp', 'md-classifier', 'lepus-classifier'].includes(slug) || /^\/projects\/./.test(pathname);
   return `/og/${slug}.png?v=${customCover || (pathname.startsWith('/blog/') && slug !== 'blog') ? 4 : 3}`;
 }
 

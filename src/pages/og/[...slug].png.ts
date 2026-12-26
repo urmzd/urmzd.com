@@ -4,7 +4,14 @@ import { join } from 'node:path';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import satori from 'satori';
 import { guideFor } from '@/data/projectGuides';
-import { blogFonts, type Cover, covers, printCover, siteCover } from '@/lib/blogCards';
+import {
+  blogFonts,
+  type Cover,
+  covers,
+  printCover,
+  projectCover,
+  siteCover,
+} from '@/lib/blogCards';
 import { getPortfolio } from '@/lib/llmsContent';
 import { postPath } from '@/lib/postPath';
 
@@ -105,7 +112,10 @@ function coverCopy({ lines, size, color, lift = 0 }: Cover): Node {
 
 export const GET: APIRoute = async ({ props }) => {
   const { postId, title, slug } = props;
-  const cover = postId && Object.hasOwn(covers, postId) ? covers[postId] : siteCover(slug, title);
+  const cover =
+    postId && Object.hasOwn(covers, postId)
+      ? covers[postId]
+      : ((await projectCover(slug, title)) ?? siteCover(slug, title));
   const svg = await satori(coverCopy(cover), { width, height, fonts: blogFonts });
   const png = await printCover(postId ?? slug, Buffer.from(svg), cover);
 
