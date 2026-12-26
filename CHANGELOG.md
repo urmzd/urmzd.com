@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.35.1 -->
+## 0.35.1 (2026-12-26)
+
+### Bug Fixes
+
+- **home**: quote Mary Oliver exactly (#81) ([a740ed9](https://github.com/urmzd/urmzd.com/commit/a740ed9ab259a7346d0c11e64c48f54e39e35641))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.35.0...v0.35.1)
+
+
 <!-- sr:release 0.35.0 -->
 ## 0.35.0 (2026-12-25)
 

@@ -66,6 +66,6 @@
     "preview": "astro preview"
   },
   "type": "module",
-  "version": "0.35.0",
+  "version": "0.35.1",
   "packageManager": "pnpm@11.6.0"
 }
