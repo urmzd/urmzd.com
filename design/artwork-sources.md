@@ -33,6 +33,19 @@ The hashes identify the generated originals before resizing. The originals are k
 | `md-classifier` | `b05248bd42f691c115ca5ec0fea0bbfe60c622595ba5ac89d46132a505ad2b97` | `6b90c8d9b8809bf2e5ad2d5cc09e394f8b9a3b691be22753278b60814dedf9f3` |
 | `lepus-classifier` | `438f6b40cc80007b2835c7bda5318f7844d3c693505bcf3b64bd7a6fc14bbc3e` | `2f43182e52afa2467089250384c77594bf5c38f008a194753cd5c7967f92dfa9` |
 
+## Moving layers
+
+The files in [src/assets/motion](../src/assets/motion) come from prints already listed here. No new artwork was generated.
+[prepare-layers.py](motion/prepare-layers.py) makes all of them. It reads the wave originals in [design/splash/source](splash/source)
+and the 1024 × 1536 section image whose SHA-256 is above.
+
+| Layer | Contents |
+| --- | --- |
+| `sea-*` | The wave without its loose spray. The script repairs the paper behind each drop. |
+| `spray-*`, `spray.json` | The original drops in one strip, with their positions in the print |
+| `swell*` | How far each area may move |
+| `mountain-hill`, `mountain-car`, `mountain-flag`, `ridge.json` | The MountainCar print in three layers, with the height of the slope |
+
 ## Project illustrations
 
 The [project covers](../src/assets/project-art) came from five text prompts to OpenAI image generation.
