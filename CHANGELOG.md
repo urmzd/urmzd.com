@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.38.0 -->
+## 0.38.0 (2026-12-30)
+
+### Features
+
+- **blog**: list subposts under their guide (#85) ([b3ead6b](https://github.com/urmzd/urmzd.com/commit/b3ead6bec30f5f5646681781de73d04451205245))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.37.0...v0.38.0)
+
+
 <!-- sr:release 0.37.0 -->
 ## 0.37.0 (2026-12-26)
 
