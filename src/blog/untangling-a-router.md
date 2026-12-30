@@ -16,23 +16,11 @@ draft: false
 codename: route
 ---
 
-Suppose you and I use the exact same model for every request we make. Neither of us has any intention of switching models.
+Not all routers are equal. Each of them has tradeoffs, so learn what works and understand what it does.
 
-How much routing do you think we're doing?
+Everyone is talking about routing, often referring solely to model routing. But do they really understand what it means to host and serve a model, and then build a layer on top of it?
 
-I can pick an agent, have it delegate part of the work to another agent, send both of their requests through a gateway that selects a provider and have that provider distribute the work across several deployments. I can do all of that without changing the model once.
-
-You might call a single provider directly and let them decide where to run your requests.
-
-If you looked at which models we selected, you'd conclude that neither of us was doing any routing.
-
-Model routing is all the rage now — OpenRouter, Ramp's Router and even Requesty. It's an expanding market, and most of these companies are trying to solve some variation of the same problem.
-
-> Given my request, can you find the optimal tradeoff between cost, quality and latency that allows me to complete my task?
-
-What I think we underestimate is how many layers have to work together to answer that question. At each layer, somebody has a choice to make, a limited view of what's going on and their own idea of what constitutes a good decision.
-
-I'd like to untangle a few of those choices.
+Routing isn't just one layer pointing to a different AI. That might have been the case in a deterministic world (and even then, you might have ordering, data and so on to deal with). Now it's a whole different game.
 
 ## What are we routing?
 

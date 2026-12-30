@@ -3,6 +3,7 @@
 import { X } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
+import SubpostList, { type Subpost } from './SubpostList';
 
 interface BlogPost {
   id: string;
@@ -13,6 +14,7 @@ interface BlogPost {
   readTime?: string;
   tags?: string[];
   draft?: boolean;
+  subposts?: (Subpost & { tags: string[] })[];
 }
 
 interface BlogSearchProps {
@@ -50,7 +52,12 @@ export default function BlogSearch({ posts, initialLayout }: BlogSearchProps) {
   }, []);
 
   const filteredPosts = useMemo(
-    () => (activeTag ? posts.filter((p) => p.tags?.includes(activeTag)) : posts),
+    () =>
+      activeTag
+        ? posts.filter((p) =>
+            [p, ...(p.subposts ?? [])].some(({ tags }) => tags?.includes(activeTag)),
+          )
+        : posts,
     [posts, activeTag],
   );
 
@@ -95,7 +102,7 @@ export default function BlogSearch({ posts, initialLayout }: BlogSearchProps) {
           <ul className="blog-list" data-layout={layout}>
             {filteredPosts.map((post, index) => (
               <li key={post.id} className="min-w-0">
-                <a href={`/blog/${post.id}`} className="blog-entry glass-card">
+                <article className="blog-entry glass-card">
                   {post.cover && <BlogArt src={post.cover} eager={index < 3} />}
                   <div className="blog-copy">
                     <div className="blog-meta">
@@ -117,7 +124,11 @@ export default function BlogSearch({ posts, initialLayout }: BlogSearchProps) {
                         <span className="glass-pill rounded-full px-2 py-0.5 text-xs">Draft</span>
                       )}
                     </div>
-                    <h2>{post.title}</h2>
+                    <h2>
+                      <a href={`/blog/${post.id}`} className="blog-link">
+                        {post.title}
+                      </a>
+                    </h2>
                     <p>{post.description}</p>
                     {!!post.tags?.length && (
                       <div className="blog-tags">
@@ -126,8 +137,15 @@ export default function BlogSearch({ posts, initialLayout }: BlogSearchProps) {
                         ))}
                       </div>
                     )}
+                    {!!post.subposts?.length && (
+                      <SubpostList
+                        guideId={post.id}
+                        posts={post.subposts}
+                        className="relative mt-2"
+                      />
+                    )}
                   </div>
-                </a>
+                </article>
               </li>
             ))}
           </ul>

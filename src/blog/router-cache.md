@@ -3,7 +3,7 @@ title: What Are We Actually Caching?
 description: Follow a prefix through attention, KV memory, transfer and the time it takes to get an answer.
 pubDate: 2026-12-20
 tags: [tech, ai, inference]
-draft: true
+draft: false
 companionOf: untangling-a-router
 ---
 

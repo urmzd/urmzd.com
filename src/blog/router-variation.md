@@ -3,7 +3,7 @@ title: What Variation Am I Actually Measuring?
 description: Separate uncertainty in a pass rate from variation within and between routes, then check what the verifier rewards.
 pubDate: 2026-12-20
 tags: [tech, ai, evals]
-draft: true
+draft: false
 companionOf: untangling-a-router
 ---
 
