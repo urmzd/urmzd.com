@@ -33,14 +33,14 @@ Thanks for your interest in contributing to urmzd.com! This guide covers the wor
    pnpm run lint
    pnpm run format
    ```
-   A pre-commit hook (Husky + lint-staged) runs these automatically on staged files.
+   No hook runs these for you, and CI checks both.
 
 ## Code Style
 
 [Biome](https://biomejs.dev) handles both linting and formatting — no separate Prettier/ESLint config needed.
 
 - Run `pnpm run format` to format and `pnpm run lint` to lint.
-- The pre-commit hook enforces this automatically, so CI failures from style issues should be rare.
+- CI runs `lint` and `format:check`.
 - Follow existing patterns in the codebase for component structure and naming.
 
 ## Commit Conventions

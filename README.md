@@ -1,7 +1,7 @@
 <p align="center">
   <h1 align="center">urmzd.com</h1>
   <p align="center">
-    Personal website, blog, and research portfolio built with Astro, React, and Three.js.
+    Personal website, blog, and research portfolio built with Astro and React.
     <br /><br />
     <a href="https://urmzd.com">Visit</a>
     &middot;
@@ -20,9 +20,9 @@
 ## Features
 
 - **Blog** posts in MDX with interactive components, KaTeX math, and citations
-- **Research** showcase with paper links, tech stacks, and demo galleries
+- **Research** showcase with paper and source links
 - **Projects** portfolio with live descriptions synced from GitHub
-- **3D plexus background** via React Three Fiber
+- **Animated woodblock-print homepage** with a pause control
 - **Glassmorphism UI** with Tailwind CSS v4
 - **Dynamic OG images** generated with Satori
 - **RSS feed**, sitemap, and search with fuzzy matching

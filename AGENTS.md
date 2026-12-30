@@ -4,7 +4,7 @@ Instructions for AI agents working on this repository.
 
 ## Project overview
 
-Personal website and blog at [urmzd.com](https://urmzd.com). Built with Astro, React islands, Tailwind CSS v4, and Three.js. Author blog posts as Markdown in Obsidian Blog.
+Personal website and blog at [urmzd.com](https://urmzd.com). Built with Astro, React islands, and Tailwind CSS v4. Author blog posts as Markdown in Obsidian Blog.
 
 ## Architecture
 
@@ -14,7 +14,7 @@ src/
   components/     # React (.tsx) and Astro (.astro) components
   layouts/        # BaseLayout.astro — single layout wrapping all pages
   blog/           # Guarded Markdown exports from Obsidian Blog
-  data/           # Static data: projects.ts, socialLinks.ts, imageCredits.ts, research.ts, welcomeTimeline.tsx, scriptMappings.ts
+  data/           # Static data: imageCredits.ts, navItems.ts, projectCategories.ts, projectGuides.ts, scriptMappings.ts, socialLinks.ts, welcomeTimeline.tsx
   hooks/          # React hooks (useScrollDirection, useReducedMotion, useSimulatedPulse, useTextScramble)
   lib/            # Utilities (i18n, readTime, search, utils, mdxToMarkdown, enhanceCodeBlocks)
   styles/         # global.css (Tailwind v4)
@@ -22,7 +22,7 @@ src/
 public/
   images/         # Static images (welcome timeline, logos)
   projects/       # Project demo assets organized by slug
-  fonts/          # Inter fonts for OG image generation
+  fonts/          # Web fonts
   icons/          # PWA icons
 ```
 
@@ -41,7 +41,7 @@ public/
 - **Card content integrity:** All card content — including tags, metadata, and secondary links — must be inside the card container (the `<a>` or wrapping element with `glass-card` / `project-card`). Never render card-related content as a sibling outside the card. Use `event.stopPropagation()` on nested interactive elements (e.g., tag links) to prevent them from triggering the parent card's navigation.
 - **No content-visibility on cards:** Do not use `content-visibility: auto` or `contain-intrinsic-size` on card elements. These cause layout instability when actual content height differs from the estimated intrinsic size.
 - **Linting:** Biome handles lint and format. Run `pnpm run lint` and `pnpm run format:check` before committing.
-- **Pre-commit:** Husky + lint-staged runs Biome on staged files.
+- **Git hooks:** `.githooks/` holds only a `commit-msg` hook. No hook runs Biome.
 
 ## Available components
 
@@ -76,7 +76,7 @@ Import individually or via barrel export from `../components`:
 | Component | Purpose |
 |-----------|---------|
 | `Hero` | Landing page hero section |
-| `LandingExperience` | Three.js plexus background + landing |
+| `LandingExperience` | Homepage print, identity and social links |
 | `WelcomeTimeline` | About page timeline |
 | `TimelineImage` | Image with credit overlay (used in timeline) |
 | `AutoHideHeader` | Scroll-responsive header |
@@ -87,9 +87,6 @@ Import individually or via barrel export from `../components`:
 | `CodeBlockEnhancer` | Adds copy buttons to code blocks |
 | `HeadingLinkEnhancer` | Adds anchor links to headings |
 | `ProjectCard` / `ProjectHero` | Project listing and detail pages |
-| `FeatureGrid` / `TechStackGrid` | Project detail page grids |
-| `TerminalDemo` / `ImageShowcase` | Project demo renderers |
-| `ResearchCard` / `ResearchHero` | Research page components |
 | `BlogSearch` | Blog search with fuzzy matching |
 | `SocialDock` / `SocialLinksGrid` | Social links display |
 | `ShareButton` / `CopyMarkdownButton` | Post sharing utilities |
@@ -113,7 +110,7 @@ Import individually or via barrel export from `../components`:
 | `placeholders-and-vanish-input` | Animated search input |
 | `aurora-background` | Aurora gradient background |
 | `background-lines` | Animated background lines |
-| `plexus-background` | Three.js plexus network (+ `plexus-webgl/` subdir) |
+| `plexus-background` | Three.js plexus network (+ `plexus-webgl/` subdir). No page uses it |
 
 ## Content rules
 
@@ -193,8 +190,8 @@ import References from '../components/References';
 - **Image format:** WebP for photos, SVG for charts/icons, PNG for screenshots with text.
 - **Image credits:** Any third-party image must have a corresponding entry in `src/data/imageCredits.ts` with photographer name and URL.
 - **YouTube embeds:** Use the `YouTubeEmbed` component with a valid video ID.
-- **Project demos:** Referenced in `src/data/projects.ts` — images go in `public/projects/<slug>/`.
-- **OG images:** Auto-generated via Satori at `src/pages/og/[...slug].png.ts`. Uses Inter fonts from `public/fonts/`.
+- **Project guides:** Written in `src/data/projectGuides.ts`. Card artwork goes in `src/assets/project-art/<slug>.webp`.
+- **OG images:** Auto-generated via Satori at `src/pages/og/[...slug].png.ts`. Uses the Instrument fonts in `src/assets/social/` (loaded by `src/lib/blogCards.ts`).
 
 ## Reposts
 
