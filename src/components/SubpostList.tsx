@@ -22,7 +22,7 @@ export default function SubpostList({ guideId, posts, className }: SubpostListPr
       </div>
       <ul
         aria-labelledby={labelId}
-        className="grid grid-cols-[minmax(0,max-content)_auto] justify-start gap-x-4"
+        className="mt-2 grid grid-cols-[minmax(0,max-content)_auto] justify-start gap-x-4"
       >
         {posts.map((post) => (
           <li key={post.id} className="col-span-2 grid grid-cols-subgrid items-center">
