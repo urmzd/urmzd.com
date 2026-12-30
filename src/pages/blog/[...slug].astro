@@ -5,6 +5,8 @@ import RelatedPosts from '@/components/RelatedPosts.astro';
 import { getCollection, render } from 'astro:content';
 import { calculateReadTime } from '@/lib/readTime';
 import { postPath } from '@/lib/postPath';
+import { subpostsOf, topLevelPosts } from '@/lib/subposts';
+import SubpostList from '@/components/SubpostList';
 import CodeBlockEnhancer from '@/components/CodeBlockEnhancer';
 import MermaidRenderer from '@/components/MermaidRenderer';
 import HeadingLinkEnhancer from '@/components/HeadingLinkEnhancer';
@@ -34,6 +36,12 @@ const parent = post.data.companionOf;
 const guide = parent && allPosts.find((entry: typeof post) => entry.id === parent.id);
 // Only articles using these figure assets and their companions need the viewer.
 const enhanceFigures = [post, guide].some(item => item?.body?.includes('/router-figures/'));
+// A draft guide previews its draft subposts. A published guide lists only published ones.
+const subposts = subpostsOf(post, post.data.draft ? allPosts : publishedPosts).map((entry) => ({
+  id: postPath(entry),
+  title: entry.data.title,
+  readTime: calculateReadTime(entry.body || '').text,
+}));
 const resume = guide && `/blog/${postPath(guide)}/#${post.id}`;
 
 ---
@@ -68,6 +76,7 @@ const resume = guide && `/blog/${postPath(guide)}/#${post.id}`;
   >
     <Fragment slot="before-content">
       {resume && <a class="resume-guide" href={resume}>← Return to {guide.data.title}</a>}
+      <SubpostList guideId={post.id} posts={subposts} className="mb-6" />
       {showTOC && (
         <MobileTOC client:load headings={tocHeadings} />
       )}
@@ -80,7 +89,7 @@ const resume = guide && `/blog/${postPath(guide)}/#${post.id}`;
       <RelatedPosts
         currentId={post.id}
         currentTags={post.data.tags}
-        posts={publishedPosts}
+        posts={topLevelPosts(publishedPosts)}
         basePath="/blog"
       />
     </div>

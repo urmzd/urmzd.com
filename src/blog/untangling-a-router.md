@@ -16,23 +16,11 @@ draft: false
 codename: route
 ---
 
-Suppose you and I use the exact same model for every request we make. Neither of us has any intention of switching models.
+Not all routers are equal. Each of them has tradeoffs, so learn what works and understand what it does.
 
-How much routing do you think we're doing?
+Everyone is talking about routing, often referring solely to model routing. But do they really understand what it means to host and serve a model, and then build a layer on top of it?
 
-I can pick an agent, have it delegate part of the work to another agent, send both of their requests through a gateway that selects a provider and have that provider distribute the work across several deployments. I can do all of that without changing the model once.
-
-You might call a single provider directly and let them decide where to run your requests.
-
-If you looked at which models we selected, you'd conclude that neither of us was doing any routing.
-
-Model routing is all the rage now — OpenRouter, Ramp's Router and even Requesty. It's an expanding market, and most of these companies are trying to solve some variation of the same problem.
-
-> Given my request, can you find the optimal tradeoff between cost, quality and latency that allows me to complete my task?
-
-What I think we underestimate is how many layers have to work together to answer that question. At each layer, somebody has a choice to make, a limited view of what's going on and their own idea of what constitutes a good decision.
-
-I'd like to untangle a few of those choices.
+Routing isn't just one layer pointing to a different AI. That might have been the case in a deterministic world (and even then, you might have ordering, data and so on to deal with). Now it's a whole different game.
 
 ## What are we routing?
 
@@ -867,7 +855,7 @@ Giving that preference a weight of 0.3 in a scoring function doesn't make it any
 
 ## How much routing do you want to do?
 
-I'd go back to the first question. If you and I never switch models, how much routing are we doing?
+Suppose you and I never switch models. How much routing are we still doing?
 
 Enough that we could use the same model, pay the same price per token and give our users two entirely different experiences.
 
@@ -885,6 +873,6 @@ But I don't necessarily want to optimize every decision at every layer. Some dec
 
 I'd start with a configuration that works, identify where it falls short and ask which additional decision could actually improve it. I'd account for the cost of making that decision, the cost of changing my mind and the cost of continuing to establish that it works as the system evolves.
 
-I started by asking how much routing you think we're doing, even when we never change models. Hopefully, by now, you have a better appreciation of just how many variables are involved in completing any given task. There are more decisions you could make, more things you could optimize and more things you could own. But I'd argue that none of those are particularly interesting in isolation. What matters is the kind of service you're trying to provide to the people using your product.
+I started by saying that not all routers are equal. Hopefully, by now, you have a better appreciation of just how many variables are involved in completing any given task. There are more decisions you could make, more things you could optimize and more things you could own. But I'd argue that none of those are particularly interesting in isolation. What matters is the kind of service you're trying to provide to the people using your product.
 
 **Given all these variables, what tradeoffs are you willing to make to deliver the experience you want for your end users?**

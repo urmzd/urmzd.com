@@ -6,12 +6,13 @@ import BlogSearch from '@/components/BlogSearch';
 import { getCollection } from 'astro:content';
 import { calculateReadTime } from '@/lib/readTime';
 import { postPath } from '@/lib/postPath';
+import { subpostsOf, topLevelPosts } from '@/lib/subposts';
 
 // Only the owner can change the built layout. Unknown values keep faded rows.
 const layout = import.meta.env.BLOG_LAYOUT === 'grid' ? 'grid' : 'faded';
 // Drafts stay out of the production index, including the hydrated props.
 const allPosts = await getCollection('blog', ({ data }) => import.meta.env.DEV || data.draft !== true);
-const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const sortedPosts = topLevelPosts(allPosts).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/social/*.webp');
 const blogPosts = await Promise.all(sortedPosts.map(async (post) => {
@@ -26,6 +27,12 @@ const blogPosts = await Promise.all(sortedPosts.map(async (post) => {
     readTime: calculateReadTime(post.body || '').text,
     tags: post.data.tags,
     draft: post.data.draft ?? false,
+    subposts: subpostsOf(post, allPosts).map((subpost) => ({
+      id: postPath(subpost),
+      title: subpost.data.title,
+      readTime: calculateReadTime(subpost.body || '').text,
+      tags: subpost.data.tags,
+    })),
   };
 }));
 ---
@@ -57,8 +64,11 @@ const blogPosts = await Promise.all(sortedPosts.map(async (post) => {
     overflow-wrap: anywhere;
   }
 
-  .blog-entry:hover { border-color: var(--link); }
-  .blog-entry:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  /* The title link covers the card. Subposts sit above it with their own links. */
+  .blog-link::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
+  .blog-entry:has(.blog-link:hover) { border-color: var(--link); }
+  .blog-entry:has(.blog-link:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+  .blog-entry .blog-link:focus-visible { outline: none; }
   .blog-art { width: 100%; aspect-ratio: 2; object-fit: cover; object-position: 80% center; }
   .blog-copy { display: flex; flex: 1; flex-direction: column; gap: .65rem; padding: 1.35rem; }
   .blog-copy h2 { font-size: 1.45rem; font-weight: 660; line-height: 1.17; letter-spacing: -.035em; }

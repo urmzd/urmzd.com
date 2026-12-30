@@ -38,6 +38,7 @@ Never infer consent to publish from a note edit.
 5. Add `companionOf: sample-guide` to each companion. Use the parent ID, even when the preview uses a codename.
 6. Give each parent reference the companion ID as its HTML anchor. Link to the companion's site route. The template builds return links.
 7. Check site links separately from Obsidian links. A lowercase letters-only codename replaces the slug only while draft is true.
+8. To publish a companion, publish its parent first. The site then lists it as a subpost of the parent, in the order of the parent's anchors.
 
 The exporter strips the vault-only visibility and notes properties. It preserves article text, draft and companionOf.
 The script handles Markdown only. Review attachments separately. Use a separate reviewed public image folder for each post.

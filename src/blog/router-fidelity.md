@@ -3,7 +3,7 @@ title: How Close Is the Same Model to Itself?
 description: Compare two deployments on the same prefix, work through KL divergence and separate numerical fidelity from task quality.
 pubDate: 2026-12-20
 tags: [tech, ai, inference]
-draft: true
+draft: false
 companionOf: untangling-a-router
 ---
 
