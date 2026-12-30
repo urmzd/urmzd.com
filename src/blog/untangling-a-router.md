@@ -855,7 +855,7 @@ Giving that preference a weight of 0.3 in a scoring function doesn't make it any
 
 ## How much routing do you want to do?
 
-I'd go back to the first question. If you and I never switch models, how much routing are we doing?
+Suppose you and I never switch models. How much routing are we still doing?
 
 Enough that we could use the same model, pay the same price per token and give our users two entirely different experiences.
 
@@ -873,6 +873,6 @@ But I don't necessarily want to optimize every decision at every layer. Some dec
 
 I'd start with a configuration that works, identify where it falls short and ask which additional decision could actually improve it. I'd account for the cost of making that decision, the cost of changing my mind and the cost of continuing to establish that it works as the system evolves.
 
-I started by asking how much routing you think we're doing, even when we never change models. Hopefully, by now, you have a better appreciation of just how many variables are involved in completing any given task. There are more decisions you could make, more things you could optimize and more things you could own. But I'd argue that none of those are particularly interesting in isolation. What matters is the kind of service you're trying to provide to the people using your product.
+I started by saying that not all routers are equal. Hopefully, by now, you have a better appreciation of just how many variables are involved in completing any given task. There are more decisions you could make, more things you could optimize and more things you could own. But I'd argue that none of those are particularly interesting in isolation. What matters is the kind of service you're trying to provide to the people using your product.
 
 **Given all these variables, what tradeoffs are you willing to make to deliver the experience you want for your end users?**
