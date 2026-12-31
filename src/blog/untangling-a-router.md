@@ -21,17 +21,15 @@ Routing isn't just one layer pointing to a different AI. That *might* have been 
 
 ## What are we routing?
 
-Let's start with three things we tend to use interchangeably in conversation.
+Let's start with definitions.
 
-1. **Task**: what you'd like to accomplish. 
-2. **Inference Request**: a call to a model in the process of accomplishing it. 
+1. **Task**: what you'd like to accomplish.
+2. **Inference Request**: a call to a model in the process of accomplishing it.
 3. **Token**: a unit the model processes or generates, and often the unit you're billed for.
-
-At a high level, a language model takes a sequence of tokens and produces a probability distribution over what the next token might be. The software running it selects a token according to a decoding strategy, adds it to the sequence and repeats the process.
-
-A **model provider** makes that computation available to you. You can pick a particular version of Claude, for example, and still have a choice between accessing it directly through Anthropic or through Amazon Bedrock.
-
-A **gateway** gives your application an entry point to one or more providers. **Routing** is the decision about where to send the work. You can make that decision in your application, delegate it to a gateway or split it between the two.
+4. **LLM**: a model, usually built on transformers, that takes a sequence of tokens and produces a probability distribution over what the next token might be. The software running it selects a token according to a decoding strategy, adds it to the sequence and repeats the process.
+5. **Provider**: a company that makes that computation available to you. You can pick a particular version of Claude, for example, and still have a choice between accessing it directly through Anthropic or through Amazon Bedrock.
+6. **Gateway**: an entry point to one or more providers.
+7. **Routing**: the decision about where to send the work. You can make that decision in your application, delegate it to a gateway or split it between the two.
 
 Here's how little you need to get started.
 
@@ -305,12 +303,12 @@ I'd establish those distinctions before assigning weights to anything. Otherwise
 
 Let's put the agent back into the application.
 
-1. **Agent**: might choose what to do next, including whether to delegate to another agent.
+1. **Agent**: the part of the system that chooses what to do next, including whether to delegate to another agent.
 2. **Harness**: the software that runs the agent. It controls which tools are available, executes permitted actions and assembles the context for the next inference request.
-3. **Orchestrator**: can assign work to several specialists and collect their results.
-4. **Specialist**: can hand work directly to another agent.
+3. **Orchestrator**: an agent that assigns work to several specialists and collects their results. It's also called a supervisor.
+4. **Specialist**: an agent that takes on part of the work, and can hand it directly to another agent. It's also called a subagent.
 
-You can also have a single agent do the whole thing. Whether those agents share a model is a separate decision.
+An orchestrator with specialists is just one of many agent patterns. A single agent can do the whole thing, or several can coordinate through a shared message board. Whether those agents share a model is a separate decision.
 
 ```mermaid
 flowchart TD
