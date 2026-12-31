@@ -13,13 +13,23 @@ Those questions have different answers, even when the number on my dashboard doe
 
 ## How precisely did I measure the pass rate?
 
-For a sense of scale, suppose I observe 90% success over 100 independent, representative trials. A rough standard error for the observed success rate is:
+Let's get a sense of scale.
+
+**Assume:**
+
+- $n=100$ independent, representative trials
+- $\hat p=0.9$, the success rate I observe
+- An illustrative five cents per trial
+
+**Then** a rough standard error for the observed success rate is:
 
 $$
 \mathrm{SE}=\sqrt{\frac{\hat p(1-\hat p)}{n}}=\sqrt{\frac{0.9\times0.1}{100}}=0.03
 $$
 
-A rough normal-approximation 95% interval is therefore $90\% \pm 5.9$ percentage points. With 1,000 trials at the same observed rate, the margin falls to about 1.9 points. At an illustrative five cents per trial, I've gone from \$5 to \$50 for one configuration. That's before comparing candidates, paying reviewers or repeating the exercise under different load and cache conditions. For real comparisons I'd prefer paired tasks, suitable confidence intervals and methods that account for correlated repetitions; these numbers are just an intuition for the cost of precision.
+A rough normal-approximation 95% interval is $90\% \pm 5.9$ percentage points.
+
+**So** a tighter estimate costs me. With 1,000 trials at the same observed rate, the margin falls to about 1.9 points, and I've gone from \$5 to \$50 for one configuration. That's before comparing candidates, paying reviewers or repeating the exercise under different load and cache conditions. For real comparisons I'd prefer paired tasks, suitable confidence intervals and methods that account for correlated repetitions; these numbers are just an intuition for the cost of precision.
 
 ## Where does the variation come from?
 
@@ -36,7 +46,14 @@ The first term describes variation within routes; the second describes variation
 
 ## What does an 80% pass rate hide?
 
-Suppose I run two routes on the same representative mix of tasks, with equal probability of selecting either route. One passes 90% and the other 70%. For a binary pass indicator, the within-route and between-route variances are:
+**Assume:**
+
+- Two routes run the same representative mix of tasks
+- I'm equally likely to select either route
+- One passes 90% of the tasks and the other passes 70%
+- Each result is a binary pass or fail
+
+**Then** the within-route and between-route variances are:
 
 $$
 \begin{aligned}
@@ -45,7 +62,7 @@ $$
 \end{aligned}
 $$
 
-The total is $0.16$, consistent with an overall pass rate of 80% and variance $0.8\times0.2$. These are illustrative population rates, not measured estimates.
+**So** the total is $0.16$, consistent with an overall pass rate of 80% and variance $0.8\times0.2$. These are illustrative population rates, not measured estimates.
 
 ## What should I repeat?
 

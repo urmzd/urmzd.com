@@ -112,7 +112,16 @@ I'd also check the separate input and output limits, image constraints and the p
 | Tools and formatting | Learned behavior and generation capabilities | Tool schemas, constrained decoding, parsers and streaming protocol |
 | Operations | Computational characteristics | Cache retention, throughput, regions, quotas and availability |
 
-Suppose a model supports images and a 128K context, but one endpoint accepts only text and caps the usable window at 32K. Another accepts images and exposes the larger window. These numbers are illustrative. If my task requires images or 60K tokens of context, the first route isn't simply a cheaper or slower alternative. It isn't eligible unless I'm willing to change the task representation, and I'd need to evaluate what that change costs me in quality.
+**Assume** these illustrative limits:
+
+- The model supports images and a 128K context
+- One endpoint accepts only text and caps the usable window at 32K
+- Another accepts images and exposes the larger window
+- My task requires images or 60K tokens of context
+
+**Then** the first route isn't simply a cheaper or slower alternative. It isn't eligible unless I'm willing to change the task representation.
+
+**So** I'd need to evaluate what that change costs me in quality.
 
 There are concrete differences even without changing providers. The [AWS GPT-6 Astra model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-astra.html) documents image input, but its Converse interface restricts where image blocks can appear and does not accept document blocks; the Responses interface offers a different way to submit files.
 
@@ -149,25 +158,54 @@ flowchart LR
 
 *Figure 4 — Prefix reuse. Teal: retained state; blue: new suffix; amber: recomputed state. Token counts are schematic.*
 
-For a conventional full-attention model, ignoring allocator overhead, the approximate KV memory for one sequence is:
+Let's work out the KV memory for one sequence, using an illustrative model.
+
+**Assume:**
+
+- Conventional full attention, ignoring allocator overhead
+- $L=32$ layers
+- $H_{\mathrm{KV}}=8$ KV heads
+- $d_h=128$, the head dimension
+- $b=2$ bytes per stored element
+- $n$ cached tokens
+
+**Then** the approximate KV memory is:
 
 $$
 S_{\mathrm{KV}}=2L\,H_{\mathrm{KV}}\,d_h\,b\,n
 $$
 
-The 2 accounts for keys and values; $L$ is the number of layers, $H_{\mathrm{KV}}$ the number of KV heads, $d_h$ the head dimension, $b$ bytes per stored element and $n$ the cached token count. Take an illustrative model with 32 layers, 8 KV heads, head dimension 128 and two-byte KV elements.
+The 2 accounts for keys and values. For each token, that's:
 
 $$
 2\times32\times8\times128\times2=131{,}072\ \text{bytes/token}
 $$
 
-That's 128 KiB per token. At 8,192 tokens, that's 1 GiB of KV state for one sequence. At 32,768 tokens, it's 4 GiB. These are aggregate logical sizes, not necessarily the memory on each GPU; sharding, shared prefixes, sliding-window attention, compression and other architectures change the calculation.
+**So** each token takes 128 KiB. At 8,192 tokens, that's 1 GiB of KV state for one sequence. At 32,768 tokens, it's 4 GiB.
 
-Now suppose I can move that 1 GiB cache at an effective 10 GiB/s. The payload transfer alone takes $1/10=0.1$ seconds. If recomputing it takes 400 ms, I have up to 300 ms of room for lookup, coordination and other transfer overhead before recomputing becomes preferable. If it takes only 60 ms to recompute, transferring it may be the wrong choice. All these timings are hypothetical.
+These are aggregate logical sizes, not necessarily the memory on each GPU; sharding, shared prefixes, sliding-window attention, compression and other architectures change the calculation.
+
+Now suppose I can move that cache instead of recomputing it. All these timings are hypothetical.
+
+**Assume:**
+
+- $S_{\mathrm{KV}}=1$ GiB of cache to move
+- $B_{\text{effective}}=10$ GiB/s
+- $T_{\text{setup}}$ covers lookup, coordination and other transfer overhead
+
+**Then:**
 
 $$
-T_{\text{transfer}}\approx T_{\text{setup}}+\frac{S_{\mathrm{KV}}}{B_{\text{effective}}}
+\begin{aligned}
+T_{\text{transfer}}&\approx T_{\text{setup}}+\frac{S_{\mathrm{KV}}}{B_{\text{effective}}} \\
+&= T_{\text{setup}}+0.1\ \text{s}
+\end{aligned}
 $$
+
+**So** the answer depends on how long recomputing takes:
+
+- If it takes 400 ms, I have up to 300 ms of room for setup before recomputing becomes preferable.
+- If it takes only 60 ms, transferring may be the wrong choice.
 
 Even a cache hit has a cost. And the provider has to decide whether that memory is better spent retaining my history or serving somebody else's request.
 
@@ -183,18 +221,9 @@ T_{\text{TTFT}} &\approx T_{\text{network}} + T_{\text{route}} \\
 \end{aligned}
 $$
 
-These terms describe a serial approximation; real systems can overlap work. Suppose I observe 30 ms of network time, 10 ms of routing, 40 ms of queueing and 20 ms for the first decode. A cold prefill taking 400 ms gives me 500 ms TTFT. A local cache lookup of 5 ms and remaining prefill of 80 ms give me 185 ms instead.
+These terms describe a serial approximation; real systems can overlap work. Let's compare a cold request with a local cache hit.
 
-If I generate 200 tokens at an average 20 ms between tokens, the approximate end-to-end inference times are:
-
-$$
-\begin{aligned}
-\text{Cold:}\quad &500 + 199 \times 20 = 4{,}480\,\text{ms} \\
-\text{Local hit:}\quad &185 + 199 \times 20 = 4{,}165\,\text{ms}
-\end{aligned}
-$$
-
-A 63% improvement in TTFT is only about a 7% improvement in this request's total latency. For an interactive application, I might still care quite a bit about those first 315 ms.
+**Assume** 200 generated tokens, an average 20 ms between tokens and these times to the first one:
 
 | Component (illustrative) | Cold | Local hit |
 | --- | ---: | ---: |
@@ -203,6 +232,19 @@ A 63% improvement in TTFT is only about a 7% improvement in this request's total
 | Prefill | 400 ms | 80 ms |
 | First decode | 20 ms | 20 ms |
 | TTFT | 500 ms | 185 ms |
+
+The first row is 30 ms of network time, 10 ms of routing and 40 ms of queueing.
+
+**Then** the approximate end-to-end inference times are:
+
+$$
+\begin{aligned}
+\text{Cold:}\quad &500 + 199 \times 20 = 4{,}480\,\text{ms} \\
+\text{Local hit:}\quad &185 + 199 \times 20 = 4{,}165\,\text{ms}
+\end{aligned}
+$$
+
+**So** a 63% improvement in TTFT is only about a 7% improvement in this request's total latency. For an interactive application, I might still care quite a bit about those first 315 ms.
 
 
 
@@ -236,13 +278,19 @@ This is why I don't think of a provider as just a price attached to a model. I'm
 
 I'd start by separating the billing unit from the outcome. What I want to know is the **cost per useful task** at a given quality threshold and within an acceptable amount of time.
 
-Suppose I spend \$100 attempting 100 tasks and 80 meet those requirements. I spent \$1.25 per useful result. The money I spent on the other 20 didn't magically make its way back into my account.
+**Assume:**
 
-Written out, if $c_i$ is the total cost of attempting task $i$ and $u_i$ is one when it meets my completion, quality and latency requirements and zero otherwise:
+- I spend \$100 attempting 100 tasks, and 80 meet those requirements
+- $c_i$ is the total cost of attempting task $i$
+- $u_i$ is one when task $i$ meets my completion, quality and latency requirements, and zero otherwise
+
+**Then:**
 
 $$
 C_{\text{useful}}=\frac{\sum_{i=1}^{N}c_i}{\sum_{i=1}^{N}u_i}=\frac{100}{80}=\$1.25
 $$
+
+**So** I spent \$1.25 per useful result. The money I spent on the other 20 didn't magically make its way back into my account.
 
 If nothing meets those requirements, I don't have a finite cost per useful result. And this is a measurement of the policy on a workload, not an intrinsic property of a model.
 
@@ -451,13 +499,27 @@ And who operates that engine? I could operate it myself on rented accelerators, 
 
 Figure 10 is another way to look at Figure 7. Rather than treating every dimension as independent, I'm interested in what choices become available after I've made a particular decision. If I choose a managed endpoint, the provider might restrict the engines and hardware I can use. If I choose to operate the engine myself, the model's architecture, license and the hardware I can get my hands on might restrict my choices instead.
 
-Let's say there are two eligible engines, $E_1$ and $E_2$. The first has three eligible operational arrangements, the second has two. Suppose those five arrangements expose respectively 2, 1, 3, 1 and 2 eligible configurations. I have $2+1+3+1+2=9$ candidate paths, not a Cartesian product of every option I've ever heard of. More generally, if $O(e)$ is the set of eligible operational arrangements for engine $e$, and $C(e,o)$ is the set of compatible configurations for that arrangement, the number of paths for this model is
+How many paths does that leave me? The numbers here are illustrative.
+
+**Assume:**
+
+- Two eligible engines, $E_1$ and $E_2$
+- $E_1$ has three eligible operational arrangements, which expose 2, 1 and 3 eligible configurations
+- $E_2$ has two, which expose 1 and 2
+- $O(e)$ is the set of eligible operational arrangements for engine $e$, and $C(e,o)$ is the set of compatible configurations for that arrangement
+
+**Then** the number of paths for this model is:
 
 $$
-N=\sum_{e\in E}\sum_{o\in O(e)} |C(e,o)|.
+\begin{aligned}
+N&=\sum_{e\in E}\sum_{o\in O(e)} |C(e,o)| \\
+&=2+1+3+1+2=9
+\end{aligned}
 $$
 
-These numbers are illustrative. The point isn't to enumerate all nine paths in production. It's to understand what I'm excluding and why. A path that doesn't expose image input or the context length I require isn't a candidate, irrespective of its price. A path that gives me the control I want but requires a team to maintain it might not be worth pursuing either.
+**So** I have nine candidate paths, not a Cartesian product of every option I've ever heard of.
+
+The point isn't to enumerate all nine paths in production. It's to understand what I'm excluding and why. A path that doesn't expose image input or the context length I require isn't a candidate, irrespective of its price. A path that gives me the control I want but requires a team to maintain it might not be worth pursuing either.
 
 I don't necessarily want the most open implementation, the most providers or the largest number of configurations. I want to pick the branches that make sense for the experience I'm trying to provide. And once I've picked them, I still need to establish whether they're actually any good.
 
@@ -477,22 +539,26 @@ For example, when computing softmax, I can subtract the largest logit from every
 
 So how do I compare the distributions? One thing I could measure is the Kullback–Leibler (KL) divergence. In plain language, it measures how much additional information I'd need, on average, to encode tokens drawn from my reference distribution if I used the candidate distribution instead. It penalizes a candidate for assigning too little probability to outcomes the reference considers likely. It isn't a comparison of the weight values themselves, nor is it a symmetric distance.
 
-Suppose $P$ is the next-token distribution from my reference deployment and $Q$ is the distribution from my candidate deployment. I'd evaluate both on the same prefix, with the same token vocabulary and compatible settings, preferably using the full distributions before sampling filters or temperature adjustments. Then
+**Assume:**
 
-$$
-D_{\mathrm{KL}}(P\parallel Q)=\sum_{v\in V}P(v)\ln\frac{P(v)}{Q(v)}.
-$$
+- $P$ is the next-token distribution from my reference deployment, and $Q$ is the distribution from my candidate deployment
+- Both use the same prefix, the same token vocabulary and compatible settings, preferably with the full distributions before sampling filters or temperature adjustments
+- There are only three possible tokens
+- $P=(0.60,0.30,0.10)$ and $Q=(0.55,0.35,0.10)$
 
-For example, suppose there are only three possible tokens. The reference assigns them probabilities $(0.60,0.30,0.10)$, and the candidate assigns them $(0.55,0.35,0.10)$. Using natural logarithms:
+**Then**, using natural logarithms:
 
 $$
 \begin{aligned}
-D_{\mathrm{KL}}(P\parallel Q)&=0.60\ln\frac{0.60}{0.55}\\
+D_{\mathrm{KL}}(P\parallel Q)&=\sum_{v\in V}P(v)\ln\frac{P(v)}{Q(v)}\\
+&=0.60\ln\frac{0.60}{0.55}\\
 &\quad + 0.30\ln\frac{0.30}{0.35}\\
 &\quad + 0.10\ln\frac{0.10}{0.10}\\
-&\approx 0.00596\ \text{nats}.
+&\approx 0.00596\ \text{nats}
 \end{aligned}
 $$
+
+**So** if I encoded the reference's tokens using the candidate's distribution, I'd need about 0.006 extra nats per token on this prefix.
 
 These are illustrative distributions, not measurements of any model or accelerator. KL is nonnegative and directional; it is zero for identical distributions, and can be infinite if the candidate assigns zero probability to a token with positive reference probability. I'd want to measure it across representative prefixes, not just one convenient example. If I compare different tokenizers or only receive the top few log probabilities from an API, I can't simply plug those into the equation and claim I've measured full-vocabulary KL. I might not have the necessary information at all.
 
@@ -552,13 +618,24 @@ And even within a single conversation, I might have several distinct prefixes, e
 
 *Figure 12 — Leaving and coming back. Hypothetical retention windows and routing trajectory. Shading indicates nominal eligibility, not guaranteed residency; the return to A is at hour 23.*
 
-Let's make the billing implications a little more tangible. Assume a hypothetical provider charges \$2 per million uncached input tokens, \$0.20 per million cached input tokens and \$8 per million output tokens. Ignore cache-write charges for now.
+Let's make the billing implications a little more tangible.
+
+**Assume** a hypothetical provider and one request:
+
+- $p_{\text{in}}=\$2$ per million uncached input tokens
+- $p_{\text{cache}}=\$0.20$ per million cached input tokens
+- $p_{\text{out}}=\$8$ per million output tokens
+- $n=10{,}000$ input tokens, of which $h=8{,}000$ are eligible cached tokens
+- $m=500$ output tokens
+- No cache-write charges for now
+
+**Then** the cost is:
 
 $$
 C=\frac{(n-h)p_{\text{in}}+hp_{\text{cache}}+mp_{\text{out}}}{10^6}
 $$
 
-For 10,000 input tokens, 8,000 eligible cached tokens and 500 output tokens, the costs are:
+On a hit and on a miss, that gives me:
 
 $$
 \begin{aligned}
@@ -568,6 +645,8 @@ C_{\text{miss}} &= \frac{10{,}000\times 2 + 500\times 8}{10^6} \\
 &= \$0.024
 \end{aligned}
 $$
+
+**So** the same request costs 2.5 times as much when it misses the cache.
 
 ```mermaid
 flowchart LR
@@ -583,7 +662,15 @@ flowchart LR
 
 *Figure 13 — Anatomy of the cached-input bill. Illustrative charges for one request, excluding cache writes.*
 
-But I don't necessarily know whether I'll hit. Figure 12 is a reminder that the history of each route matters. Let $q(t)$ be the probability that the compatible prefix is reusable after a gap of $t$ hours, including retention, eviction and placement. My expected bill under this simplified pricing model is:
+But I don't necessarily know whether I'll hit. Figure 12 is a reminder that the history of each route matters.
+
+**Assume:**
+
+- The same simplified pricing model
+- $q(t)$ is the probability that the compatible prefix is reusable after a gap of $t$ hours, including retention, eviction and placement
+- After 23 hours, that's 80% for route A and 0% for route B
+
+**Then** my expected bill is:
 
 $$
 E[C(t)]=q(t)C_{\text{hit}}+(1-q(t))C_{\text{miss}}
@@ -594,7 +681,9 @@ $$
 | A | 80% | \$0.01248 |
 | B | 0% | \$0.02400 |
 
-For A, that's $${0.8\times0.0096+0.2\times0.024 = \$0.01248}$$. B might have a shorter retention window. Neither probability is a measured provider guarantee. If A expires at 24 hours, its advantage may disappear at the next request. If reuse refreshes the expiry, the trajectory changes again. A different prefix may have a different history altogether.
+For A, that's $${0.8\times0.0096+0.2\times0.024 = \$0.01248}$$.
+
+**So** I'd expect to pay almost twice as much on B for the same request. B might have a shorter retention window. Neither probability is a measured provider guarantee. If A expires at 24 hours, its advantage may disappear at the next request. If reuse refreshes the expiry, the trajectory changes again. A different prefix may have a different history altogether.
 
 The actual pricing can include cache writes, storage or different discount rules. Physical KV reuse and billed cached tokens aren't necessarily the same thing.
 
@@ -624,7 +713,7 @@ flowchart TD
 
 *Figure 14 — The stay-or-switch decision. The relevant comparison is the remaining task, not just the next inference call.*
 
-Here's an illustrative comparison for the remaining work on a task. These aren't provider benchmarks.
+**Assume** these illustrative costs for the remaining work on a task. They aren't provider benchmarks.
 
 | Remaining cost | Stay | Switch |
 | --- | ---: | ---: |
@@ -640,9 +729,11 @@ Here's an illustrative comparison for the remaining work on a task. These aren't
 
 *Figure 15 — The cost of switching. Illustrative waterfall based on the preceding table. Gross savings are outweighed by incremental costs.*
 
-I've found a route with 40% cheaper inference and somehow made the remaining task more expensive. That doesn't even account for whether the extra time spent switching is acceptable. Conversely, a switch to a more expensive model might save me several subsequent attempts.
+**Then** the gross saving is $${0.20-0.12 = \$0.08}$$, and the extra costs are $${0.01+0.05+0.04 = \$0.10}$$.
 
-In Figure 15, the gross saving is $${0.20-0.12 = \$0.08}$$. The extra costs are $${0.01+0.05+0.04 = \$0.10}$$. The net saving is negative two cents. I'd want the router to switch only when the expected remaining savings exceed the incremental switching costs and any margin I require for uncertainty, while still satisfying quality and latency constraints.
+**So** the net saving is negative two cents. I've found a route with 40% cheaper inference and somehow made the remaining task more expensive. That doesn't even account for whether the extra time spent switching is acceptable. Conversely, a switch to a more expensive model might save me several subsequent attempts.
+
+I'd want the router to switch only when the expected remaining savings exceed the incremental switching costs and any margin I require for uncertainty, while still satisfying quality and latency constraints.
 
 $$
 E[C_{\text{stay}}-C_{\text{destination}}]>E[C_{\text{switch}}]+\delta
@@ -712,13 +803,23 @@ I'd take a few of those applications, particularly the ones where the decision w
 
 Every one of those runs costs me money. If a difference of one percentage point would make me switch providers, I'd want to know whether my estimate is precise enough to distinguish a difference that small. If it wouldn't change my decision either way, what am I paying to find out?
 
-For a sense of scale, suppose I observe 90% success over 100 independent, representative trials. A rough standard error for the observed success rate is:
+Let's get a sense of scale.
+
+**Assume:**
+
+- $n=100$ independent, representative trials
+- $\hat p=0.9$, the success rate I observe
+- An illustrative five cents per trial
+
+**Then** a rough standard error for the observed success rate is:
 
 $$
 \mathrm{SE}=\sqrt{\frac{\hat p(1-\hat p)}{n}}=\sqrt{\frac{0.9\times0.1}{100}}=0.03
 $$
 
-A rough normal-approximation 95% interval is therefore $90\% \pm 5.9$ percentage points. With 1,000 trials at the same observed rate, the margin falls to about 1.9 points. At an illustrative five cents per trial, I've gone from \$5 to \$50 for one configuration. That's before comparing candidates, paying reviewers or repeating the exercise under different load and cache conditions. For real comparisons I'd prefer paired tasks, suitable confidence intervals and methods that account for correlated repetitions; these numbers are just an intuition for the cost of precision.
+A rough normal-approximation 95% interval is $90\% \pm 5.9$ percentage points.
+
+**So** a tighter estimate costs me. With 1,000 trials at the same observed rate, the margin falls to about 1.9 points, and I've gone from \$5 to \$50 for one configuration. That's before comparing candidates, paying reviewers or repeating the exercise under different load and cache conditions. For real comparisons I'd prefer paired tasks, suitable confidence intervals and methods that account for correlated repetitions; these numbers are just an intuition for the cost of precision.
 
 ### What variation am I actually measuring?
 
@@ -737,7 +838,14 @@ $$
 
 The first term describes variation within routes; the second describes variation between their conditional means. Neither tells me, on its own, whether the experience is any good. And if the router sends harder tasks to one provider than another, those conditional means reflect the task mix as well as the routes. They aren't a causal comparison of providers.
 
-Suppose I run two routes on the same representative mix of tasks, with equal probability of selecting either route. One passes 90% and the other 70%. For a binary pass indicator, the within-route and between-route variances are:
+**Assume:**
+
+- Two routes run the same representative mix of tasks
+- I'm equally likely to select either route
+- One passes 90% of the tasks and the other passes 70%
+- Each result is a binary pass or fail
+
+**Then** the within-route and between-route variances are:
 
 $$
 \begin{aligned}
@@ -746,7 +854,7 @@ $$
 \end{aligned}
 $$
 
-The total is $0.16$, consistent with an overall pass rate of 80% and variance $0.8\times0.2$. These are illustrative population rates, not measured estimates.
+**So** the total is $0.16$, consistent with an overall pass rate of 80% and variance $0.8\times0.2$. These are illustrative population rates, not measured estimates.
 
 ![Within-route and between-route variation](/images/route/router-figures/eval-variation.svg)
 
