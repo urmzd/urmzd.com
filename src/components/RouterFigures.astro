@@ -141,6 +141,8 @@
     .prose:has(.router-frame) p > .katex { font-size: 1em; }
   }
   @media (max-width: 640px) {
+    /* Stacked rows read down the left edge, so they keep the full width. */
+    .prose .router-text-table { width: 100%; }
     .prose .router-text-table thead {
       position: absolute;
       width: 1px;
