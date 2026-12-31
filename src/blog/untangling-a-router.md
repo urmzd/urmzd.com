@@ -622,9 +622,9 @@ Let's make the billing implications a little more tangible.
 
 **Assume** a hypothetical provider and one request:
 
-- \$2 per million uncached input tokens ($p_{\text{in}}$)
-- \$0.20 per million cached input tokens ($p_{\text{cache}}$)
-- \$8 per million output tokens ($p_{\text{out}}$)
+- $p_{\text{in}}$ is \$2 per million uncached input tokens
+- $p_{\text{cache}}$ is \$0.20 per million cached input tokens
+- $p_{\text{out}}$ is \$8 per million output tokens
 - $n=10{,}000$ input tokens, of which $h=8{,}000$ are eligible cached tokens
 - $m=500$ output tokens
 - No cache-write charges for now
