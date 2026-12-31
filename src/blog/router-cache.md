@@ -48,7 +48,7 @@ $$
 S_{\mathrm{KV}}=2L\,H_{\mathrm{KV}}\,d_h\,b\,n
 $$
 
-The two accounts for keys and values; $L$ is the number of layers, $H_{\mathrm{KV}}$ the number of KV heads, $b$ bytes per stored element and $n$ the cached token count. Take an illustrative model with 32 layers, 8 KV heads, head dimension 128 and two-byte KV elements.
+The 2 accounts for keys and values; $L$ is the number of layers, $H_{\mathrm{KV}}$ the number of KV heads, $d_h$ the head dimension, $b$ bytes per stored element and $n$ the cached token count. Take an illustrative model with 32 layers, 8 KV heads, head dimension 128 and two-byte KV elements.
 
 $$
 2\times32\times8\times128\times2=131{,}072\ \text{bytes/token}
