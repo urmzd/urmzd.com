@@ -56,8 +56,16 @@ $$
 
 These are illustrative distributions, not measurements of any model or accelerator. KL is nonnegative and directional; it is zero for identical distributions, and can be infinite if the candidate assigns zero probability to a token with positive reference probability. I'd want to measure it across representative prefixes, not just one convenient example. If I compare different tokenizers or only receive the top few log probabilities from an API, I can't simply plug those into the equation and claim I've measured full-vocabulary KL. I might not have the necessary information at all.
 
+And suppose I've managed to minimize that divergence. Have I established that my tasks are getting completed at the same quality? Not necessarily. A small difference at one generation step can change the subsequent context, and an average can obscure a particularly important failure. Even identical next-token distributions don't guarantee identical sampled outputs. I'd still want task-level evals and repeated runs.
+
 ## Would I switch deployments?
 
-In [the deployment comparison](/blog/untangling-a-router/#how-close-is-the-same-model-to-itself), the candidate takes longer to produce the first token and generates subsequent tokens faster. The divergence tells me neither of those things.
+![Comparing distribution fidelity and serving performance across deployments](/images/route/router-figures/deployment-divergence.svg)
+
+*Figure 1 — One model, different deployments. Illustrative next-token distributions and independent latency measurements. P and Q are next-token probability distributions for the same prefix, not the weights themselves. The same weights do not imply identical numerical behaviour, and similar distributions do not imply identical serving performance.*
+
+In Figure 1, the candidate takes longer to produce the first token and generates subsequent tokens faster. The divergence tells me neither of those things. One might also sustain more concurrent requests or have better cache locality. Those are separate measurements, and the right choice depends on what I'm trying to accomplish.
+
+I haven't assumed which hardware any particular provider runs. I'd ask what deployment choices they expose, what fidelity they test against a reference, and what performance they can demonstrate under the workload I care about. If I can't inspect the distributions, I can still compare observable task outcomes, formatting, reliability and latency; I just shouldn't call that a KL measurement.
 
 Suppose the two tokens most likely to come next are “approve” and “deny”. If they're almost tied, it might take very little to change which one wins. I'd want to know how often that happens on the requests I actually serve. That's a question for [my evals](/blog/untangling-a-router/#what-variation-am-i-actually-measuring).

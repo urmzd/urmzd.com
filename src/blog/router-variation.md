@@ -69,6 +69,12 @@ $$
 
 **So** the total is $0.16$, consistent with an overall pass rate of 80% and variance $0.8\times0.2$. These are illustrative population rates, not measured estimates.
 
+![Within-route and between-route variation](/images/route/router-figures/eval-variation.svg)
+
+*Figure 1 — Where does the variation come from? Illustrative equal-weight mixture of two routes evaluated on the same task distribution. The variance decomposition describes a binary outcome, not a measure of semantic equivalence or systematic bias.*
+
+There's also bias. Suppose my verifier systematically rewards verbose answers even when my users prefer concise ones. I could have a very consistent score and still be measuring the wrong thing. Or suppose I estimate the quality of my production system using a suite that disproportionately represents easy tasks. My estimate may be systematically off relative to the production workload. The direction and magnitude of that error depend on the task mix, the verifier and the system I'm evaluating; I shouldn't assume that adding providers makes it better or worse.
+
 ## What should I repeat?
 
 If I send every easy task to A and every difficult one to B, I can get different pass rates even if the two routes behave identically on each task. I'd run both on the same tasks before crediting the difference to the router.

@@ -34,8 +34,6 @@ flowchart LR
 
 *Figure 1 — Attention and KV reuse. New queries attend to stored and newly computed keys and values; the cache grows with generation.*
 
-
-
 ![Prefix reuse](/images/route/router-figures/prefix-reuse.svg)
 
 *Figure 2 — Prefix reuse. Teal: retained state; blue: new suffix; amber: recomputed state. Token counts are schematic.*
@@ -132,6 +130,26 @@ $$
 
 **So** a 63% improvement in TTFT is only about a 7% improvement in this request's total latency. For an interactive application, I might still care quite a bit about those first 315 ms.
 
+![Same request, different latency profiles](/images/route/router-figures/ttft.svg)
+
+*Figure 3 — Same request, different latency profiles. Illustrative serial TTFT breakdown using the preceding calculation; not measured provider data.*
+
 I wouldn't assume prefill time is proportional to uncached tokens. Attention to the existing prefix, kernel efficiency and batching all matter. Nor would I add individual p95 measurements together and call the result my task's p95.
+
+## What else changes these numbers?
+
+Now think about how the provider's other decisions show up in the metrics I care about.
+
+| Serving decision | What I might observe |
+| --- | --- |
+| Cache placement, reuse and transfer | Time to first token (TTFT), prefill compute and potentially billed input cost |
+| Scheduling and batching | Queueing delay, throughput, tail latency and, without batch invariance, potentially different outputs |
+| Quantization, kernels and accelerator | Memory usage, generation speed and potentially output quality |
+| Parallelism and prefill/decode placement | Communication overhead, capacity, TTFT and time between generated tokens |
+| Admission control and capacity management | Availability, rejection rates and latency under load |
+
+These aren't independent knobs. Increasing throughput might come at the expense of inter-token latency. Reserving memory for more cached prefixes might reduce the capacity available for active requests. Moving a cache might save compute while introducing network overhead. A configuration that's excellent for short, independent requests might be a poor fit for a long-running agent.
+
+Even purely quantitatively, what am I comparing? The time to first token? The time between tokens? The time until my task is complete? The p95 of each under my actual workload? A provider can improve one without improving the others. And a reduction in the provider's compute cost doesn't necessarily translate into a reduction in my bill.
 
 If all I'm doing is comparing cache hit rates, I still don't know which provider to pick. I'd want to know [what happens to my bill when I come back](/blog/untangling-a-router/#the-cost-of-leaving-and-coming-back), too.
