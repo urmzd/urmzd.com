@@ -1578,8 +1578,8 @@
 /* Sideways scroll also turns on vertical scroll. Leave room for tall symbols instead. */
 .prose .katex-display {
   overflow-y: hidden;
-  margin-block: 0.65em;
-  padding-block: 0.35em;
+  margin-block: 0.55em;
+  padding-block: 0.45em;
 }
 
 /* One line sits centered under its figure. Longer captions fill the width and start at its left edge. */
