@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.38.2 -->
+## 0.38.2 (2026-12-31)
+
+### Bug Fixes
+
+- **blog**: center tables in the article column (#89) ([9577393](https://github.com/urmzd/urmzd.com/commit/957739342d220d619e9c287963d618d987186111))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.38.1...v0.38.2)
+
+
 <!-- sr:release 0.38.1 -->
 ## 0.38.1 (2026-12-31)
 
