@@ -37,6 +37,7 @@ public/
 - **Index pages:** Use an italic serif heading. Blog defaults to faded rows. Projects and Academia use horizontal cards with stacked phone layouts. Keep category filters on Projects.
 - **Subposts:** A post with `companionOf: <guide ID>` is a subpost. `src/lib/subposts.ts` nests it under its guide in the blog list and at the top of the guide. Never give it its own row beside the guide. Use `SubpostList` for both places.
 - **Figure captions:** Write `*Figure 5 — Text.*` on its own line under the figure. `src/lib/remark-figure-captions.ts` renders the bold label. A one-line caption is centered. A longer one starts at the figure's left edge.
+- **Tables:** Center the table in the column. Keep the text in its cells left-aligned. `scripts/figure-captions.test.mjs` checks this.
 - **Display math:** Formulas may scroll sideways on a phone, never up and down. `scripts/figure-captions.test.mjs` checks both rules.
 - **Interactive articles:** Put `<!-- embed:critical-thinking-loop -->` on its own line in Markdown. Use a name from `src/lib/visualEmbeds.ts`. The article renders a native island. Markdown exports use a linked preview. Keep `/embed/<name>` available for those links.
 - **Portfolio:** Use `src/data/projectGuides.ts` for software introductions and research postmortems. Missing guides show only source links. Never embed a README as the reading experience.

@@ -1582,6 +1582,12 @@
   padding-block: 0.45em;
 }
 
+/* A narrow table sits in the middle of the column. A wide one fills it and scrolls sideways. */
+.prose table {
+  width: fit-content;
+  margin-inline: auto;
+}
+
 /* One line sits centered under its figure. Longer captions fill the width and start at its left edge. */
 .prose .figure-caption {
   width: fit-content;

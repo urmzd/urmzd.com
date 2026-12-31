@@ -47,3 +47,10 @@ test('display math cannot scroll up and down inside its own box', () => {
   assert.match(rules, /overflow-y: hidden/);
   assert.match(rules, /padding-block: /);
 });
+
+test('tables are centered in the article column', () => {
+  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  const rule = css.match(/^\.prose table \{([^}]*)\}/m)?.[1] ?? '';
+  assert.match(rule, /width: fit-content/);
+  assert.match(rule, /margin-inline: auto/);
+});
