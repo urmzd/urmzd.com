@@ -19,7 +19,13 @@ Now I run the same prefix through a candidate inference stack. Perhaps I've chan
 
 ## What can change in the arithmetic?
 
-There are three things here that I'd distinguish. **Precision** concerns how numbers are represented and rounded (and the precision used for intermediate computations). **Numerical stability** concerns how sensitive the computation is to numerical errors, including whether rounding, overflow or underflow cause errors to grow unnecessarily. **Distributional divergence** concerns how different the resulting probability distributions actually are. Lower precision doesn't necessarily imply an unstable implementation, and higher precision doesn't guarantee identical outputs across stacks.
+There are three things here that I'd distinguish.
+
+1. **Precision**: how numbers are represented and rounded (and the precision used for intermediate computations).
+2. **Numerical Stability**: how sensitive the computation is to numerical errors, including whether rounding, overflow or underflow cause errors to grow unnecessarily.
+3. **Distributional Divergence**: how different the resulting probability distributions actually are.
+
+Lower precision doesn't necessarily imply an unstable implementation, and higher precision doesn't guarantee identical outputs across stacks.
 
 For example, when computing softmax, I can subtract the largest logit from every logit before exponentiating. Mathematically, the probabilities don't change, but numerically I reduce the risk of overflow. If my logits are 1000 and 999, I don't need to compute either $e^{1000}$ or $e^{999}$; I can compute $e^0$ and $e^{-1}$ instead. Both expressions describe the same distribution in exact arithmetic. This is one reason the implementation matters independently of the weights.
 

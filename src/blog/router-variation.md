@@ -42,7 +42,12 @@ $$
 \end{aligned}
 $$
 
-The first term describes variation within routes; the second describes variation between their conditional means. Neither tells me, on its own, whether the experience is any good. And if the router sends harder tasks to one provider than another, those conditional means reflect the task mix as well as the routes. They aren't a causal comparison of providers.
+The two terms describe different kinds of variation.
+
+1. **First Term**: variation within routes.
+2. **Second Term**: variation between the routes' conditional means.
+
+Neither tells me, on its own, whether the experience is any good. And if the router sends harder tasks to one provider than another, those conditional means reflect the task mix as well as the routes. They aren't a causal comparison of providers.
 
 ## What does an 80% pass rate hide?
 
