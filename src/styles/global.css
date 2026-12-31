@@ -1551,7 +1551,7 @@
 
   /* Scale display math on narrow screens, keeping scroll for longer equations. */
   .prose .katex-display {
-    font-size: clamp(0.75rem, 3.55vw, 1em);
+    font-size: clamp(0.825rem, 3.9vw, 1em);
   }
 
   .prose pre,
@@ -1568,6 +1568,30 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
   }
+}
+
+/* KaTeX draws at 1.21em, which makes capitals stand out beside Instrument Sans. */
+.prose .katex {
+  font-size: 1.1em;
+}
+
+/* Sideways scroll also turns on vertical scroll. Leave room for tall symbols instead. */
+.prose .katex-display {
+  overflow-y: hidden;
+  margin-block: 0.65em;
+  padding-block: 0.35em;
+}
+
+/* One line sits centered under its figure. Longer captions fill the width and start at its left edge. */
+.prose .figure-caption {
+  width: fit-content;
+  margin: 0.75rem auto 2rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.prose p:has(+ .figure-caption) {
+  margin-bottom: 0;
 }
 
 :is(header.z-header, .mobile-navigation) :is(a, button):focus-visible {
