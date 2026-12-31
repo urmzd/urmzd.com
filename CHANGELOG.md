@@ -1,5 +1,21 @@
 # Changelog
 
+<!-- sr:release 0.38.1 -->
+## 0.38.1 (2026-12-31)
+
+### Bug Fixes
+
+- **blog**: restyle figure captions and fit formulas to the text (#88) ([0591012](https://github.com/urmzd/urmzd.com/commit/0591012691654ea3398a5a46d1f92d8212bac892))
+
+### Misc
+
+- remove components, hooks and fonts the site no longer has (#84) ([38f38a4](https://github.com/urmzd/urmzd.com/commit/38f38a4550032ab3a2d5a12e5d57f6fbc2960abe))
+- **blog**: close the router guide on choosing a system, not a model (#87) ([7a76a0e](https://github.com/urmzd/urmzd.com/commit/7a76a0e8c0f62a67dc16f561509f181b37540bee))
+- **blog**: cut the redundant GLM example from the router guide (#86) ([96e2fc9](https://github.com/urmzd/urmzd.com/commit/96e2fc99e1c31784625d835a20b51af613d14948))
+
+[Full Changelog](https://github.com/urmzd/urmzd.com/compare/v0.38.0...v0.38.1)
+
+
 <!-- sr:release 0.38.0 -->
 ## 0.38.0 (2026-12-30)
 
