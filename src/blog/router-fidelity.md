@@ -27,22 +27,26 @@ For example, when computing softmax, I can subtract the largest logit from every
 
 So how do I compare the distributions? One thing I could measure is the Kullback–Leibler (KL) divergence. In plain language, it measures how much additional information I'd need, on average, to encode tokens drawn from my reference distribution if I used the candidate distribution instead. It penalizes a candidate for assigning too little probability to outcomes the reference considers likely. It isn't a comparison of the weight values themselves, nor is it a symmetric distance.
 
-Suppose $P$ is the next-token distribution from my reference deployment and $Q$ is the distribution from my candidate deployment. I'd evaluate both on the same prefix, with the same token vocabulary and compatible settings, preferably using the full distributions before sampling filters or temperature adjustments. Then
+**Assume:**
 
-$$
-D_{\mathrm{KL}}(P\parallel Q)=\sum_{v\in V}P(v)\ln\frac{P(v)}{Q(v)}.
-$$
+- $P$ is the next-token distribution from my reference deployment, and $Q$ is the distribution from my candidate deployment
+- Both use the same prefix, the same token vocabulary and compatible settings, preferably with the full distributions before sampling filters or temperature adjustments
+- There are only three possible tokens
+- $P=(0.60,0.30,0.10)$ and $Q=(0.55,0.35,0.10)$
 
-For example, suppose there are only three possible tokens. The reference assigns them probabilities $(0.60,0.30,0.10)$, and the candidate assigns them $(0.55,0.35,0.10)$. Using natural logarithms:
+**Then**, using natural logarithms:
 
 $$
 \begin{aligned}
-D_{\mathrm{KL}}(P\parallel Q)&=0.60\ln\frac{0.60}{0.55}\\
+D_{\mathrm{KL}}(P\parallel Q)&=\sum_{v\in V}P(v)\ln\frac{P(v)}{Q(v)}\\
+&=0.60\ln\frac{0.60}{0.55}\\
 &\quad + 0.30\ln\frac{0.30}{0.35}\\
 &\quad + 0.10\ln\frac{0.10}{0.10}\\
-&\approx 0.00596\ \text{nats}.
+&\approx 0.00596\ \text{nats}
 \end{aligned}
 $$
+
+**So** if I encoded the reference's tokens using the candidate's distribution, I'd need about 0.006 extra nats per token on this prefix.
 
 These are illustrative distributions, not measurements of any model or accelerator. KL is nonnegative and directional; it is zero for identical distributions, and can be infinite if the candidate assigns zero probability to a token with positive reference probability. I'd want to measure it across representative prefixes, not just one convenient example. If I compare different tokenizers or only receive the top few log probabilities from an API, I can't simply plug those into the equation and claim I've measured full-vocabulary KL. I might not have the necessary information at all.
 

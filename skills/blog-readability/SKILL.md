@@ -39,10 +39,12 @@ node skills/blog-readability/scripts/measure.mjs "$HOME/Obsidian/Blog/how-to-tru
 3. Inspect the actual visual at article width and phone width when available. Check labels, enlargement, color dependence
    and whether the caption or surrounding text conveys the takeaway. Use [visual-audit](../visual-audit/SKILL.md)
    for media implementation. Mark a source-only review clearly.
-4. Identify what the reader has to keep in memory. Suggest a diagram for branching state, a table for exact comparisons,
+4. Check that each calculation lists its assumptions first, then the steps, then what the result means.
+   Use the **Assume**, **Then**, **So** form from [AGENTS.md](../../AGENTS.md).
+5. Identify what the reader has to keep in memory. Suggest a diagram for branching state, a table for exact comparisons,
    or an annotated example for a calculation. Prefer an existing figure, earlier reference or clearer caption when sufficient.
    Decorative images and cover art offer no evidence of understanding. A short story can carry a long passage unaided.
-5. Open companion notes independently. Check prerequisites, local numbering, links to parent evidence and the return point.
+6. Open companion notes independently. Check prerequisites, local numbering, links to parent evidence and the return point.
    A reader entering directly may need a comparison that appears only in the parent.
 
 ## Decide and report

@@ -42,27 +42,56 @@ flowchart LR
 
 ## How much memory does that take?
 
-For a conventional full-attention model, ignoring allocator overhead, the approximate KV memory for one sequence is:
+Let's work out the KV memory for one sequence, using an illustrative model.
+
+**Assume:**
+
+- Conventional full attention, ignoring allocator overhead
+- $L=32$ layers
+- $H_{\mathrm{KV}}=8$ KV heads
+- $d_h=128$, the head dimension
+- $b=2$ bytes per stored element
+- $n$ cached tokens
+
+**Then** the approximate KV memory is:
 
 $$
 S_{\mathrm{KV}}=2L\,H_{\mathrm{KV}}\,d_h\,b\,n
 $$
 
-The 2 accounts for keys and values; $L$ is the number of layers, $H_{\mathrm{KV}}$ the number of KV heads, $d_h$ the head dimension, $b$ bytes per stored element and $n$ the cached token count. Take an illustrative model with 32 layers, 8 KV heads, head dimension 128 and two-byte KV elements.
+The 2 accounts for keys and values. For each token, that's:
 
 $$
 2\times32\times8\times128\times2=131{,}072\ \text{bytes/token}
 $$
 
-That's 128 KiB per token. At 8,192 tokens, that's 1 GiB of KV state for one sequence. At 32,768 tokens, it's 4 GiB. These are aggregate logical sizes, not necessarily the memory on each GPU; sharding, shared prefixes, sliding-window attention, compression and other architectures change the calculation.
+**So** each token takes 128 KiB. At 8,192 tokens, that's 1 GiB of KV state for one sequence. At 32,768 tokens, it's 4 GiB.
+
+These are aggregate logical sizes, not necessarily the memory on each GPU; sharding, shared prefixes, sliding-window attention, compression and other architectures change the calculation.
 
 ## Should I move it or recompute it?
 
-Now suppose I can move that 1 GiB cache at an effective 10 GiB/s. The payload transfer alone takes $1/10=0.1$ seconds. If recomputing it takes 400 ms, I have up to 300 ms of room for lookup, coordination and other transfer overhead before recomputing becomes preferable. If it takes only 60 ms to recompute, transferring it may be the wrong choice. All these timings are hypothetical.
+Now suppose I can move that cache instead of recomputing it. All these timings are hypothetical.
+
+**Assume:**
+
+- $S_{\mathrm{KV}}=1$ GiB of cache to move
+- $B_{\text{effective}}=10$ GiB/s
+- $T_{\text{setup}}$ covers lookup, coordination and other transfer overhead
+
+**Then:**
 
 $$
-T_{\text{transfer}}\approx T_{\text{setup}}+\frac{S_{\mathrm{KV}}}{B_{\text{effective}}}
+\begin{aligned}
+T_{\text{transfer}}&\approx T_{\text{setup}}+\frac{S_{\mathrm{KV}}}{B_{\text{effective}}} \\
+&= T_{\text{setup}}+0.1\ \text{s}
+\end{aligned}
 $$
+
+**So** the answer depends on how long recomputing takes:
+
+- If it takes 400 ms, I have up to 300 ms of room for setup before recomputing becomes preferable.
+- If it takes only 60 ms, transferring may be the wrong choice.
 
 Even a cache hit has a cost. And the provider has to decide whether that memory is better spent retaining my history or serving somebody else's request.
 
@@ -78,7 +107,9 @@ T_{\text{TTFT}} &\approx T_{\text{network}} + T_{\text{route}} \\
 \end{aligned}
 $$
 
-These terms describe a serial approximation; real systems can overlap work. Suppose I observe 30 ms of network time, 10 ms of routing, 40 ms of queueing and 20 ms for the first decode. A cold prefill taking 400 ms gives me 500 ms TTFT. A local cache lookup of 5 ms and remaining prefill of 80 ms give me 185 ms instead.
+These terms describe a serial approximation; real systems can overlap work. Let's compare a cold request with a local cache hit.
+
+**Assume** these times:
 
 | Component (illustrative) | Cold | Local hit |
 | --- | ---: | ---: |
@@ -88,9 +119,9 @@ These terms describe a serial approximation; real systems can overlap work. Supp
 | First decode | 20 ms | 20 ms |
 | TTFT | 500 ms | 185 ms |
 
-That gives me the first token. How long am I waiting for the rest?
+The first row is 30 ms of network time, 10 ms of routing and 40 ms of queueing. That gives me the first token. How long am I waiting for the rest if I generate 200 tokens, at an average 20 ms between tokens?
 
-If I generate 200 tokens at an average 20 ms between tokens, the approximate end-to-end inference times are:
+**Then** the approximate end-to-end inference times are:
 
 $$
 \begin{aligned}
@@ -99,7 +130,7 @@ $$
 \end{aligned}
 $$
 
-A 63% improvement in TTFT is only about a 7% improvement in this request's total latency. For an interactive application, I might still care quite a bit about those first 315 ms.
+**So** a 63% improvement in TTFT is only about a 7% improvement in this request's total latency. For an interactive application, I might still care quite a bit about those first 315 ms.
 
 I wouldn't assume prefill time is proportional to uncached tokens. Attention to the existing prefix, kernel efficiency and batching all matter. Nor would I add individual p95 measurements together and call the result my task's p95.
 
