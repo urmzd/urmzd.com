@@ -59,7 +59,7 @@ As far as my diagram is concerned, everything. Provider A could've changed how t
 
 They don't even have to deploy anything. Suppose you and I happen to make our requests at the same time. The scheduler batches them together. I'd expect your request to have some bearing on how long I wait. Would I expect it to have any bearing on **which answer I get**?
 
-On one deployment, changing the batch size can change the order in which the kernel adds up a series of numbers. Small differences in rounding can tip a close call between two tokens, even if I always pick the most likely one. On another deployment, the provider may have done the work to make that computation [batch invariant](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/). Changing who else happens to be in the batch won't change my result, all else being equal.
+On one deployment, changing the batch size can change the order in which the kernel adds up a series of numbers. Small differences in rounding can tip a close call between two tokens, even if I always pick the most likely one. On another deployment, the provider may have done the work to make that computation [batch invariant](/blog/how-to-trust-evals/#batch-invariance). Changing who else happens to be in the batch won't change my result, all else being equal.
 
 How much would I pay for that? Well, what am I using it for?
 
