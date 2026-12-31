@@ -58,7 +58,7 @@ When adding or replacing a credited image:
 **Other reference points to verify:**
 - YouTube embeds: confirm the video ID is valid and the video is public
 - `PreviewLink` URLs: confirm the href is reachable and the content still exists
-- Project demo images/GIFs in `src/data/projects.ts`: confirm files exist in `public/projects/<slug>/`
+- Project card artwork: confirm each project has a `src/assets/project-art/<slug>.webp`
 - Social links in `src/data/socialLinks.ts`: confirm profiles are current
 - Behance portfolio links in `src/data/welcomeTimeline.tsx`: confirm galleries are public
 
@@ -66,7 +66,7 @@ When adding or replacing a credited image:
 
 - **License:** Content is CC BY-NC-ND 4.0. Any image added must be compatible or be the author's own work.
 - **OG images:** Generated dynamically via Satori. Adding new pages may require verifying OG image generation works.
-- **Font dependency:** OG image generation uses `public/fonts/Inter-Regular.ttf` and `Inter-Bold.ttf`. Do not remove these.
+- **Font dependency:** OG image generation uses `src/assets/social/InstrumentSans-Medium.ttf` and `InstrumentSerif-Italic.ttf`. Do not remove these.
 - **Blog hero images** are optional. Not every post needs one.
 - **KaTeX support:** Blog posts support LaTeX math via `remark-math` and `rehype-katex`.
 
