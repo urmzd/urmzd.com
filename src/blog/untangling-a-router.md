@@ -59,7 +59,7 @@ As far as my diagram is concerned, everything. Provider A could've changed how t
 
 They don't even have to deploy anything. Suppose you and I happen to make our requests at the same time. The scheduler batches them together. I'd expect your request to have some bearing on how long I wait. Would I expect it to have any bearing on **which answer I get**?
 
-On one deployment, changing the batch size can change the order in which the kernel adds up a series of numbers. Small differences in rounding can tip a close call between two tokens, even if I always pick the most likely one. On another deployment, the provider may have done the work to make that computation [batch invariant](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/). Changing who else happens to be in the batch won't change my result, all else being equal.
+On one deployment, changing the batch size can change the order in which the kernel adds up a series of numbers. Small differences in rounding can tip a close call between two tokens, even if I always pick the most likely one. On another deployment, the provider may have done the work to make that computation [batch invariant](/blog/how-to-trust-evals/#batch-invariance). Changing who else happens to be in the batch won't change my result, all else being equal.
 
 How much would I pay for that? Well, what am I using it for?
 
@@ -859,13 +859,9 @@ Suppose you and I never switch models. How much routing are we still doing?
 
 Enough that we could use the same model, pay the same price per token and give our users two entirely different experiences.
 
+Routing isn't just a single choice between models. It's a choice of data infrastructure, where the underlying components change what's delivered to you. The scheduler, the cache, the kernels and the hardware all have a say in what comes back.
+
 For every decision I'm considering handing off, I'd want to know what the other party can see that I can't, what I know that they don't and how we'll find out when the decision stops working.
-
-Take batch invariance. Provider A might have engineers who can tell me which kernel changed, reproduce the discrepancy and fix it before I've even figured out how to reproduce it myself. That's a pretty good reason to let them handle it.
-
-So when I'm comparing A and B, I'd ask a few more questions. Which deployments give me that guarantee? Will you tell me before you change one? Can I run my evals against the new one while the old one's still available? If I show you two different decisions, can you trace both requests and help me figure out what happened?
-
-I can see the price per token on your website. I'd quite like to know the answers to those questions before I find myself needing the help.
 
 If you can do a better job of picking a provider, I'll happily pay you for it. If you can do a better job of picking a model for my workload, I'll pay you for that too.
 
@@ -875,4 +871,4 @@ I'd start with a configuration that works, identify where it falls short and ask
 
 I started by saying that not all routers are equal. Hopefully, by now, you have a better appreciation of just how many variables are involved in completing any given task. There are more decisions you could make, more things you could optimize and more things you could own. But I'd argue that none of those are particularly interesting in isolation. What matters is the kind of service you're trying to provide to the people using your product.
 
-**Given all these variables, what tradeoffs are you willing to make to deliver the experience you want for your end users?**
+**The question is no longer which model. It's which system reliably produces the data I need to deliver my users an experience worth coming back to.**
