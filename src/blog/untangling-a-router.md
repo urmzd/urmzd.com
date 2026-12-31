@@ -15,12 +15,9 @@ shareText: How much routing do you actually want to do?
 draft: false
 codename: route
 ---
-
-Not all routers are equal. Each of them has tradeoffs, so learn what works and understand what it does.
-
 Everyone is talking about routing, often referring solely to model routing. But do they really understand what it means to host and serve a model, and then build a layer on top of it?
 
-Routing isn't just one layer pointing to a different AI. That might have been the case in a deterministic world (and even then, you might have ordering, data and so on to deal with). Now it's a whole different game.
+Routing isn't just one layer pointing to a different AI. That *might* have been the case in a deterministic world. But with the advancements in model infrastructure and the various architectures that exist, routing has become a misleading word that disguises the complexity of the world underneath. People are riding the LLM Titanic, assuming that the routing iceberg is simple -- and it is, but only on the surface.
 
 ## What are we routing?
 
@@ -977,6 +974,6 @@ But I don't necessarily want to optimize every decision at every layer. Some dec
 
 I'd start with a configuration that works, identify where it falls short and ask which additional decision could actually improve it. I'd account for the cost of making that decision, the cost of changing my mind and the cost of continuing to establish that it works as the system evolves.
 
-I started by saying that not all routers are equal. Hopefully, by now, you have a better appreciation of just how many variables are involved in completing any given task. There are more decisions you could make, more things you could optimize and more things you could own. But I'd argue that none of those are particularly interesting in isolation. What matters is the kind of service you're trying to provide to the people using your product.
+I started by saying that routing is only simple on the surface. Hopefully, by now, you have a better appreciation of just how many variables are involved in completing any given task. There are more decisions you could make, more things you could optimize and more things you could own. But I'd argue that none of those are particularly interesting in isolation. What matters is the kind of service you're trying to provide to the people using your product.
 
 **The question is no longer which model. It's which system reliably produces the data I need to deliver my users an experience worth coming back to.**
