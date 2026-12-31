@@ -21,15 +21,15 @@ Routing isn't just one layer pointing to a different AI. That *might* have been 
 
 ## What are we routing?
 
-Let's start with three things we tend to use interchangeably in conversation.
+Let's start with definitions.
 
-A **task** is what you'd like to accomplish. An **inference request** is one call to a model in the process of accomplishing it. A **token** is a unit the model processes or generates, and often the unit you're billed for.
-
-At a high level, a language model takes a sequence of tokens and produces a probability distribution over what the next token might be. The software running it selects a token according to a decoding strategy, adds it to the sequence and repeats the process.
-
-A **model provider** makes that computation available to you. You can pick a particular version of Claude, for example, and still have a choice between accessing it directly through Anthropic or through Amazon Bedrock.
-
-A **gateway** gives your application an entry point to one or more providers. **Routing** is the decision about where to send the work. You can make that decision in your application, delegate it to a gateway or split it between the two.
+1. **Task**: what you'd like to accomplish.
+2. **Inference Request**: a call to a model in the process of accomplishing it.
+3. **Token**: a unit the model processes or generates, and often the unit you're billed for.
+4. **LLM**: a model, usually built on transformers, that takes a sequence of tokens and produces a probability distribution over what the next token might be. The software running it selects a token according to a decoding strategy, adds it to the sequence and repeats the process.
+5. **Provider**: a company that makes that computation available to you. You can pick a particular version of Claude, for example, and still have a choice between accessing it directly through Anthropic or through Amazon Bedrock.
+6. **Gateway**: an entry point to one or more providers.
+7. **Routing**: the decision about where to send the work. You can make that decision in your application, delegate it to a gateway or split it between the two.
 
 Here's how little you need to get started.
 
@@ -303,9 +303,12 @@ I'd establish those distinctions before assigning weights to anything. Otherwise
 
 Let's put the agent back into the application.
 
-An agent might choose what to do next, including whether to delegate to another agent. The *harness* is the software that runs it. It controls which tools are available, executes permitted actions and assembles the context for the next inference request.
+1. **Agent**: the part of the system that chooses what to do next, including whether to delegate to another agent.
+2. **Harness**: the software that runs the agent. It controls which tools are available, executes permitted actions and assembles the context for the next inference request.
+3. **Orchestrator**: an agent that assigns work to several specialists and collects their results. It's also called a supervisor.
+4. **Specialist**: an agent that takes on part of the work, and can hand it directly to another agent. It's also called a subagent.
 
-An orchestrator can assign work to several specialists and collect their results. A specialist can hand work directly to another agent. You can also have a single agent do the whole thing. Whether those agents share a model is a separate decision.
+An orchestrator with specialists is just one of many agent patterns. A single agent can do the whole thing, or several can coordinate through a shared message board. Whether those agents share a model is a separate decision.
 
 ```mermaid
 flowchart TD
@@ -344,9 +347,10 @@ My gateway might know more than I ever will about a provider's performance over 
 
 ## Reliability and availability
 
-I'm splitting these up even though they're sometimes used interchangeably.
+I'm splitting these up even though they're sometimes used interchangeably. Here's how I'm using them:
 
-**Availability** speaks to whether I can get a response from an eligible provider when I need one. **Reliability**, as I'm using it here, speaks to how consistently the system produces an acceptable result for a given family of tasks.
+1. **Availability**: whether I can get a response from an eligible provider when I need one.
+2. **Reliability**: how consistently the system produces an acceptable result for a given family of tasks.
 
 Suppose my gateway picks provider B over A. B passed its last health check. My request times out, the gateway falls back to A and I get a successful response.
 
@@ -530,7 +534,13 @@ When I say I want inference to be close to what we had during training, what am 
 
 Now I run the same prefix through a candidate inference stack. Perhaps I've changed the accelerator, quantized the weights or replaced a kernel. Even with the same checkpoint, the arithmetic may not be identical. Floating-point operations round their results, and changing the order in which I sum numbers can change the result. Those differences can propagate through the layers of the model.
 
-There are three things here that I'd distinguish. **Precision** concerns how numbers are represented and rounded (and the precision used for intermediate computations). **Numerical stability** concerns how sensitive the computation is to numerical errors, including whether rounding, overflow or underflow cause errors to grow unnecessarily. **Distributional divergence** concerns how different the resulting probability distributions actually are. Lower precision doesn't necessarily imply an unstable implementation, and higher precision doesn't guarantee identical outputs across stacks.
+There are three things here that I'd distinguish.
+
+1. **Precision**: how numbers are represented and rounded (and the precision used for intermediate computations).
+2. **Numerical Stability**: how sensitive the computation is to numerical errors, including whether rounding, overflow or underflow cause errors to grow unnecessarily.
+3. **Distributional Divergence**: how different the resulting probability distributions actually are.
+
+Lower precision doesn't necessarily imply an unstable implementation, and higher precision doesn't guarantee identical outputs across stacks.
 
 For example, when computing softmax, I can subtract the largest logit from every logit before exponentiating. Mathematically, the probabilities don't change, but numerically I reduce the risk of overflow. If my logits are 1000 and 999, I don't need to compute either $e^{1000}$ or $e^{999}$; I can compute $e^0$ and $e^{-1}$ instead. Both expressions describe the same distribution in exact arithmetic. This is one reason the implementation matters independently of the weights.
 
@@ -833,7 +843,12 @@ $$
 \end{aligned}
 $$
 
-The first term describes variation within routes; the second describes variation between their conditional means. Neither tells me, on its own, whether the experience is any good. And if the router sends harder tasks to one provider than another, those conditional means reflect the task mix as well as the routes. They aren't a causal comparison of providers.
+The two terms describe different kinds of variation.
+
+1. **First Term**: variation within routes.
+2. **Second Term**: variation between the routes' conditional means.
+
+Neither tells me, on its own, whether the experience is any good. And if the router sends harder tasks to one provider than another, those conditional means reflect the task mix as well as the routes. They aren't a causal comparison of providers.
 
 **Assume:**
 

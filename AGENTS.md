@@ -126,6 +126,7 @@ Import individually or via barrel export from `../components`:
 - Run `npm run sync:obsidian` to inspect the plan. No automatic mirror runs. Preserve conflicts and repository-only posts.
 - Read the [workflow](skills/obsidian-blog/SKILL.md) before `npm run sync:obsidian -- --apply`. It writes every safe pair, even when other rows fail. Review backups before recovery.
 - Write a worked example as a logical statement. Start with **Assume** and a list of what is given. Follow with **Then** and the calculation. End with **So** and what it means. `scripts/worked-examples.test.mjs` checks the order. Keep a scenario with no calculation as ordinary prose.
+- Write two or more definitions as a numbered list, so people can skim them: `1. **Token**: a unit the model processes or generates.` Capitalize the term, then say what it is. `scripts/definitions.test.mjs` checks this. Keep a single definition in its sentence.
 - Tags are arrays of lowercase strings.
 - The site can render MDX with React islands. The vault exporter accepts only `.md` posts.
 - Support KaTeX math via `remark-math` + `rehype-katex` (`$$` for display, `$` for inline).
